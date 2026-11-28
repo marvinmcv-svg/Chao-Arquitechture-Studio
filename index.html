@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CHĀO — Arquitectura esencial · Santa Cruz, Bolivia</title>
+  <meta name="description" content="CHĀO es un estudio de arquitectura e interiorismo en Santa Cruz de la Sierra, Bolivia. Proyectamos espacios esenciales: luz, materia y tiempo." />
+  <meta name="theme-color" content="#0e0d0b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CHĀO — Arquitectura esencial" />
+  <meta property="og:description" content="Estudio de arquitectura e interiorismo en Santa Cruz de la Sierra, Bolivia. Luz, materia y tiempo." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1783315943625-6c00dc4b265b?auto=format&fit=crop&w=1200&h=630&q=75" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="is-loading">
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <span>C</span><span>H</span><span>Ā</span><span>O</span>
+    </div>
+    <div class="loader__meta mono">
+      <span>Santa Cruz de la Sierra</span>
+      <span><b class="loader__count">000</b> / 100</span>
+    </div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">Ver</span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="top">
+    <a class="top__brand" href="#inicio" aria-label="CHĀO Arquitectura, inicio">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36V14a10 10 0 0 1 10-10h12a10 10 0 0 1 10 10v22h-9V16a3 3 0 0 0-3-3h-8a3 3 0 0 0-3 3v20z" fill="currentColor"/></svg>
+      <span class="mono">CHĀO<br /><em>Arquitectura</em></span>
+    </a>
+    <div class="top__place mono">Santa Cruz — Bolivia<br /><span class="muted">17.78° S · 63.18° O</span></div>
+    <nav class="top__nav mono" aria-label="Principal">
+      <a href="#proyectos" data-magnetic>Proyectos</a>
+      <a href="#estudio" data-magnetic>Estudio</a>
+      <a href="#proceso" data-magnetic>Proceso</a>
+      <a href="#contacto" data-magnetic>Contacto</a>
+    </nav>
+    <div class="top__live mono">
+      <span>SCZ <b class="js-clock">--:--</b></span>
+      <span class="muted">Sol <b class="js-sun">--°</b></span>
+    </div>
+    <button class="top__menu mono" aria-expanded="false" aria-controls="menu">Menú</button>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menú móvil">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#estudio">Estudio</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="mono menu__ig" href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+
+  <!-- ============ DAYLIGHT RAIL (scroll = time of day) ============ -->
+  <aside class="rail mono" aria-hidden="true">
+    <span class="rail__time js-railtime">06:00</span>
+    <span class="rail__track"><i class="js-railsun"></i></span>
+    <span class="rail__label js-raillabel">Amanecer</span>
+  </aside>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" data-chapter="00" data-label="Inicio">
+      <figure class="hero__media">
+        <img src="https://images.unsplash.com/photo-1783315943625-6c00dc4b265b?auto=format&fit=crop&w=2400&q=80" alt="Patio de hormigón claro con sombras geométricas y vegetación" fetchpriority="high" />
+      </figure>
+      <div class="hero__shade"></div>
+
+      <div class="hero__content">
+        <h1 class="hero__title serif">
+          <span class="line"><span>Arquitectura</span></span>
+          <span class="line"><span><em>esencial.</em></span></span>
+        </h1>
+        <div class="hero__intro">
+          <p class="lead">Proyectamos casas, interiores y lugares donde lo único que sobra es la luz. Desde Santa Cruz de la Sierra, con el rigor de quien cree que el detalle lo es todo.</p>
+          <div class="hero__ctas mono">
+            <a href="#proyectos" class="ulink" data-magnetic>Ver proyectos</a>
+            <a href="#contacto" class="ulink js-open-form" data-magnetic>Iniciar un proyecto</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__meta mono">
+        <div>Arquitectura · Interiorismo<br /><span class="muted">Dirección de obra</span></div>
+        <div class="hero__files">
+          <a href="#p-playa">PLAYA_TURQUESA.JPG</a>
+          <a href="#p-interior">INTERIOR_EQUIPETROL.JPG</a>
+          <a href="#p-cabana">CABAÑA_MONTE.JPG</a>
+        </div>
+        <div class="hero__scroll">Desliza ↓<br /><span class="muted">06:00 → 19:00</span></div>
+      </div>
+
+      <div class="hero__word" aria-hidden="true">
+        <span>C</span><span>H</span><span>Ā</span><span>O</span>
+      </div>
+    </section>
+
+    <!-- ============ 01 MANIFIESTO ============ -->
+    <section class="manifesto" id="estudio" data-chapter="01" data-label="Manifiesto">
+      <div class="chapter mono"><span>01 / 09 · Manifiesto</span><span class="js-chapter-time">07:10</span></div>
+      <p class="manifesto__text serif js-words">
+        No dibujamos casas.
+        Dibujamos <span class="pill"><img src="https://images.unsplash.com/photo-1688649720890-5fe44368a9be?auto=format&fit=crop&w=400&h=240&q=70" alt="" /></span> la luz que las atraviesa,
+        la <span class="pill"><img src="https://images.unsplash.com/photo-1752752213389-c8a410dec7de?auto=format&fit=crop&w=400&h=240&q=70" alt="" /></span> materia que las sostiene
+        y el <span class="pill"><img src="https://images.unsplash.com/photo-1781156216610-5c86ca65ed8c?auto=format&fit=crop&w=400&h=240&q=70" alt="" /></span> tiempo que las vuelve hogar.
+      </p>
+      <div class="manifesto__foot">
+        <div class="manifesto__card">
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1601971539134-406196c2800d?auto=format&fit=crop&w=900&q=75" alt="Fachada de hormigón en blanco y negro con ritmo de juntas" loading="lazy" /></figure>
+          <span class="mono tag">JUNTA_01.JPG</span>
+        </div>
+        <div class="manifesto__quote">
+          <p class="serif big-quote">“Dios está<br />en las juntas.”</p>
+          <p class="muted">Donde dos materiales se encuentran, la obra dice la verdad. Por eso dibujamos cada encuentro, cada canto, cada sombra, antes de que exista.</p>
+          <p class="mono small">Criterio de taller · desde el primer trazo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 PRINCIPIOS ============ -->
+    <section class="principles" data-chapter="02" data-label="Principios">
+      <div class="chapter mono"><span>02 / 09 · Principios</span><span class="js-chapter-time">08:30</span></div>
+      <header class="sec-head">
+        <h2 class="serif">Cuatro decisiones<br /><em>antes de un muro.</em></h2>
+        <p class="muted">La arquitectura esencial no se trata de quitar. Se trata de decidir qué se queda, y hacerlo con precisión.</p>
+      </header>
+      <ol class="principles__grid">
+        <li class="pcard">
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1781795485048-3d98b53632db?auto=format&fit=crop&w=900&h=1100&q=75" alt="Casa de hormigón elevada sobre pilares en un paisaje verde y rocoso" loading="lazy" /></figure>
+          <div class="pcard__body"><span class="mono">01 · LUGAR.JPG</span><h3 class="serif">Lugar</h3><p>Leemos el terreno antes de dibujar: el sol del oriente, el viento norte, la lluvia de verano, la sombra del árbol que ya estaba ahí.</p></div>
+        </li>
+        <li class="pcard">
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1688649720890-5fe44368a9be?auto=format&fit=crop&w=900&h=1100&q=75" alt="Edificio de hormigón con sombras nítidas" loading="lazy" /></figure>
+          <div class="pcard__body"><span class="mono">02 · LUZ.JPG</span><h3 class="serif">Luz</h3><p>En el trópico la luz se administra. Aleros profundos, celosías y patios para que entre la claridad y se quede afuera el calor.</p></div>
+        </li>
+        <li class="pcard">
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1752752213389-c8a410dec7de?auto=format&fit=crop&w=900&h=1100&q=75" alt="Pasaje de hormigón enmarcado por listones verticales de madera" loading="lazy" /></figure>
+          <div class="pcard__body"><span class="mono">03 · MATERIA.JPG</span><h3 class="serif">Materia</h3><p>Hormigón visto, madera local, piedra y cal. Pocos materiales, honestos, que envejecen con dignidad.</p></div>
+        </li>
+        <li class="pcard">
+          <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1601971539134-406196c2800d?auto=format&fit=crop&w=900&h=1100&q=75" alt="Detalle de fachada de hormigón con juntas marcadas" loading="lazy" /></figure>
+          <div class="pcard__body"><span class="mono">04 · JUNTA.JPG</span><h3 class="serif">Detalle</h3><p>Cada encuentro está resuelto en plano antes de llegar a obra. Lo que no se dibuja, se improvisa. Y nosotros no improvisamos.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 03 TIEMPO DE CONCRECIÓN (big statement) ============ -->
+    <section class="statement" data-chapter="03" data-label="Concreción">
+      <figure class="statement__media">
+        <img src="https://images.unsplash.com/photo-1735303922672-d444e03dfe5f?auto=format&fit=crop&w=2000&q=78" alt="Columnas de hormigón reflejadas en un espejo de agua" loading="lazy" />
+      </figure>
+      <div class="statement__inner">
+        <div class="chapter mono"><span>03 / 09 · Concreción</span><span class="js-chapter-time">10:00</span></div>
+        <h2 class="serif statement__title">
+          <span class="line"><span>Los planos</span></span>
+          <span class="line"><span>se desvanecen.</span></span>
+          <span class="line"><span><em>La obra queda.</em></span></span>
+        </h2>
+        <p class="statement__sub">Una caja clara, rotunda y precisa, abierta de par en par al horizonte. Ese es el momento que perseguimos en cada proyecto: cuando el dibujo deja de ser promesa y se vuelve lugar.</p>
+      </div>
+    </section>
+
+    <!-- ============ 04 PROYECTOS ============ -->
+    <section class="projects" id="proyectos" data-chapter="04" data-label="Proyectos">
+      <div class="chapter mono"><span>04 / 09 · Proyectos</span><span class="js-chapter-time">12:00</span></div>
+      <header class="sec-head sec-head--row">
+        <h2 class="serif">Obra<br /><em>seleccionada.</em></h2>
+        <a class="ulink mono" href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener" data-magnetic>Seguir el proceso en Instagram ↗</a>
+      </header>
+
+      <div class="projects__list">
+        <article class="proj proj--xl" id="p-playa" data-cursor="Ver">
+          <figure class="proj__media reveal-img"><img src="https://images.unsplash.com/photo-1721222203704-da4b946207a5?auto=format&fit=crop&w=1800&q=78" alt="Playa Turquesa: casa de volúmenes claros con piscina central" loading="lazy" /></figure>
+          <div class="proj__info">
+            <div><h3 class="serif">Playa Turquesa</h3><p class="muted">Vivienda unifamiliar · Obra en curso</p></div>
+            <dl class="mono"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Estado</dt><dd><i class="dot"></i>En obra</dd></div><div><dt>Programa</dt><dd>Residencial</dd></div></dl>
+          </div>
+        </article>
+
+        <article class="proj proj--md" id="p-interior" data-cursor="Ver">
+          <figure class="proj__media reveal-img"><img src="https://images.unsplash.com/photo-1613553474179-e1eda3ea5734?auto=format&fit=crop&w=1400&q=78" alt="Interiorismo de gran escala con materiales cálidos y luz natural" loading="lazy" /></figure>
+          <div class="proj__info">
+            <div><h3 class="serif">Interior Equipetrol</h3><p class="muted">Interiorismo de gran escala</p></div>
+            <dl class="mono"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Estado</dt><dd>En desarrollo</dd></div></dl>
+          </div>
+        </article>
+
+        <article class="proj proj--sm" id="p-cabana" data-cursor="Ver">
+          <figure class="proj__media reveal-img"><img src="https://images.unsplash.com/photo-1716346061633-05578af9f589?auto=format&fit=crop&w=1000&h=1250&q=78" alt="Cabaña con interior luminoso rodeado de vegetación" loading="lazy" /></figure>
+          <div class="proj__info">
+            <div><h3 class="serif">Cabaña del Monte</h3><p class="muted">Refugio en la naturaleza</p></div>
+            <dl class="mono"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Estado</dt><dd>Concepto</dd></div></dl>
+          </div>
+        </article>
+
+        <article class="proj proj--md proj--right" id="p-urubo" data-cursor="Ver">
+          <figure class="proj__media reveal-img"><img src="https://images.unsplash.com/photo-1760067538386-6df24ba8f7a3?auto=format&fit=crop&w=1400&q=78" alt="Casa Urubó: patio con pérgola iluminado de noche" loading="lazy" /></figure>
+          <div class="proj__info">
+            <div><h3 class="serif">Casa Urubó</h3><p class="muted">Vivienda · Patio y pérgola</p></div>
+            <dl class="mono"><div><dt>Año</dt><dd>2024</dd></div><div><dt>Estado</dt><dd>Proyecto ejecutivo</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 05 UN DÍA DE LUZ (pinned) ============ -->
+    <section class="day" data-chapter="05" data-label="Un día de luz">
+      <div class="day__pin">
+        <div class="day__stack">
+          <img class="is-on" src="https://images.unsplash.com/photo-1585549072115-03f8daaf4215?auto=format&fit=crop&w=2000&q=78" alt="Sendero blanco entre palmeras al amanecer" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1783315943625-6c00dc4b265b?auto=format&fit=crop&w=2000&q=78" alt="Patio claro con sombras de mediodía" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1756435292384-1bf32eff7baf?auto=format&fit=crop&w=2000&q=78" alt="Sala amplia con luz de tarde" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1729615385477-2e5ebc2ef43d?auto=format&fit=crop&w=2000&q=78" alt="Terraza con vista al horizonte al atardecer" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1760067538386-6df24ba8f7a3?auto=format&fit=crop&w=2000&q=78" alt="Patio iluminado de noche" loading="lazy" />
+        </div>
+        <div class="day__shade"></div>
+        <div class="day__ui">
+          <div class="chapter mono"><span>05 / 09 · Un día de luz</span><span>Playa Turquesa</span></div>
+          <h2 class="serif day__title">Un día en<br /><em>Playa Turquesa.</em></h2>
+          <div class="day__now">
+            <span class="serif day__clock js-dayclock">06:20</span>
+            <span class="mono js-daytext">El sol entra por el oriente</span>
+          </div>
+          <ol class="day__steps mono">
+            <li class="is-on"><b>06:20</b> Primera luz</li>
+            <li><b>12:00</b> Sombra justa</li>
+            <li><b>16:30</b> Luz rasante</li>
+            <li><b>18:45</b> Horizonte</li>
+            <li><b>21:00</b> Patio encendido</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 SERVICIOS ============ -->
+    <section class="services" data-chapter="06" data-label="Servicios">
+      <div class="chapter mono"><span>06 / 09 · Servicios</span><span class="js-chapter-time">15:00</span></div>
+      <header class="sec-head">
+        <h2 class="serif">Del primer trazo<br /><em>a la última junta.</em></h2>
+      </header>
+      <ul class="svc">
+        <li class="svc__row" data-img="https://images.unsplash.com/photo-1781795485048-3d98b53632db?auto=format&fit=crop&w=700&h=500&q=75">
+          <span class="mono">01</span><h3 class="serif">Arquitectura</h3><p>Viviendas, refugios y proyectos residenciales, desde el anteproyecto hasta el proyecto ejecutivo.</p><span class="svc__arrow">→</span>
+        </li>
+        <li class="svc__row" data-img="https://images.unsplash.com/photo-1714924674541-9e11b2d1dd1d?auto=format&fit=crop&w=700&h=500&q=75">
+          <span class="mono">02</span><h3 class="serif">Interiorismo</h3><p>Espacios interiores de pequeña y gran escala, mobiliario a medida y selección de materiales.</p><span class="svc__arrow">→</span>
+        </li>
+        <li class="svc__row" data-img="https://images.unsplash.com/photo-1735303922672-d444e03dfe5f?auto=format&fit=crop&w=700&h=500&q=75">
+          <span class="mono">03</span><h3 class="serif">Dirección de obra</h3><p>Acompañamos la construcción jornada a jornada para que lo dibujado sea lo construido.</p><span class="svc__arrow">→</span>
+        </li>
+        <li class="svc__row" data-img="https://images.unsplash.com/photo-1776313756912-8456579ea487?auto=format&fit=crop&w=700&h=500&q=75">
+          <span class="mono">04</span><h3 class="serif">Visualización</h3><p>Render, dibujo arquitectónico y maquetas para decidir con certeza antes de construir.</p><span class="svc__arrow">→</span>
+        </li>
+      </ul>
+      <div class="svc__float" aria-hidden="true"><img alt="" /></div>
+    </section>
+
+    <!-- ============ 07 PROCESO ============ -->
+    <section class="process" id="proceso" data-chapter="07" data-label="Proceso">
+      <div class="chapter mono"><span>07 / 09 · Proceso</span><span class="js-chapter-time">17:00</span></div>
+      <div class="process__grid">
+        <header class="sec-head process__head">
+          <h2 class="serif">Cinco pasos,<br /><em>una sola idea.</em></h2>
+          <p class="muted">Un proceso claro para que sepas siempre en qué punto está tu proyecto, qué decisión sigue y por qué.</p>
+          <a href="#contacto" class="btn js-open-form" data-magnetic>Iniciar un proyecto <span>→</span></a>
+        </header>
+        <ol class="steps">
+          <li><span class="mono">01</span><div><h3 class="serif">Escucha</h3><p>Visitamos el terreno o el espacio. Entendemos cómo vives, qué necesitas y qué no.</p></div></li>
+          <li><span class="mono">02</span><div><h3 class="serif">Concepto</h3><p>Una idea rectora, croquis y volumetrías. Aquí se decide el carácter del proyecto.</p></div></li>
+          <li><span class="mono">03</span><div><h3 class="serif">Anteproyecto</h3><p>Plantas, cortes, materiales y render. Ajustamos juntos hasta que todo encaje.</p></div></li>
+          <li><span class="mono">04</span><div><h3 class="serif">Proyecto ejecutivo</h3><p>Cada detalle constructivo dibujado, cada junta resuelta. Listo para cotizar y construir.</p></div></li>
+          <li><span class="mono">05</span><div><h3 class="serif">Obra</h3><p>Dirección y seguimiento en obra hasta la entrega de llaves.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee serif" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Luz <i>·</i> Materia <i>·</i> Tiempo <i>·</i> Lugar <i>·</i> Detalle <i>·</i></span>
+        <span>Luz <i>·</i> Materia <i>·</i> Tiempo <i>·</i> Lugar <i>·</i> Detalle <i>·</i></span>
+      </div>
+    </div>
+
+    <!-- ============ 08 ESTUDIO / NUMEROS ============ -->
+    <section class="numbers" data-chapter="08" data-label="Estudio">
+      <div class="chapter mono"><span>08 / 09 · Estudio</span><span class="js-chapter-time">18:30</span></div>
+      <div class="numbers__grid">
+        <div class="num"><b class="serif" data-count="4">0</b><span class="mono">Disciplinas, un solo equipo</span></div>
+        <div class="num"><b class="serif" data-count="100" data-suffix="%">0</b><span class="mono">Detalles dibujados antes de obra</span></div>
+        <div class="num"><b class="serif" data-count="1">0</b><span class="mono">Interlocutor de principio a fin</span></div>
+        <div class="num"><b class="serif" data-count="0">0</b><span class="mono">Juntas improvisadas</span></div>
+      </div>
+      <blockquote class="voice">
+        <p class="serif">“Nos complace compartir la evolución de uno de nuestros proyectos de interiorismo más significativos: una obra donde la conceptualización espacial y el rigor técnico se unen.”</p>
+        <footer class="mono">CHĀO · Interiorismo de gran escala, 2026</footer>
+      </blockquote>
+    </section>
+
+    <!-- ============ 09 CONTACTO ============ -->
+    <section class="contact" id="contacto" data-chapter="09" data-label="Contacto">
+      <figure class="contact__media"><img src="https://images.unsplash.com/photo-1729615385477-2e5ebc2ef43d?auto=format&fit=crop&w=2200&q=78" alt="Terraza abierta al horizonte al caer la tarde" loading="lazy" /></figure>
+      <div class="contact__shade"></div>
+      <div class="contact__inner">
+        <div class="chapter mono"><span>09 / 09 · Contacto</span><span>19:00 · Horizonte</span></div>
+        <h2 class="serif contact__title">Empecemos con<br /><em>una conversación.</em></h2>
+        <p class="lead">Cuéntanos dónde quieres vivir, trabajar o descansar. Te diremos cómo puede sentirse.</p>
+        <div class="contact__ctas">
+          <button class="btn btn--light js-open-form" data-magnetic>Iniciar un proyecto <span>→</span></button>
+          <a class="btn btn--ghost" href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener" data-magnetic>@chao_arquitectura ↗</a>
+        </div>
+        <p class="mono small muted">Tres pasos, dos minutos. Respondemos en dos días hábiles.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="foot__row mono">
+      <div>CHĀO Arquitectura<br /><span class="muted">Santa Cruz de la Sierra, Bolivia</span></div>
+      <div>Arquitectura · Interiorismo<br /><span class="muted">Dirección de obra · Visualización</span></div>
+      <div><a href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener" class="ulink">Instagram ↗</a><br /><a href="#inicio" class="ulink js-top">Volver arriba ↑</a></div>
+      <div class="muted">© <span class="js-year">2026</span> CHĀO<br />Todos los derechos reservados</div>
+    </div>
+    <div class="foot__word" aria-hidden="true"><span>C</span><span>H</span><span>Ā</span><span>O</span></div>
+  </footer>
+
+  <!-- ============ PROJECT FORM (dialog) ============ -->
+  <div class="form-wrap" role="dialog" aria-modal="true" aria-labelledby="form-title" hidden>
+    <div class="form-wrap__bg js-close-form"></div>
+    <aside class="form-panel">
+      <div class="form-panel__media"><img src="https://images.unsplash.com/photo-1781156216610-5c86ca65ed8c?auto=format&fit=crop&w=1000&q=75" alt="" /></div>
+      <form class="form" novalidate>
+        <div class="form__top mono">
+          <span id="form-title">Iniciar un proyecto</span>
+          <span><b class="js-step">01</b> / 03</span>
+          <button type="button" class="js-close-form form__close">Cerrar ✕</button>
+        </div>
+
+        <fieldset class="fstep is-on" data-step="1">
+          <legend class="serif">¿Dónde imaginas tu proyecto?</legend>
+          <label class="field"><span class="mono">Ciudad, zona o terreno</span><input name="lugar" required placeholder="Ej. Urubó, Equipetrol, Samaipata…" /></label>
+          <span class="mono small muted">Tipo de proyecto</span>
+          <div class="chips">
+            <label><input type="radio" name="tipo" value="Vivienda" checked /><span>Vivienda</span></label>
+            <label><input type="radio" name="tipo" value="Interiorismo" /><span>Interiorismo</span></label>
+            <label><input type="radio" name="tipo" value="Refugio / cabaña" /><span>Refugio</span></label>
+            <label><input type="radio" name="tipo" value="Otro" /><span>Otro</span></label>
+          </div>
+          <button type="button" class="btn btn--light js-next">Siguiente <span>→</span></button>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="2">
+          <legend class="serif">¿Qué escala tiene?</legend>
+          <div class="range">
+            <output class="serif js-m2">180 m²</output>
+            <input type="range" name="m2" min="40" max="1200" step="10" value="180" aria-label="Superficie aproximada en metros cuadrados" />
+            <div class="mono small muted range__ends"><span>40 m²</span><span>1.200 m²+</span></div>
+          </div>
+          <span class="mono small muted">¿Cuándo te gustaría empezar?</span>
+          <div class="chips">
+            <label><input type="radio" name="cuando" value="Lo antes posible" checked /><span>Ya</span></label>
+            <label><input type="radio" name="cuando" value="En 3–6 meses" /><span>3–6 meses</span></label>
+            <label><input type="radio" name="cuando" value="Solo explorando" /><span>Explorando</span></label>
+          </div>
+          <button type="button" class="btn btn--light js-next">Siguiente <span>→</span></button>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="3">
+          <legend class="serif">¿Cómo te contactamos?</legend>
+          <label class="field"><span class="mono">Nombre</span><input name="nombre" required autocomplete="name" /></label>
+          <label class="field"><span class="mono">Email o WhatsApp</span><input name="contacto" required autocomplete="email" /></label>
+          <label class="field"><span class="mono">Algo más (opcional)</span><textarea name="nota" rows="2"></textarea></label>
+          <button type="submit" class="btn btn--light">Enviar <span>→</span></button>
+          <p class="mono small muted">Al enviar, copiamos tu mensaje y abrimos nuestro Instagram para que lo pegues en un mensaje directo.</p>
+        </fieldset>
+
+        <div class="fstep fstep--done" data-step="4">
+          <p class="mono">Solicitud <b class="js-ref">CH-0000</b> · Lista</p>
+          <p class="serif done__title">Gracias.<br /><em>Ahora, la luz.</em></p>
+          <p class="muted">Tu mensaje ya está copiado. Pégalo en el chat de Instagram que acabamos de abrir y te respondemos en dos días hábiles.</p>
+          <a class="btn btn--light js-ig" href="https://ig.me/m/chao_arquitectura" target="_blank" rel="noopener">Abrir Instagram <span>↗</span></a>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="/main.js" defer></script>
+</body>
+</html>
