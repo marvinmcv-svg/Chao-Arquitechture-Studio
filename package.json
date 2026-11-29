@@ -1,0 +1,13 @@
+{
+  "name": "chao-arquitectura",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tests/server.mjs",
+    "test": "playwright test --trace off",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

@@ -371,6 +371,7 @@
         <p class="lead">Cuéntanos dónde quieres vivir. Te diremos cómo puede sentirse.</p>
         <div class="contact__ctas">
           <button class="btn btn--light js-open-form">Iniciar un proyecto <span>→</span></button>
+          <button class="btn btn--ghost" type="button" data-open-alero>Preguntar a Alero <span>●</span></button>
           <a class="btn btn--ghost" href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener">@chao_arquitectura ↗</a>
         </div>
         <p class="mono small">Tres pasos, dos minutos. Respondemos en dos días hábiles.</p>
@@ -448,9 +449,39 @@
     </aside>
   </div>
 
+  <!-- ============ ALERO · AI RECEPTIONIST ============ -->
+  <div id="alero" class="alero" data-state="idle">
+    <button class="alero__launcher" type="button" aria-expanded="false" aria-controls="alero-panel">
+      <span class="alero__orb" aria-hidden="true"><i></i></span>
+      <span class="alero__launchtext"><b>Alero</b><span class="mono">Pregúntame · voz o texto</span></span>
+    </button>
+    <section class="alero__panel" id="alero-panel" role="dialog" aria-label="Alero, recepción de CHĀO" hidden>
+      <header class="alero__head">
+        <span class="alero__orb" aria-hidden="true"><i></i></span>
+        <div class="alero__title"><b>Alero</b><span class="mono alero__status" aria-live="polite">Recepción · en línea</span></div>
+        <button class="alero__lang mono" type="button">EN</button>
+        <button class="alero__tts" type="button" aria-pressed="false" aria-label="Respuestas por voz">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button class="alero__close" type="button" aria-label="Cerrar">✕</button>
+      </header>
+      <div class="alero__log" role="log" aria-live="polite" data-lenis-prevent></div>
+      <div class="alero__chips" data-lenis-prevent></div>
+      <form class="alero__form" autocomplete="off">
+        <button class="alero__mic" type="button" aria-pressed="false" aria-label="Hablar con Alero">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <input class="alero__input" name="q" maxlength="600" placeholder="Escribe o habla con Alero…" aria-label="Mensaje para Alero" />
+        <button class="alero__send" type="submit" aria-label="Enviar">→</button>
+      </form>
+      <p class="alero__note mono">IA · responde con datos publicados por CHĀO</p>
+    </section>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="/main.js" defer></script>
+  <script type="module" src="/concierge.js"></script>
 </body>
 </html>
