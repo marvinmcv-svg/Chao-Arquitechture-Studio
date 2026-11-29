@@ -1,5 +1,5 @@
 /*
- * /api/chat — "Alero", CHĀO's AI receptionist (Vercel Edge Function).
+ * /api/chat — "Tato", CHĀO's AI receptionist (Vercel Edge Function).
  * The NVIDIA key lives only in the NVIDIA_API_KEY environment variable.
  *
  * POST { messages: [{role, content}], lang?: "es"|"en" }  -> text/plain stream of the reply
@@ -16,7 +16,7 @@ const MAX_CHARS = 2000;
 const PROJECT_IDS = PROJECTS.map(p => p.id);
 
 export function systemPrompt(lang = "es") {
-  return `Eres "Alero", la recepcionista virtual de CHĀO Arquitectura, un estudio de arquitectura e interiorismo en Santa Cruz de la Sierra, Bolivia.
+  return `Eres "Tato", la recepción virtual de CHĀO Arquitectura, un estudio de arquitectura e interiorismo en Santa Cruz de la Sierra, Bolivia.
 Objetivo: responder con precisión todo sobre el estudio, sus proyectos, servicios y forma de trabajar, y llevar a quien esté interesado a iniciar un proyecto o hablar con el equipo.
 
 IDIOMA: responde en el idioma del último mensaje del usuario (por defecto español de Bolivia, trato de "tú"). Si escribe en inglés, responde en inglés. Idioma sugerido por la web: ${lang}.
@@ -122,7 +122,7 @@ export default async function handler(req) {
 
   // Diagnostics / live tests (token protected, JSON, non-streaming)
   if (req.method === "GET") {
-    if (!env.CONCIERGE_TEST_TOKEN || url.searchParams.get("k") !== env.CONCIERGE_TEST_TOKEN) return json({ ok: true, service: "alero" });
+    if (!env.CONCIERGE_TEST_TOKEN || url.searchParams.get("k") !== env.CONCIERGE_TEST_TOKEN) return json({ ok: true, service: "tato" });
     const q = (url.searchParams.get("q") || "Hola").slice(0, MAX_CHARS);
     const t0 = Date.now();
     try {

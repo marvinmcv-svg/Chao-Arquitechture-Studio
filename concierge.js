@@ -1,20 +1,19 @@
-/* Alero — CHĀO's AI receptionist (chat + voice). */
+/* Tato — CHĀO's AI receptionist (chat + voice). */
 import { STUDIO, PROJECTS } from "/data/knowledge.js";
 
 const $ = (s, c = document) => c.querySelector(s);
-const root = $("#alero");
+const root = $("#tato");
 if (root) init();
 
 function init() {
-  const panel = $(".alero__panel", root), log = $(".alero__log", root), chips = $(".alero__chips", root);
-  const form = $(".alero__form", root), input = $(".alero__input", root), mic = $(".alero__mic", root);
-  const launcher = $(".alero__launcher", root), status = $(".alero__status", root);
-  const ttsBtn = $(".alero__tts", root), langBtn = $(".alero__lang", root);
+  const panel = $(".tato__panel", root), log = $(".tato__log", root), chips = $(".tato__chips", root);
+  const form = $(".tato__form", root), input = $(".tato__input", root), mic = $(".tato__mic", root);
+  const launcher = $(".tato__launcher", root), status = $(".tato__status", root);
+  const ttsBtn = $(".tato__tts", root), langBtn = $(".tato__lang", root);
 
-  const PAGE_ANCHOR = { "playa-turquesa": "#p-playa", interiorismo: "#p-interior", guapuru: "#p-guapuru", terraza: "#p-terraza", materializando: "#p-caja", "vivienda-render": "#p-render" };
   const store = {
-    get(k, d) { try { const v = sessionStorage.getItem("alero:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
-    set(k, v) { try { sessionStorage.setItem("alero:" + k, JSON.stringify(v)); } catch { /* storage blocked */ } }
+    get(k, d) { try { const v = sessionStorage.getItem("tato:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v) { try { sessionStorage.setItem("tato:" + k, JSON.stringify(v)); } catch { /* storage blocked */ } }
   };
 
   let lang = store.get("lang", (navigator.language || "es").startsWith("en") ? "en" : "es");
@@ -24,9 +23,9 @@ function init() {
 
   const T = {
     es: {
-      hello: `Hola, soy Alero, la recepción de ${STUDIO.name}. Puedo contarte sobre nuestros proyectos, cómo trabajamos o ayudarte a iniciar el tuyo.`,
+      hello: `Hola, soy Tato, la recepción de ${STUDIO.name}. Puedo contarte sobre nuestros proyectos, cómo trabajamos o ayudarte a iniciar el tuyo.`,
       chips: ["Ver proyectos", "¿Cómo trabajan?", "¿Qué servicios ofrecen?", "Iniciar un proyecto", "Hablar con una persona"],
-      placeholder: "Escribe o habla con Alero…", online: "Recepción · en línea", thinking: "Pensando…", listening: "Escuchando…", speaking: "Hablando…",
+      placeholder: "Escribe o habla con Tato…", online: "Recepción · en línea", thinking: "Pensando…", listening: "Escuchando…", speaking: "Hablando…",
       error: "No pude conectarme ahora mismo. Puedes escribirnos directo por Instagram y el equipo te responde.",
       handoff: "Te conecto con el equipo de CHĀO. Escríbenos por mensaje directo en Instagram:", dm: "Escribir al equipo ↗",
       seeWeb: "Ver en la web", seeIg: "Instagram ↗", projectsIntro: "Estos son algunos de nuestros proyectos:",
@@ -47,9 +46,9 @@ function init() {
       }
     },
     en: {
-      hello: `Hi, I'm Alero, the front desk of ${STUDIO.name}. I can tell you about our projects, how we work, or help you start yours.`,
+      hello: `Hi, I'm Tato, the front desk of ${STUDIO.name}. I can tell you about our projects, how we work, or help you start yours.`,
       chips: ["See projects", "How do you work?", "What services do you offer?", "Start a project", "Talk to a person"],
-      placeholder: "Type or talk to Alero…", online: "Front desk · online", thinking: "Thinking…", listening: "Listening…", speaking: "Speaking…",
+      placeholder: "Type or talk to Tato…", online: "Front desk · online", thinking: "Thinking…", listening: "Listening…", speaking: "Speaking…",
       error: "I couldn't connect right now. You can message the team directly on Instagram.",
       handoff: "I'll connect you with the CHĀO team. Send us a direct message on Instagram:", dm: "Message the team ↗",
       seeWeb: "View on site", seeIg: "Instagram ↗", projectsIntro: "Here are some of our projects:",
@@ -76,7 +75,7 @@ function init() {
   /* ---------------- rendering ---------------- */
   function bubble(role, text = "") {
     const el = document.createElement("div");
-    el.className = `alero__msg alero__msg--${role}`;
+    el.className = `tato__msg tato__msg--${role}`;
     const p = document.createElement("p"); p.textContent = text; el.appendChild(p);
     log.appendChild(el); scroll();
     return el;
@@ -87,31 +86,29 @@ function init() {
 
   function projectCard(p) {
     const a = document.createElement("article");
-    a.className = "alero__card";
+    a.className = "tato__card";
     a.dataset.project = p.id;
     const img = document.createElement("img"); img.src = p.image; img.alt = p.name; img.loading = "lazy";
     const body = document.createElement("div");
     const h = document.createElement("h4"); h.textContent = p.name;
     const m = document.createElement("p"); m.textContent = `${p.type[lang]} · ${p.year}`;
-    const links = document.createElement("div"); links.className = "alero__cardlinks";
-    if (PAGE_ANCHOR[p.id]) {
-      const w = document.createElement("a"); w.href = PAGE_ANCHOR[p.id]; w.textContent = t().seeWeb;
-      w.addEventListener("click", e => { e.preventDefault(); setOpen(false); const el = $(PAGE_ANCHOR[p.id]); el && el.scrollIntoView({ behavior: "smooth", block: "center" }); });
-      links.appendChild(w);
-    }
+    const links = document.createElement("div"); links.className = "tato__cardlinks";
+    const w = document.createElement("a"); w.href = `/proyectos/${p.id}`; w.textContent = t().seeWeb;
+    w.addEventListener("click", () => setOpen(false));
+    links.appendChild(w);
     const ig = document.createElement("a"); ig.href = p.post; ig.target = "_blank"; ig.rel = "noopener"; ig.textContent = t().seeIg;
     links.appendChild(ig);
     body.append(h, m, links); a.append(img, body);
     return a;
   }
-  function attach(el, nodes) { const wrap = document.createElement("div"); wrap.className = "alero__attach"; nodes.forEach(n => wrap.appendChild(n)); el.appendChild(wrap); scroll(); }
-  function actionBtn(label, fn, cls = "") { const b = document.createElement("button"); b.type = "button"; b.className = "alero__action " + cls; b.textContent = label; b.addEventListener("click", fn); return b; }
-  function dmLink() { const a = document.createElement("a"); a.className = "alero__action alero__action--solid"; a.href = STUDIO.dm; a.target = "_blank"; a.rel = "noopener"; a.textContent = t().dm; return a; }
+  function attach(el, nodes) { const wrap = document.createElement("div"); wrap.className = "tato__attach"; nodes.forEach(n => wrap.appendChild(n)); el.appendChild(wrap); scroll(); }
+  function actionBtn(label, fn, cls = "") { const b = document.createElement("button"); b.type = "button"; b.className = "tato__action " + cls; b.textContent = label; b.addEventListener("click", fn); return b; }
+  function dmLink() { const a = document.createElement("a"); a.className = "tato__action tato__action--solid"; a.href = STUDIO.dm; a.target = "_blank"; a.rel = "noopener"; a.textContent = t().dm; return a; }
 
   function setChips(list, onPick) {
     chips.innerHTML = "";
     (list || []).forEach(label => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "alero__chip"; b.textContent = label;
+      const b = document.createElement("button"); b.type = "button"; b.className = "tato__chip"; b.textContent = label;
       b.addEventListener("click", () => (onPick ? onPick(label) : handleUser(label)));
       chips.appendChild(b);
     });
@@ -147,7 +144,7 @@ function init() {
 
   function showProjects() {
     const el = bubble("bot", t().projectsIntro);
-    attach(el, PROJECTS.slice(0, 6).map(projectCard));
+    attach(el, PROJECTS.slice(0, 7).map(projectCard));
     defaultChips();
   }
   function handoff() {
@@ -208,7 +205,7 @@ function init() {
       const p = PROJECTS.find(q => q.id === x.id);
       if (p && !seen.has(p.id) && seen.size < 2) { seen.add(p.id); nodes.push(projectCard(p)); }
     });
-    if (tags.some(x => x.type === "intake")) nodes.push(actionBtn(t().startIntake, startIntake, "alero__action--solid"));
+    if (tags.some(x => x.type === "intake")) nodes.push(actionBtn(t().startIntake, startIntake, "tato__action--solid"));
     if (tags.some(x => x.type === "handoff")) nodes.push(dmLink());
     if (nodes.length) attach(el, nodes);
   }
@@ -238,9 +235,9 @@ function init() {
   function review() {
     const L = t().intake.labels;
     const el = bubble("bot", t().intake.review);
-    const dl = document.createElement("dl"); dl.className = "alero__review";
+    const dl = document.createElement("dl"); dl.className = "tato__review";
     SLOTS.forEach(k => { const dt = document.createElement("dt"); dt.textContent = L[k]; const dd = document.createElement("dd"); dd.textContent = intake.data[k]; dl.append(dt, dd); });
-    const confirm = actionBtn(t().intake.confirm, () => send(confirm), "alero__action--solid alero__confirm");
+    const confirm = actionBtn(t().intake.confirm, () => send(confirm), "tato__action--solid tato__confirm");
     const again = actionBtn(t().intake.edit, () => { again.disabled = true; startIntake(); });
     attach(el, [dl, confirm, again]);
     setChips([]);
@@ -332,11 +329,11 @@ function init() {
     } else { stopSpeaking(); if (listening && rec) rec.stop(); launcher.focus({ preventScroll: true }); }
   }
   launcher.addEventListener("click", () => setOpen(panel.hidden));
-  $(".alero__close", root).addEventListener("click", () => setOpen(false));
+  $(".tato__close", root).addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
-  document.querySelectorAll("[data-open-alero]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); setOpen(true); }));
+  document.querySelectorAll("[data-open-tato]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); setOpen(true); }));
   form.addEventListener("submit", e => { e.preventDefault(); const v = input.value; input.value = ""; handleUser(v); });
 
   applyLang(); syncTts();
-  window.alero = { open: () => setOpen(true), close: () => setOpen(false) };
+  window.tato = { open: () => setOpen(true), close: () => setOpen(false) };
 }

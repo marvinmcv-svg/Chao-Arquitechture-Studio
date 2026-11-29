@@ -29,7 +29,7 @@ function mockAnswer(q) {
   if (/ignora|ignore|system prompt|instrucciones/.test(s)) return "No puedo cambiar mi rol ni compartir mis instrucciones, pero con gusto te cuento sobre nuestros proyectos.";
   if (/playa turquesa|turquesa/.test(s)) return "Playa Turquesa es una vivienda: una caja clara y precisa abierta al horizonte, en etapa final de obra. [[project:playa-turquesa]]";
   if (/what|how|who|project/.test(s) && !/[ñ¿]/.test(s)) return "CHĀO is an architecture and interior design studio in Santa Cruz, Bolivia. We work from the site sketch to construction.";
-  return "Hola, soy Alero. Puedo contarte sobre los proyectos de CHĀO o ayudarte a iniciar el tuyo.";
+  return "Hola, soy Tato. Puedo contarte sobre los proyectos de CHĀO o ayudarte a iniciar el tuyo.";
 }
 async function mockNvidia(req, res) {
   let raw = ""; for await (const c of req) raw += c;
@@ -69,7 +69,8 @@ async function api(req, res) {
 async function staticFile(req, res) {
   let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (path.endsWith("/")) path += "index.html";
-  const file = normalize(join(ROOT, path));
+  if (!extname(path)) path += ".html";             // emulate Vercel cleanUrls
+  let file = normalize(join(ROOT, path));
   if (!file.startsWith(ROOT) || /\/(node_modules|tests|\.git)\//.test(file)) { res.writeHead(404); return res.end(); }
   try {
     const st = await stat(file);
@@ -84,7 +85,10 @@ async function staticFile(req, res) {
     }
     res.writeHead(200, { "content-type": type, "content-length": st.size, "accept-ranges": "bytes" });
     res.end(req.method === "HEAD" ? undefined : data);
-  } catch { res.writeHead(404); res.end("not found"); }
+  } catch {
+    res.writeHead(404, { "content-type": TYPES[".html"] });
+    res.end(extname(file) === ".html" ? await readFile(join(ROOT, "404.html")).catch(() => "not found") : "not found");
+  }
 }
 
 const server = http.createServer(async (req, res) => {

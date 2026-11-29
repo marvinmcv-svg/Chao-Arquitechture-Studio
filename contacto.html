@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contacto — CHĀO Arquitectura</title>
+  <meta name="description" content="Inicia tu proyecto con CHĀO Arquitectura en Santa Cruz de la Sierra, Bolivia: tres pasos, dos minutos." />
+  <link rel="canonical" href="https://chao-arquitectura.vercel.app/contacto" />
+  <meta name="theme-color" content="#111110" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CHĀO Arquitectura" />
+  <meta property="og:title" content="Contacto — CHĀO Arquitectura" />
+  <meta property="og:description" content="Inicia tu proyecto con CHĀO Arquitectura en Santa Cruz de la Sierra, Bolivia: tres pasos, dos minutos." />
+  <meta property="og:url" content="https://chao-arquitectura.vercel.app/contacto" />
+  <meta property="og:image" content="https://chao-arquitectura.vercel.app/media/pt-ventana.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("chao:seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body class="page is-contact">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">Ver</span></div>
+
+  <header class="top">
+    <a class="top__brand" href="/" aria-label="CHĀO Arquitectura, inicio">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36V14a10 10 0 0 1 10-10h12a10 10 0 0 1 10 10v22h-9V16a3 3 0 0 0-3-3h-8a3 3 0 0 0-3 3v20z" fill="currentColor"/></svg>
+      <span class="mono">CHĀO<br />Arquitectura</span>
+    </a>
+    <div class="top__place mono">Santa Cruz — Bolivia<br />Arquitectura · Interiorismo</div>
+    <nav class="top__nav mono" aria-label="Principal">
+      <a href="/proyectos">Proyectos</a>
+      <a href="/estudio">Estudio</a>
+      <a href="/metodo">Método</a>
+      <a href="/contacto" aria-current="page">Contacto</a>
+    </nav>
+    <div class="top__live mono">
+      <span>Ahora: <b class="js-scale">1:1000</b></span>
+      <span>Santa Cruz, <b class="js-clock">--:--</b></span>
+    </div>
+    <button class="top__menu mono" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menú móvil">
+      <a href="/"><small class="mono">00</small>Inicio</a>
+      <a href="/proyectos"><small class="mono">01</small>Proyectos</a>
+      <a href="/estudio"><small class="mono">02</small>Estudio</a>
+      <a href="/metodo"><small class="mono">03</small>Método</a>
+      <a href="/contacto" aria-current="page"><small class="mono">04</small>Contacto</a>
+    </nav>
+    <div class="menu__foot mono">
+      <a href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener">Instagram ↗</a>
+      <button type="button" data-open-tato>Hablar con Tato ●</button>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="cpage" data-scale="1:1">
+      <div class="cpage__media"><img src="/media/pt-ventana.jpg" alt="Playa Turquesa: ventana vertical en un muro de hormigón" /><span class="mono">1:1 · Playa Turquesa</span></div>
+      <div class="cpage__main">
+        <div class="chapter mono"><span>Contacto · Iniciar un proyecto</span><span>1:1</span></div>
+        <h1 class="serif cpage__title"><span class="line"><span>Empecemos</span></span><span class="line"><span><em>en el terreno.</em></span></span></h1>
+        <p class="lead">Tres pasos, dos minutos. Respondemos en dos días hábiles.</p>
+
+        <form class="form" novalidate aria-labelledby="form-title">
+          <div class="form__top mono">
+            <span id="form-title">Solicitud de proyecto</span>
+            <span><b class="js-step">01</b> / 03</span>
+          </div>
+          <div class="form__progress" aria-hidden="true"><i class="js-progress"></i></div>
+
+          <fieldset class="fstep is-on" data-step="1">
+            <legend class="serif">¿Dónde imaginas tu proyecto?</legend>
+            <label class="field"><span class="mono">Ciudad, zona o terreno</span><input name="lugar" required placeholder="Ej. Urubó, Equipetrol, Samaipata…" /></label>
+            <span class="mono small muted">Tipo de proyecto</span>
+            <div class="chips">
+              <label><input type="radio" name="tipo" value="Vivienda" checked /><span>Vivienda</span></label>
+              <label><input type="radio" name="tipo" value="Interiorismo" /><span>Interiorismo</span></label>
+              <label><input type="radio" name="tipo" value="Render / visualización" /><span>Render</span></label>
+              <label><input type="radio" name="tipo" value="Otro" /><span>Otro</span></label>
+            </div>
+            <div class="fstep__nav"><button type="button" class="btn btn--light js-next">Siguiente <span>→</span></button></div>
+          </fieldset>
+
+          <fieldset class="fstep" data-step="2">
+            <legend class="serif">¿Qué escala tiene?</legend>
+            <div class="range">
+              <output class="serif js-m2">180 m²</output>
+              <input type="range" name="m2" min="40" max="1200" step="10" value="180" aria-label="Superficie aproximada en metros cuadrados" />
+              <div class="mono small muted range__ends"><span>40 m²</span><span>1.200 m²+</span></div>
+            </div>
+            <span class="mono small muted">¿Cuándo te gustaría empezar?</span>
+            <div class="chips">
+              <label><input type="radio" name="cuando" value="Lo antes posible" checked /><span>Ya</span></label>
+              <label><input type="radio" name="cuando" value="En 3–6 meses" /><span>3–6 meses</span></label>
+              <label><input type="radio" name="cuando" value="Solo explorando" /><span>Explorando</span></label>
+            </div>
+            <div class="fstep__nav"><button type="button" class="btn btn--ghost js-back"><span>←</span> Atrás</button><button type="button" class="btn btn--light js-next">Siguiente <span>→</span></button></div>
+          </fieldset>
+
+          <fieldset class="fstep" data-step="3">
+            <legend class="serif">¿Cómo te contactamos?</legend>
+            <label class="field"><span class="mono">Nombre</span><input name="nombre" required autocomplete="name" /></label>
+            <label class="field"><span class="mono">Email o WhatsApp</span><input name="contacto" required autocomplete="email" /></label>
+            <label class="field"><span class="mono">Algo más (opcional)</span><textarea name="nota" rows="2"></textarea></label>
+            <div class="fstep__nav"><button type="button" class="btn btn--ghost js-back"><span>←</span> Atrás</button><button type="submit" class="btn btn--light">Enviar <span>→</span></button></div>
+            <p class="mono small muted">Al enviar, copiamos tu mensaje y abrimos nuestro Instagram para que lo pegues en un mensaje directo.</p>
+          </fieldset>
+
+          <div class="fstep fstep--done" data-step="4">
+            <p class="mono">Solicitud <b class="js-ref">CH-0000</b> · Lista</p>
+            <p class="serif done__title">Gracias.<br />Ahora, el terreno.</p>
+            <p class="muted">Tu mensaje ya está copiado. Pégalo en el chat de Instagram que acabamos de abrir y te respondemos en dos días hábiles.</p>
+            <a class="btn btn--light" href="https://ig.me/m/chao_arquitectura" target="_blank" rel="noopener">Abrir Instagram <span>↗</span></a>
+          </div>
+        </form>
+
+        <div class="cpage__alt">
+          <div><span class="mono muted">Mensaje directo</span><a class="serif" href="https://ig.me/m/chao_arquitectura" target="_blank" rel="noopener">@chao_arquitectura ↗</a></div>
+          <div><span class="mono muted">Recepción 24/7</span><button class="serif" type="button" data-open-tato>Hablar con Tato ●</button></div>
+          <div><span class="mono muted">Estudio</span><p class="serif">Santa Cruz de la Sierra, Bolivia · <span class="js-clock">--:--</span></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__cta">
+      <p class="serif">¿Tienes un terreno<br /><em>o un espacio?</em></p>
+      <a class="btn btn--light" href="/contacto">Iniciar un proyecto <span>→</span></a>
+    </div>
+    <div class="foot__row mono">
+      <div>CHĀO Arquitectura<br /><span class="muted">Santa Cruz de la Sierra, Bolivia</span></div>
+      <nav class="foot__nav" aria-label="Pie de página">
+        <a href="/">Inicio</a><a href="/proyectos">Proyectos</a><a href="/estudio">Estudio</a><a href="/metodo">Método</a><a href="/contacto">Contacto</a>
+      </nav>
+      <div><a href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener" class="ulink">Instagram ↗</a><br /><button type="button" class="ulink" data-open-tato>Hablar con Tato</button><br /><a href="#main" class="ulink js-top">Volver arriba ↑</a></div>
+      <div class="muted">© <span class="js-year">2026</span> CHĀO<br />Fotografía y video: CHĀO</div>
+    </div>
+    <div class="foot__word" aria-hidden="true"><span>C</span><span>H</span><span>Ā</span><span>O</span></div>
+  </footer>
+
+  <!-- ============ TATO · AI RECEPTIONIST ============ -->
+  <div id="tato" class="tato" data-state="idle">
+    <button class="tato__launcher" type="button" aria-expanded="false" aria-controls="tato-panel">
+      <span class="tato__orb" aria-hidden="true"><i></i></span>
+      <span class="tato__launchtext"><b>Tato</b><span class="mono">Recepción · voz o texto</span></span>
+    </button>
+    <section class="tato__panel" id="tato-panel" role="dialog" aria-label="Tato, recepción de CHĀO" hidden>
+      <header class="tato__head">
+        <span class="tato__orb" aria-hidden="true"><i></i></span>
+        <div class="tato__title"><b>Tato</b><span class="mono tato__status" aria-live="polite">Recepción · en línea</span></div>
+        <button class="tato__lang mono" type="button">EN</button>
+        <button class="tato__tts" type="button" aria-pressed="false" aria-label="Respuestas por voz">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button class="tato__close" type="button" aria-label="Cerrar">✕</button>
+      </header>
+      <div class="tato__log" role="log" aria-live="polite"></div>
+      <div class="tato__chips"></div>
+      <form class="tato__form" autocomplete="off">
+        <button class="tato__mic" type="button" aria-pressed="false" aria-label="Hablar con Tato">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <input class="tato__input" name="q" maxlength="600" placeholder="Escribe o habla con Tato…" aria-label="Mensaje para Tato" />
+        <button class="tato__send" type="submit" aria-label="Enviar">→</button>
+      </form>
+      <p class="tato__note mono">IA · responde con datos publicados por CHĀO</p>
+    </section>
+  </div>
+
+  <script src="/main.js?v=6" defer></script>
+  <script type="module" src="/concierge.js?v=6"></script>
+</body>
+</html>

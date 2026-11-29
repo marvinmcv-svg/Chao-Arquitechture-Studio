@@ -1,5 +1,5 @@
 /*
- * CHĀO — knowledge base for the "Alero" receptionist.
+ * CHĀO — knowledge base for the "Tato" receptionist.
  * Single source of truth used by:
  *   - api/chat.js  (server: injected into the model's system prompt)
  *   - concierge.js (browser: project cards, quick answers, intake)

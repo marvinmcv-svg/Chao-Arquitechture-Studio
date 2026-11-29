@@ -5,73 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>CHĀO — Arquitectura esencial · Santa Cruz, Bolivia</title>
   <meta name="description" content="CHĀO es un estudio de arquitectura e interiorismo en Santa Cruz de la Sierra, Bolivia. Dibujamos cada proyecto hasta la escala 1:1." />
+  <link rel="canonical" href="https://chao-arquitectura.vercel.app/" />
   <meta name="theme-color" content="#111110" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CHĀO — Arquitectura esencial" />
-  <meta property="og:description" content="Estudio de arquitectura e interiorismo en Santa Cruz de la Sierra, Bolivia. Dibujado hasta la escala 1:1." />
+  <meta property="og:site_name" content="CHĀO Arquitectura" />
+  <meta property="og:title" content="CHĀO — Arquitectura esencial · Santa Cruz, Bolivia" />
+  <meta property="og:description" content="CHĀO es un estudio de arquitectura e interiorismo en Santa Cruz de la Sierra, Bolivia. Dibujamos cada proyecto hasta la escala 1:1." />
+  <meta property="og:url" content="https://chao-arquitectura.vercel.app/" />
   <meta property="og:image" content="https://chao-arquitectura.vercel.app/media/terraza-pergola.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("chao:seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/media/terraza-pergola.jpg" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
 </head>
-<body class="is-loading">
+<body class="page is-home">
   <a class="skip" href="#main">Saltar al contenido</a>
-
-  <!-- ============ LOADER ============ -->
   <div class="loader" aria-hidden="true">
     <div class="loader__mark"><span>C</span><span>H</span><span>Ā</span><span>O</span></div>
     <div class="loader__meta mono"><span>Escala 1:<b class="loader__count">1000</b></span><span>Santa Cruz — Bolivia</span></div>
     <div class="loader__bar"><i></i></div>
   </div>
-
   <div class="cursor" aria-hidden="true"><span class="cursor__label mono">Ver</span></div>
 
-  <!-- ============ HEADER ============ -->
   <header class="top">
-    <a class="top__brand" href="#inicio" aria-label="CHĀO Arquitectura, inicio">
+    <a class="top__brand" href="/" aria-label="CHĀO Arquitectura, inicio">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36V14a10 10 0 0 1 10-10h12a10 10 0 0 1 10 10v22h-9V16a3 3 0 0 0-3-3h-8a3 3 0 0 0-3 3v20z" fill="currentColor"/></svg>
       <span class="mono">CHĀO<br />Arquitectura</span>
     </a>
     <div class="top__place mono">Santa Cruz — Bolivia<br />Arquitectura · Interiorismo</div>
     <nav class="top__nav mono" aria-label="Principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#metodo">Método</a>
-      <a href="#estudio">Estudio</a>
-      <a href="#contacto">Contacto</a>
+      <a href="/proyectos">Proyectos</a>
+      <a href="/estudio">Estudio</a>
+      <a href="/metodo">Método</a>
+      <a href="/contacto">Contacto</a>
     </nav>
     <div class="top__live mono">
       <span>Ahora: <b class="js-scale">1:1000</b></span>
       <span>Santa Cruz, <b class="js-clock">--:--</b></span>
     </div>
-    <button class="top__menu mono" aria-expanded="false" aria-controls="menu">Menú</button>
+    <button class="top__menu mono" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   </header>
 
   <div class="menu" id="menu" hidden>
     <nav aria-label="Menú móvil">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#metodo">Método</a>
-      <a href="#estudio">Estudio</a>
-      <a href="#contacto">Contacto</a>
+      <a href="/" aria-current="page"><small class="mono">00</small>Inicio</a>
+      <a href="/proyectos"><small class="mono">01</small>Proyectos</a>
+      <a href="/estudio"><small class="mono">02</small>Estudio</a>
+      <a href="/metodo"><small class="mono">03</small>Método</a>
+      <a href="/contacto"><small class="mono">04</small>Contacto</a>
     </nav>
-    <a class="mono menu__ig" href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener">Instagram ↗</a>
+    <div class="menu__foot mono">
+      <a href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener">Instagram ↗</a>
+      <button type="button" data-open-tato>Hablar con Tato ●</button>
+    </div>
   </div>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio" data-scale="1:1000">
-      <figure class="hero__media">
-        <img class="is-on" src="/media/terraza-pergola.jpg" alt="Terraza con pérgola reticulada blanca abierta sobre el bosque" fetchpriority="high" />
-        <img src="/media/pt-fachada.jpg" alt="Playa Turquesa: volumen de hormigón sobre basamento de piedra oscura" />
-        <img src="/media/gua-losa.jpg" alt="Guapurú: losa en voladizo sobre columnas, en obra" />
-        <img src="/media/int-escalera.jpg" alt="Interiorismo: escalera iluminada junto a muro de piedra" />
-      </figure>
-      <div class="hero__shade"></div>
 
+    <!-- HERO -->
+    <section class="hero" data-scale="1:1000">
+      <div class="hero__media">
+        <img class="is-on" src="/media/terraza-pergola.jpg" srcset="/media/terraza-pergola-s.jpg 800w, /media/terraza-pergola.jpg 1600w" sizes="100vw" alt="Terraza con pérgola reticulada blanca abierta sobre el bosque" decoding="async" fetchpriority="high" />
+        <img src="/media/pt-fachada.jpg" srcset="/media/pt-fachada-s.jpg 800w, /media/pt-fachada.jpg 1600w" sizes="100vw" alt="Playa Turquesa: volumen de hormigón sobre basamento de piedra oscura" loading="lazy" decoding="async" />
+        <img src="/media/pt-piscina.jpg" srcset="/media/pt-piscina-s.jpg 800w, /media/pt-piscina.jpg 1600w" sizes="100vw" alt="Playa Turquesa: piscina abierta al horizonte" loading="lazy" decoding="async" />
+        <img src="/media/terraza-reticula.jpg" srcset="/media/terraza-reticula-s.jpg 800w, /media/terraza-reticula.jpg 1600w" sizes="100vw" alt="Pérgola reticulada blanca contra el cielo" loading="lazy" decoding="async" />
+        <img src="/media/pt-corredor.jpg" srcset="/media/pt-corredor-s.jpg 800w, /media/pt-corredor.jpg 1600w" sizes="100vw" alt="Playa Turquesa: corredor en doble altura con ventana al horizonte" loading="lazy" decoding="async" />
+      </div>
+      <div class="hero__shade"></div>
       <div class="hero__content">
         <h1 class="hero__title serif">
           <span class="line"><span>Arquitectura</span></span>
@@ -80,30 +83,29 @@
         <div class="hero__intro">
           <p class="lead">Proyectamos casas e interiores con pocas cosas, bien resueltas: luz, materia y una junta perfecta. Desde Santa Cruz de la Sierra.</p>
           <div class="hero__ctas mono">
-            <a href="#proyectos" class="ulink">Ver proyectos</a>
-            <a href="#contacto" class="ulink js-open-form">Iniciar un proyecto</a>
+            <a href="/proyectos" class="ulink">Ver proyectos</a>
+            <a href="/contacto" class="ulink">Iniciar un proyecto</a>
           </div>
         </div>
       </div>
-
       <div class="hero__meta mono">
-        <div>Dibujado hasta 1:1<br />Obra en Santa Cruz</div>
-        <div>17.7833° S<br />63.1821° O</div>
+        <div class="hero__where">Dibujado hasta 1:1<br />Obra en Santa Cruz</div>
+        <div class="hero__coords">17.7833° S<br />63.1821° O</div>
         <div class="hero__files">
-          <a href="#p-terraza" data-hero="0">TERRAZA.JPG</a>
-          <a href="#p-playa" data-hero="1">PLAYA_TURQUESA.JPG</a>
-          <a href="#p-guapuru" data-hero="2">GUAPURU.JPG</a>
-          <a href="#p-interior" data-hero="3">INTERIOR.JPG</a>
+          <a href="/proyectos/terraza" data-hero="0" class="is-on"><b>01</b><span>TERRAZA.JPG</span><i></i></a>
+          <a href="/proyectos/playa-turquesa" data-hero="1"><b>02</b><span>PLAYA_TURQUESA.JPG</span><i></i></a>
+          <a href="/proyectos/playa-turquesa" data-hero="2"><b>03</b><span>PISCINA.JPG</span><i></i></a>
+          <a href="/proyectos/terraza" data-hero="3"><b>04</b><span>RETICULA.JPG</span><i></i></a>
+          <a href="/proyectos/playa-turquesa" data-hero="4"><b>05</b><span>CORREDOR.JPG</span><i></i></a>
         </div>
         <div class="hero__scroll">Desliza ↓<br />1:1000 → 1:1</div>
       </div>
-
       <div class="hero__word" aria-hidden="true"><span>C</span><span>H</span><span>Ā</span><span>O</span></div>
     </section>
 
-    <!-- ============ 01 STATEMENT ============ -->
-    <section class="statement" data-scale="1:500">
-      <div class="chapter mono"><span>01 / 10 · Manifiesto</span><span>1:500</span></div>
+    <!-- 01 MANIFIESTO -->
+    <section class="statement pad" data-scale="1:500">
+      <div class="chapter mono"><span>01 / 07 · Manifiesto</span><span>1:500</span></div>
       <p class="statement__text serif js-words">
         No construimos
         <span class="pill"><img src="/media/pt-fachada-s.jpg" alt="" /></span> cajas.
@@ -111,71 +113,136 @@
         que entra en <span class="pill"><img src="/media/pt-corredor-s.jpg" alt="" /></span> ellas.
       </p>
       <div class="statement__grid">
-        <div class="statement__copy">
+        <div class="statement__copy rv">
           <p class="mono kicker">Hormigón · Piedra · Madera · Luz</p>
           <p class="statement__sub">Una caja clara, rotunda y precisa, abierta de par en par al horizonte. Pocos materiales, honestos, ordenados por la luz del oriente boliviano.</p>
-          <p class="mono small muted">STATEMENT.TXT</p>
+          <a class="ulink mono" href="/estudio">Conoce el estudio →</a>
         </div>
-        <figure class="statement__media reveal-img">
-          <video class="js-video" muted loop playsinline preload="none" poster="/media/pt-corredor.jpg" data-src="/media/pt-corredor.mp4"></video>
+        <figure class="statement__media rv-img">
+          <video class="js-video" muted loop playsinline preload="none" poster="/media/pt-corredor.jpg" data-src="/media/pt-corredor.mp4" aria-label="Playa Turquesa: corredor en doble altura"></video>
           <figcaption class="mono"><span>Playa Turquesa · corredor</span><span>CORREDOR.MP4</span></figcaption>
         </figure>
-        <div class="statement__quote">
+        <div class="statement__quote rv">
           <p class="serif">Los planos se desvanecen.<br /><em>La obra queda.</em></p>
         </div>
       </div>
     </section>
 
-    <!-- ============ 02 ESCALA ============ -->
-    <section class="scale" data-scale="1:200">
-      <div class="chapter mono"><span>02 / 10 · Escala</span><span>1:200</span></div>
-      <div class="scale__grid">
-        <header class="sec-head">
-          <h2 class="serif">El detalle<br />tiene escala.</h2>
-          <p>Dibujamos cada proyecto desde el terreno hasta la junta. Cuando llega a obra, no queda nada por improvisar.</p>
-        </header>
-        <ol class="scale__list">
-          <li><b class="serif">1:500</b><span>Emplazamiento<br /><em class="muted">el sol, el viento, el árbol</em></span></li>
-          <li><b class="serif">1:100</b><span>Planta y volumen<br /><em class="muted">cómo se vive</em></span></li>
-          <li><b class="serif">1:50</b><span>Cortes<br /><em class="muted">alturas, aleros, sombra</em></span></li>
-          <li><b class="serif">1:20</b><span>Detalle constructivo<br /><em class="muted">cada encuentro, resuelto</em></span></li>
-          <li class="is-final"><b class="serif">1:1</b><span>La obra<br /><em>dibujada antes de existir</em></span></li>
-        </ol>
+    <!-- 02 PROYECTOS -->
+    <section class="projects pad" id="proyectos" data-scale="1:200">
+      <div class="chapter mono"><span>02 / 07 · Proyectos</span><span>1:200</span></div>
+      <header class="sec-head sec-head--row">
+        <h2 class="serif rv">Obra<br />seleccionada.</h2>
+        <a class="ulink mono" href="/proyectos">Todos los proyectos (7) →</a>
+      </header>
+      <div class="projects__list">
+        
+        <a class="proj proj--half" href="/proyectos/playa-turquesa" data-cursor="Ver" data-tags="vivienda obra">
+          <figure class="proj__media rv-img"><img src="/media/pt-fachada.jpg" srcset="/media/pt-fachada-s.jpg 800w, /media/pt-fachada.jpg 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="Playa Turquesa: volumen de hormigón sobre basamento de piedra oscura" loading="lazy" decoding="async" /><span class="proj__view mono">Ver proyecto →</span></figure>
+          <div class="proj__info">
+            <p class="mono muted"><b>01</b> Vivienda · obra 2026</p>
+            <h3><span class="tracked">Playa Turquesa</span></h3>
+          </div>
+        </a>
+        <a class="proj proj--half" href="/proyectos/interiorismo" data-cursor="Ver" data-tags="interiorismo">
+          <figure class="proj__media rv-img"><video class="js-video" muted loop playsinline preload="none" poster="/media/int-escalera.jpg" data-src="/media/int-escalera.mp4" aria-hidden="true"></video><span class="proj__view mono">Ver proyecto →</span></figure>
+          <div class="proj__info">
+            <p class="mono muted"><b>02</b> Interiorismo · 2026</p>
+            <h3><span class="tracked">Interiorismo</span></h3>
+          </div>
+        </a>
+        <a class="proj proj--third" href="/proyectos/guapuru" data-cursor="Ver" data-tags="vivienda obra">
+          <figure class="proj__media rv-img"><img src="/media/gua-fachada.jpg" srcset="/media/gua-fachada-s.jpg 800w, /media/gua-fachada.jpg 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1024px) 50vw, 25vw" alt="Guapurú: casa larga y baja entre los árboles" loading="lazy" decoding="async" /><span class="proj__view mono">Ver proyecto →</span></figure>
+          <div class="proj__info">
+            <p class="mono muted"><b>03</b> Vivienda en el bosque · 2024 — 2025</p>
+            <h3><span class="tracked">Guapurú</span></h3>
+          </div>
+        </a>
+        <a class="proj proj--third" href="/proyectos/terraza" data-cursor="Ver" data-tags="vivienda obra">
+          <figure class="proj__media rv-img"><img src="/media/terraza-pergola.jpg" srcset="/media/terraza-pergola-s.jpg 800w, /media/terraza-pergola.jpg 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1024px) 50vw, 25vw" alt="Terraza con pérgola reticulada blanca sobre el bosque" loading="lazy" decoding="async" /><span class="proj__view mono">Ver proyecto →</span></figure>
+          <div class="proj__info">
+            <p class="mono muted"><b>04</b> En progreso · 2026</p>
+            <h3><span class="tracked">Terraza</span></h3>
+          </div>
+        </a>
+        <a class="proj proj--third" href="/proyectos/materializando" data-cursor="Ver" data-tags="vivienda obra">
+          <figure class="proj__media rv-img"><video class="js-video" muted loop playsinline preload="none" poster="/media/mat-caja.jpg" data-src="/media/mat-caja.mp4" aria-hidden="true"></video><span class="proj__view mono">Ver proyecto →</span></figure>
+          <div class="proj__info">
+            <p class="mono muted"><b>05</b> Avance de obra · 2026</p>
+            <h3><span class="tracked">Materializando</span></h3>
+          </div>
+        </a>
+        <a class="proj proj--third" href="/proyectos/vivienda-render" data-cursor="Ver" data-tags="vivienda render">
+          <figure class="proj__media rv-img"><img src="/media/render-caja.jpg" srcset="/media/render-caja-s.jpg 800w, /media/render-caja.jpg 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1024px) 50vw, 25vw" alt="Render: vivienda blanca de dos niveles con palmera" loading="lazy" decoding="async" /><span class="proj__view mono">Ver proyecto →</span></figure>
+          <div class="proj__info">
+            <p class="mono muted"><b>06</b> Proyecto · render 2024</p>
+            <h3><span class="tracked">Vivienda</span></h3>
+          </div>
+        </a>
       </div>
-      <figure class="scale__media reveal-img">
-        <img src="/media/detalle-junta.jpg" alt="Lámina de CHĀO: detalle constructivo a mano y render del pabellón con columnas" loading="lazy" />
-        <figcaption class="mono"><span>“Dios está en las juntas.”</span><span>DETALLE_JUNTA.JPG</span></figcaption>
-      </figure>
     </section>
 
-    <!-- ============ 03 METODO ============ -->
-    <section class="method" id="metodo" data-scale="1:100">
-      <div class="chapter mono"><span>03 / 10 · Método</span><span>1:100</span></div>
+    <!-- 03 UN DÍA -->
+    <section class="day" data-scale="1:100" aria-label="Un día en Playa Turquesa">
+      <div class="day__pin">
+        <div class="day__stack">
+          <img src="/media/pt-acceso.jpg" srcset="/media/pt-acceso-s.jpg 800w, /media/pt-acceso.jpg 1600w" sizes="100vw" alt="Playa Turquesa: escalones de acceso en piedra" decoding="async" class="is-on" />
+          <img src="/media/pt-fachada.jpg" srcset="/media/pt-fachada-s.jpg 800w, /media/pt-fachada.jpg 1600w" sizes="100vw" alt="Playa Turquesa: fachada de hormigón al mediodía" decoding="async" />
+          <img src="/media/pt-piscina.jpg" srcset="/media/pt-piscina-s.jpg 800w, /media/pt-piscina.jpg 1600w" sizes="100vw" alt="Playa Turquesa: piscina y horizonte por la tarde" decoding="async" />
+          <img src="/media/pt-nicho.jpg" srcset="/media/pt-nicho-s.jpg 800w, /media/pt-nicho.jpg 1600w" sizes="100vw" alt="Playa Turquesa: nicho iluminado de hormigón" decoding="async" />
+          <img src="/media/pt-azul.jpg" srcset="/media/pt-azul-s.jpg 800w, /media/pt-azul.jpg 1600w" sizes="100vw" alt="Playa Turquesa: espacio en luz azul nocturna" decoding="async" />
+        </div>
+        <div class="day__tint"></div>
+        <div class="day__shade"></div>
+        <div class="day__ui">
+          <div class="chapter mono"><span>03 / 07 · Playa Turquesa</span><span>1:100</span></div>
+          <h2 class="serif day__title">Un día en<br />Playa Turquesa.</h2>
+          <p class="mono day__hint">Desliza para que pase el día ↓</p>
+          <div class="day__now">
+            <span class="serif day__clock js-dayclock">06:20</span>
+            <span class="mono js-daytext">Entrada · primera luz sobre la piedra</span>
+          </div>
+          <div class="day__bar" aria-hidden="true"><i class="js-daybar"></i></div>
+          <ol class="day__steps mono">
+            <li class="is-on is-cur"><b>06:20</b>Acceso</li>
+            <li><b>12:00</b>Fachada</li>
+            <li><b>16:30</b>Piscina</li>
+            <li><b>19:15</b>Nicho</li>
+            <li><b>21:00</b>Noche</li>
+          </ol>
+          <a class="ulink mono day__link" href="/proyectos/playa-turquesa">Ver el proyecto completo →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 MÉTODO -->
+    <section class="method pad" data-scale="1:50">
+      <div class="chapter mono"><span>04 / 07 · Método</span><span>1:50</span></div>
       <header class="sec-head sec-head--row">
-        <h2 class="serif">Arquitectura en<br />cuatro capas.</h2>
-        <a class="ulink mono" href="#proceso">Cómo trabajamos →</a>
+        <h2 class="serif rv">Arquitectura en<br />cuatro capas.</h2>
+        <a class="ulink mono" href="/metodo">Cómo trabajamos →</a>
       </header>
       <ol class="method__grid">
-        <li class="mcard">
-          <figure class="reveal-img"><img src="/media/obra-terreno.jpg" alt="Terreno arbolado con la obra al fondo" loading="lazy" /></figure>
+        <li class="mcard rv">
+          <figure class="rv-img"><img src="/media/obra-terreno.jpg" sizes="(max-width: 720px) 50vw, 25vw" alt="" loading="lazy" decoding="async" /></figure>
           <span class="mono mcard__file"><b>01</b>LUGAR.JPG</span>
           <h3 class="serif">Lugar</h3>
           <p>Leemos el terreno antes de dibujar. Los árboles que ya estaban se quedan; la casa se acomoda a ellos.</p>
         </li>
-        <li class="mcard">
-          <figure class="reveal-img"><video class="js-video" muted loop playsinline preload="none" poster="/media/render-cielo.jpg" data-src="/media/croquis-render.mp4"></video></figure>
-          <span class="mono mcard__file"><b>02</b>FORMA.MP4</span>
+        <li class="mcard rv">
+          <figure class="rv-img"><img src="/media/render-cielo.jpg" srcset="/media/render-cielo-s.jpg 800w, /media/render-cielo.jpg 1600w" sizes="(max-width: 720px) 50vw, 25vw" alt="" loading="lazy" decoding="async" /></figure>
+          <span class="mono mcard__file"><b>02</b>FORMA.JPG</span>
           <h3 class="serif">Forma</h3>
           <p>Del croquis a mano al volumen. Losas que vuelan, aleros profundos, cajas que se abren al paisaje.</p>
         </li>
-        <li class="mcard">
-          <figure class="reveal-img"><img src="/media/obra-terrazo.jpg" alt="Detalle de piso de granito lavado" loading="lazy" /></figure>
+        <li class="mcard rv">
+          <figure class="rv-img"><img src="/media/obra-terrazo.jpg" srcset="/media/obra-terrazo-s.jpg 800w, /media/obra-terrazo.jpg 1600w" sizes="(max-width: 720px) 50vw, 25vw" alt="" loading="lazy" decoding="async" /></figure>
           <span class="mono mcard__file"><b>03</b>MATERIA.JPG</span>
           <h3 class="serif">Materia</h3>
           <p>Hormigón visto, piedra, granito, madera. Materiales que envejecen con dignidad en el clima de Santa Cruz.</p>
         </li>
-        <li class="mcard">
-          <figure class="reveal-img"><img src="/media/pt-azul.jpg" alt="Espacio de hormigón bañado por luz azul" loading="lazy" /></figure>
+        <li class="mcard rv">
+          <figure class="rv-img"><img src="/media/pt-azul.jpg" srcset="/media/pt-azul-s.jpg 800w, /media/pt-azul.jpg 1600w" sizes="(max-width: 720px) 50vw, 25vw" alt="" loading="lazy" decoding="async" /></figure>
           <span class="mono mcard__file"><b>04</b>LUZ.JPG</span>
           <h3 class="serif">Luz</h3>
           <p>La luz es el último material. Rasante en el muro, escondida en el nicho, abierta en el patio.</p>
@@ -183,196 +250,51 @@
       </ol>
     </section>
 
-    <!-- ============ 04 LUGAR ============ -->
-    <section class="place" data-scale="1:75">
-      <div class="chapter mono"><span>04 / 10 · Lugar</span><span>1:75</span></div>
-      <div class="place__grid">
-        <div>
-          <h2 class="serif place__title">Del bosque,<br />no contra él.</h2>
-          <p class="place__sub">Guapurú nace entre árboles. La losa se extiende bajo la copa, las columnas se alinean con los troncos y la casa aparece de a poco, como si siempre hubiera estado ahí.</p>
-          <dl class="place__facts mono">
-            <div><dt>Proyecto</dt><dd>Guapurú</dd></div>
-            <div><dt>Tipo</dt><dd>Vivienda en el bosque</dd></div>
-            <div><dt>Etapa</dt><dd>Obra · 2024 — 2025</dd></div>
-            <div><dt>Lugar</dt><dd>Santa Cruz, Bolivia</dd></div>
-          </dl>
-        </div>
-        <figure class="place__reel reveal-img">
-          <video class="js-video" muted loop playsinline preload="none" poster="/media/gua-reel.jpg" data-src="/media/gua-reel.mp4"></video>
-          <figcaption class="mono"><span class="tracked">G U A P U R Ú</span><span>GUAPURU.MP4</span></figcaption>
-        </figure>
-        <figure class="place__side reveal-img">
-          <img src="/media/gua-fachada.jpg" alt="Guapurú: fachada larga y baja entre árboles" loading="lazy" />
-          <figcaption class="mono">El camino está ahí. La casa también.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ 05 PROYECTOS ============ -->
-    <section class="projects" id="proyectos" data-scale="1:50">
-      <div class="chapter mono"><span>05 / 10 · Proyectos</span><span>1:50</span></div>
+    <!-- 05 EN OBRA -->
+    <section class="reels pad" data-scale="1:20">
+      <div class="chapter mono"><span>05 / 07 · En obra</span><span>1:20</span></div>
       <header class="sec-head sec-head--row">
-        <h2 class="serif">Obra<br />seleccionada.</h2>
-        <a class="ulink mono" href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener">Todo el proceso en Instagram ↗</a>
-      </header>
-
-      <div class="projects__list">
-        <a class="proj proj--half" id="p-playa" href="https://www.instagram.com/p/De-c0atkcYW/" target="_blank" rel="noopener" data-cursor="Ver">
-          <figure class="proj__media reveal-img"><img src="/media/pt-fachada.jpg" alt="Playa Turquesa: volumen de hormigón sobre basamento de piedra" loading="lazy" /><span class="proj__view mono">Ver caso →</span></figure>
-          <div class="proj__info">
-            <h3><span class="tracked">Playa Turquesa</span></h3>
-            <p class="mono">Vivienda · obra 2026, últimos detalles</p>
-            <p class="mono muted">Santa Cruz · Bolivia</p>
-          </div>
-        </a>
-
-        <a class="proj proj--half" id="p-interior" href="https://www.instagram.com/p/DawEmpYkeUb/" target="_blank" rel="noopener" data-cursor="Ver">
-          <figure class="proj__media reveal-img"><video class="js-video" muted loop playsinline preload="none" poster="/media/int-escalera.jpg" data-src="/media/int-escalera.mp4"></video><span class="proj__view mono">Ver caso →</span></figure>
-          <div class="proj__info">
-            <h3><span class="tracked">Interiorismo</span></h3>
-            <p class="mono">Gran escala · 2026</p>
-            <p class="mono muted">Madera, piedra, luz</p>
-          </div>
-        </a>
-
-        <a class="proj proj--soon" id="p-guapuru" href="https://www.instagram.com/p/DGcGRT0IdMr/" target="_blank" rel="noopener" data-cursor="Ver">
-          <figure class="proj__media reveal-img"><img src="/media/gua-losa.jpg" alt="Guapurú: losa en voladizo sobre columnas" loading="lazy" /><span class="proj__view mono">Ver caso →</span></figure>
-          <div class="proj__info">
-            <h3><span class="tracked">Guapurú</span></h3>
-            <p class="mono">Vivienda en el bosque · 2025</p>
-            <p class="mono muted">Losa y columnas</p>
-          </div>
-        </a>
-
-        <a class="proj proj--soon" id="p-terraza" href="https://www.instagram.com/p/DZq1ai6ETHQ/" target="_blank" rel="noopener" data-cursor="Ver">
-          <figure class="proj__media reveal-img"><img src="/media/terraza-reticula.jpg" alt="Pérgola reticulada blanca contra el cielo" loading="lazy" /></figure>
-          <div class="proj__info">
-            <p class="mono muted">En progreso · 2026</p>
-            <h3><span class="tracked">Terraza</span></h3>
-            <p class="mono">Pérgola reticulada sobre el bosque</p>
-          </div>
-        </a>
-
-        <a class="proj proj--soon" id="p-caja" href="https://www.instagram.com/p/DajgIDTEZmY/" target="_blank" rel="noopener" data-cursor="Ver">
-          <figure class="proj__media reveal-img"><video class="js-video" muted loop playsinline preload="none" poster="/media/mat-caja.jpg" data-src="/media/mat-caja.mp4"></video></figure>
-          <div class="proj__info">
-            <p class="mono muted">Avance de obra · 2026</p>
-            <h3><span class="tracked">Materializando</span></h3>
-            <p class="mono">Vivienda en hormigón visto</p>
-          </div>
-        </a>
-
-        <a class="proj proj--soon" id="p-render" href="https://www.instagram.com/p/DBfAqwSP0FO/" target="_blank" rel="noopener" data-cursor="Ver">
-          <figure class="proj__media reveal-img"><img src="/media/render-caja.jpg" alt="Render: vivienda blanca de dos niveles con palmera" loading="lazy" /></figure>
-          <div class="proj__info">
-            <p class="mono muted">Proyecto · 2024</p>
-            <h3><span class="tracked">Vivienda</span></h3>
-            <p class="mono">Volumen blanco sobre hormigón</p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee mono" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Un día en Playa Turquesa · 06:20 → 21:00 · </span><span>Un día en Playa Turquesa · 06:20 → 21:00 · </span><span>Un día en Playa Turquesa · 06:20 → 21:00 · </span><span>Un día en Playa Turquesa · 06:20 → 21:00 · </span>
-      </div>
-    </div>
-
-    <!-- ============ 06 UN DÍA ============ -->
-    <section class="day" data-scale="1:25">
-      <div class="day__pin">
-        <div class="day__stack">
-          <img class="is-on" src="/media/pt-acceso.jpg" alt="Playa Turquesa: escalones de acceso en piedra" loading="lazy" />
-          <img src="/media/pt-fachada.jpg" alt="Playa Turquesa: fachada de hormigón al mediodía" loading="lazy" />
-          <img src="/media/pt-piscina.jpg" alt="Playa Turquesa: piscina y horizonte por la tarde" loading="lazy" />
-          <img src="/media/pt-nicho.jpg" alt="Playa Turquesa: nicho iluminado de hormigón" loading="lazy" />
-          <img src="/media/pt-azul.jpg" alt="Playa Turquesa: espacio en luz azul nocturna" loading="lazy" />
-        </div>
-        <div class="day__shade"></div>
-        <div class="day__ui">
-          <div class="chapter mono"><span>06 / 10 · Playa Turquesa</span><span>1:25</span></div>
-          <h2 class="serif day__title">Un día en<br />Playa Turquesa.</h2>
-          <div class="day__now">
-            <span class="serif day__clock js-dayclock">06:20</span>
-            <span class="mono js-daytext">Entrada · primera luz sobre la piedra</span>
-          </div>
-          <ol class="day__steps mono">
-            <li class="is-on"><b>06:20</b>Acceso</li>
-            <li><b>12:00</b>Fachada</li>
-            <li><b>16:30</b>Piscina</li>
-            <li><b>19:15</b>Nicho</li>
-            <li><b>21:00</b>Noche</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 07 PROCESO ============ -->
-    <section class="process" id="proceso" data-scale="1:20">
-      <div class="chapter mono"><span>07 / 10 · Proceso</span><span>1:20</span></div>
-      <div class="process__grid">
-        <header class="sec-head process__head">
-          <h2 class="serif">Cinco pasos,<br />una escala: 1:1.</h2>
-          <p>Del primer croquis en el terreno a la entrega de llaves. Siempre sabes en qué punto está tu proyecto y qué decisión sigue.</p>
-          <figure class="process__preview reveal-img"><img class="js-step-img" src="/media/croquis-lascruces.jpg" alt="" /></figure>
-        </header>
-        <ol class="steps">
-          <li data-img="/media/croquis-lascruces.jpg"><span class="mono">01</span><div><h3 class="serif">Croquis</h3><p>Visitamos el terreno, escuchamos y dibujamos a mano. La idea rectora aparece aquí.</p></div></li>
-          <li data-img="/media/obra-pizarra.jpg"><span class="mono">02</span><div><h3 class="serif">Concepto</h3><p>Plantas y volúmenes en la pizarra del taller. Se decide el carácter del proyecto.</p></div></li>
-          <li data-img="/media/render-cielo.jpg"><span class="mono">03</span><div><h3 class="serif">Anteproyecto y render</h3><p>Materiales, luz y render para decidir con certeza antes de construir.</p></div></li>
-          <li data-img="/media/detalle-junta.jpg"><span class="mono">04</span><div><h3 class="serif">Proyecto ejecutivo</h3><p>Cada detalle constructivo dibujado, cada junta resuelta. Listo para cotizar.</p></div></li>
-          <li data-img="/media/mat-vista.jpg"><span class="mono">05</span><div><h3 class="serif">Obra</h3><p>Dirección en obra, jornada a jornada, hasta que el plano se vuelve casa.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 08 OBRA (reel wall) ============ -->
-    <section class="reels" data-scale="1:10">
-      <div class="chapter mono"><span>08 / 10 · En obra</span><span>1:10</span></div>
-      <header class="sec-head sec-head--row">
-        <h2 class="serif">Materializando.</h2>
+        <h2 class="serif rv">Materializando.</h2>
         <p class="mono muted">Detalles de la jornada · desliza →</p>
       </header>
-      <div class="reels__track">
-        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/pt-reel.jpg" data-src="/media/pt-reel.mp4"></video><figcaption class="mono">PLAYA_TURQUESA.MP4</figcaption></figure>
-        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/mat-voladizo.jpg" data-src="/media/mat-voladizo.mp4"></video><figcaption class="mono">VOLADIZO.MP4</figcaption></figure>
-        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/int-grifo.jpg" data-src="/media/int-grifo.mp4"></video><figcaption class="mono">LATÓN.MP4</figcaption></figure>
-        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/obra-encofrado.jpg" data-src="/media/obra-encofrado.mp4"></video><figcaption class="mono">ENCOFRADO.MP4</figcaption></figure>
-        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/int-luz.jpg" data-src="/media/int-luz.mp4"></video><figcaption class="mono">LUZ_OCULTA.MP4</figcaption></figure>
-        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/terraza-volumen.jpg" data-src="/media/terraza-volumen.mp4"></video><figcaption class="mono">PIEDRA.MP4</figcaption></figure>
-        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/mat-vista.jpg" data-src="/media/mat-vista.mp4"></video><figcaption class="mono">VISTA.MP4</figcaption></figure>
+      <div class="reels__track" tabindex="0" aria-label="Videos de obra">
+        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/pt-reel.jpg" data-src="/media/pt-reel.mp4" aria-hidden="true"></video><figcaption class="mono">PLAYA_TURQUESA.MP4</figcaption></figure>
+        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/mat-voladizo.jpg" data-src="/media/mat-voladizo.mp4" aria-hidden="true"></video><figcaption class="mono">VOLADIZO.MP4</figcaption></figure>
+        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/int-grifo.jpg" data-src="/media/int-grifo.mp4" aria-hidden="true"></video><figcaption class="mono">LATÓN.MP4</figcaption></figure>
+        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/obra-encofrado.jpg" data-src="/media/obra-encofrado.mp4" aria-hidden="true"></video><figcaption class="mono">ENCOFRADO.MP4</figcaption></figure>
+        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/int-luz.jpg" data-src="/media/int-luz.mp4" aria-hidden="true"></video><figcaption class="mono">LUZ_OCULTA.MP4</figcaption></figure>
+        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/terraza-volumen.jpg" data-src="/media/terraza-volumen.mp4" aria-hidden="true"></video><figcaption class="mono">PIEDRA.MP4</figcaption></figure>
+        <figure class="reel"><video class="js-video" muted loop playsinline preload="none" poster="/media/mat-vista.jpg" data-src="/media/mat-vista.mp4" aria-hidden="true"></video><figcaption class="mono">VISTA.MP4</figcaption></figure>
       </div>
     </section>
 
-    <!-- ============ 09 ESTUDIO ============ -->
-    <section class="studio" id="estudio" data-scale="1:5">
-      <div class="chapter mono"><span>09 / 10 · Estudio</span><span>1:5</span></div>
-      <blockquote class="voice">
+    <!-- 06 ESTUDIO -->
+    <section class="studio pad" data-scale="1:5">
+      <div class="chapter mono"><span>06 / 07 · Estudio</span><span>1:5</span></div>
+      <blockquote class="voice rv">
         <p class="serif">“Un desarrollo de gran escala donde la conceptualización espacial y el rigor técnico se unen para crear una obra de alto estándar.”</p>
         <footer class="mono">CHĀO · sobre su proyecto de interiorismo, 2026</footer>
       </blockquote>
       <div class="numbers__grid">
-        <div class="num"><b class="serif" data-count="4">0</b><span class="mono">Disciplinas: arquitectura, interiorismo, render, obra</span></div>
-        <div class="num"><b class="serif" data-count="1">0</b><span class="mono">Equipo de principio a fin</span></div>
-        <div class="num"><b class="serif" data-count="100" data-suffix="%">0</b><span class="mono">Detalles dibujados antes de obra</span></div>
+        <div class="num"><b class="serif" data-count="4">4</b><span class="mono">Disciplinas: arquitectura, interiorismo, render, obra</span></div>
+        <div class="num"><b class="serif" data-count="1">1</b><span class="mono">Equipo de principio a fin</span></div>
+        <div class="num"><b class="serif" data-count="100" data-suffix="%">100%</b><span class="mono">Detalles dibujados antes de obra</span></div>
         <div class="num"><b class="serif" data-count="0">0</b><span class="mono">Juntas improvisadas</span></div>
       </div>
+      <a class="btn btn--ghost studio__more" href="/estudio">El estudio <span>→</span></a>
     </section>
 
-    <!-- ============ 10 CONTACTO ============ -->
-    <section class="contact" id="contacto" data-scale="1:1">
-      <figure class="contact__media"><img src="/media/terraza-obra.jpg" alt="Terreno en obra al atardecer en Santa Cruz" loading="lazy" /></figure>
+    <!-- 07 CONTACTO -->
+    <section class="contact" data-scale="1:1">
+      <figure class="contact__media"><img src="/media/pt-piscina.jpg" srcset="/media/pt-piscina-s.jpg 800w, /media/pt-piscina.jpg 1600w" sizes="100vw" alt="Playa Turquesa: la piscina abierta al paisaje" loading="lazy" decoding="async" /></figure>
       <div class="contact__shade"></div>
       <div class="contact__inner">
-        <div class="chapter mono"><span>10 / 10 · Contacto</span><span>1:1 · Construido</span></div>
+        <div class="chapter mono"><span>07 / 07 · Contacto</span><span>1:1 · Construido</span></div>
         <h2 class="serif contact__title">Empecemos<br />en el terreno.</h2>
         <p class="lead">Cuéntanos dónde quieres vivir. Te diremos cómo puede sentirse.</p>
         <div class="contact__ctas">
-          <button class="btn btn--light js-open-form">Iniciar un proyecto <span>→</span></button>
-          <button class="btn btn--ghost" type="button" data-open-alero>Preguntar a Alero <span>●</span></button>
-          <a class="btn btn--ghost" href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener">@chao_arquitectura ↗</a>
+          <a class="btn btn--light" href="/contacto">Iniciar un proyecto <span>→</span></a>
+          <button class="btn btn--ghost" type="button" data-open-tato>Preguntar a Tato <span>●</span></button>
         </div>
         <p class="mono small">Tres pasos, dos minutos. Respondemos en dos días hábiles.</p>
       </div>
@@ -380,108 +302,51 @@
   </main>
 
   <footer class="foot">
+    <div class="foot__cta">
+      <p class="serif">¿Tienes un terreno<br /><em>o un espacio?</em></p>
+      <a class="btn btn--light" href="/contacto">Iniciar un proyecto <span>→</span></a>
+    </div>
     <div class="foot__row mono">
       <div>CHĀO Arquitectura<br /><span class="muted">Santa Cruz de la Sierra, Bolivia</span></div>
-      <div>Arquitectura · Interiorismo<br /><span class="muted">Render · Dirección de obra</span></div>
-      <div><a href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener" class="ulink">Instagram ↗</a><br /><a href="#inicio" class="ulink">Volver arriba ↑</a></div>
+      <nav class="foot__nav" aria-label="Pie de página">
+        <a href="/">Inicio</a><a href="/proyectos">Proyectos</a><a href="/estudio">Estudio</a><a href="/metodo">Método</a><a href="/contacto">Contacto</a>
+      </nav>
+      <div><a href="https://www.instagram.com/chao_arquitectura/" target="_blank" rel="noopener" class="ulink">Instagram ↗</a><br /><button type="button" class="ulink" data-open-tato>Hablar con Tato</button><br /><a href="#main" class="ulink js-top">Volver arriba ↑</a></div>
       <div class="muted">© <span class="js-year">2026</span> CHĀO<br />Fotografía y video: CHĀO</div>
     </div>
     <div class="foot__word" aria-hidden="true"><span>C</span><span>H</span><span>Ā</span><span>O</span></div>
   </footer>
 
-  <!-- ============ PROJECT FORM ============ -->
-  <div class="form-wrap" role="dialog" aria-modal="true" aria-labelledby="form-title" hidden>
-    <div class="form-wrap__bg js-close-form"></div>
-    <aside class="form-panel">
-      <div class="form-panel__media"><img src="/media/pt-ventana.jpg" alt="" /><span class="mono">1:1 · Playa Turquesa</span></div>
-      <form class="form" novalidate>
-        <div class="form__top mono">
-          <span id="form-title">Iniciar un proyecto</span>
-          <span><b class="js-step">01</b> / 03</span>
-          <button type="button" class="js-close-form form__close">Cerrar ✕</button>
-        </div>
-
-        <fieldset class="fstep is-on" data-step="1">
-          <legend class="serif">¿Dónde imaginas tu proyecto?</legend>
-          <label class="field"><span class="mono">Ciudad, zona o terreno</span><input name="lugar" required placeholder="Ej. Urubó, Equipetrol, Samaipata…" /></label>
-          <span class="mono small muted">Tipo de proyecto</span>
-          <div class="chips">
-            <label><input type="radio" name="tipo" value="Vivienda" checked /><span>Vivienda</span></label>
-            <label><input type="radio" name="tipo" value="Interiorismo" /><span>Interiorismo</span></label>
-            <label><input type="radio" name="tipo" value="Render / visualización" /><span>Render</span></label>
-            <label><input type="radio" name="tipo" value="Otro" /><span>Otro</span></label>
-          </div>
-          <button type="button" class="btn btn--light js-next">Siguiente <span>→</span></button>
-        </fieldset>
-
-        <fieldset class="fstep" data-step="2">
-          <legend class="serif">¿Qué escala tiene?</legend>
-          <div class="range">
-            <output class="serif js-m2">180 m²</output>
-            <input type="range" name="m2" min="40" max="1200" step="10" value="180" aria-label="Superficie aproximada en metros cuadrados" />
-            <div class="mono small muted range__ends"><span>40 m²</span><span>1.200 m²+</span></div>
-          </div>
-          <span class="mono small muted">¿Cuándo te gustaría empezar?</span>
-          <div class="chips">
-            <label><input type="radio" name="cuando" value="Lo antes posible" checked /><span>Ya</span></label>
-            <label><input type="radio" name="cuando" value="En 3–6 meses" /><span>3–6 meses</span></label>
-            <label><input type="radio" name="cuando" value="Solo explorando" /><span>Explorando</span></label>
-          </div>
-          <button type="button" class="btn btn--light js-next">Siguiente <span>→</span></button>
-        </fieldset>
-
-        <fieldset class="fstep" data-step="3">
-          <legend class="serif">¿Cómo te contactamos?</legend>
-          <label class="field"><span class="mono">Nombre</span><input name="nombre" required autocomplete="name" /></label>
-          <label class="field"><span class="mono">Email o WhatsApp</span><input name="contacto" required autocomplete="email" /></label>
-          <label class="field"><span class="mono">Algo más (opcional)</span><textarea name="nota" rows="2"></textarea></label>
-          <button type="submit" class="btn btn--light">Enviar <span>→</span></button>
-          <p class="mono small muted">Al enviar, copiamos tu mensaje y abrimos nuestro Instagram para que lo pegues en un mensaje directo.</p>
-        </fieldset>
-
-        <div class="fstep fstep--done" data-step="4">
-          <p class="mono">Solicitud <b class="js-ref">CH-0000</b> · Lista</p>
-          <p class="serif done__title">Gracias.<br />Ahora, el terreno.</p>
-          <p class="muted">Tu mensaje ya está copiado. Pégalo en el chat de Instagram que acabamos de abrir y te respondemos en dos días hábiles.</p>
-          <a class="btn btn--light" href="https://ig.me/m/chao_arquitectura" target="_blank" rel="noopener">Abrir Instagram <span>↗</span></a>
-        </div>
-      </form>
-    </aside>
-  </div>
-
-  <!-- ============ ALERO · AI RECEPTIONIST ============ -->
-  <div id="alero" class="alero" data-state="idle">
-    <button class="alero__launcher" type="button" aria-expanded="false" aria-controls="alero-panel">
-      <span class="alero__orb" aria-hidden="true"><i></i></span>
-      <span class="alero__launchtext"><b>Alero</b><span class="mono">Pregúntame · voz o texto</span></span>
+  <!-- ============ TATO · AI RECEPTIONIST ============ -->
+  <div id="tato" class="tato" data-state="idle">
+    <button class="tato__launcher" type="button" aria-expanded="false" aria-controls="tato-panel">
+      <span class="tato__orb" aria-hidden="true"><i></i></span>
+      <span class="tato__launchtext"><b>Tato</b><span class="mono">Recepción · voz o texto</span></span>
     </button>
-    <section class="alero__panel" id="alero-panel" role="dialog" aria-label="Alero, recepción de CHĀO" hidden>
-      <header class="alero__head">
-        <span class="alero__orb" aria-hidden="true"><i></i></span>
-        <div class="alero__title"><b>Alero</b><span class="mono alero__status" aria-live="polite">Recepción · en línea</span></div>
-        <button class="alero__lang mono" type="button">EN</button>
-        <button class="alero__tts" type="button" aria-pressed="false" aria-label="Respuestas por voz">
+    <section class="tato__panel" id="tato-panel" role="dialog" aria-label="Tato, recepción de CHĀO" hidden>
+      <header class="tato__head">
+        <span class="tato__orb" aria-hidden="true"><i></i></span>
+        <div class="tato__title"><b>Tato</b><span class="mono tato__status" aria-live="polite">Recepción · en línea</span></div>
+        <button class="tato__lang mono" type="button">EN</button>
+        <button class="tato__tts" type="button" aria-pressed="false" aria-label="Respuestas por voz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
-        <button class="alero__close" type="button" aria-label="Cerrar">✕</button>
+        <button class="tato__close" type="button" aria-label="Cerrar">✕</button>
       </header>
-      <div class="alero__log" role="log" aria-live="polite" data-lenis-prevent></div>
-      <div class="alero__chips" data-lenis-prevent></div>
-      <form class="alero__form" autocomplete="off">
-        <button class="alero__mic" type="button" aria-pressed="false" aria-label="Hablar con Alero">
+      <div class="tato__log" role="log" aria-live="polite"></div>
+      <div class="tato__chips"></div>
+      <form class="tato__form" autocomplete="off">
+        <button class="tato__mic" type="button" aria-pressed="false" aria-label="Hablar con Tato">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
-        <input class="alero__input" name="q" maxlength="600" placeholder="Escribe o habla con Alero…" aria-label="Mensaje para Alero" />
-        <button class="alero__send" type="submit" aria-label="Enviar">→</button>
+        <input class="tato__input" name="q" maxlength="600" placeholder="Escribe o habla con Tato…" aria-label="Mensaje para Tato" />
+        <button class="tato__send" type="submit" aria-label="Enviar">→</button>
       </form>
-      <p class="alero__note mono">IA · responde con datos publicados por CHĀO</p>
+      <p class="tato__note mono">IA · responde con datos publicados por CHĀO</p>
     </section>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="/main.js" defer></script>
-  <script type="module" src="/concierge.js"></script>
+  <script src="/main.js?v=6" defer></script>
+  <script type="module" src="/concierge.js?v=6"></script>
 </body>
 </html>

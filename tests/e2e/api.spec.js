@@ -14,7 +14,7 @@ test.describe("/api/chat contract", () => {
     expect(r.status()).toBe(200);
     expect(r.headers()["content-type"]).toContain("text/plain");
     const text = await r.text();
-    expect(text).toContain("soy Alero");
+    expect(text).toContain("soy Tato");
     expect(text).not.toContain("data:");
     expect(text).not.toContain("thinking…");
   });
@@ -63,8 +63,8 @@ test.describe("/api/chat contract", () => {
   });
 
   test("GET diagnostics require the token", async ({ request }) => {
-    expect(await (await request.get("/api/chat")).json()).toEqual({ ok: true, service: "alero" });
-    expect(await (await request.get("/api/chat?k=wrong&q=hola")).json()).toEqual({ ok: true, service: "alero" });
+    expect(await (await request.get("/api/chat")).json()).toEqual({ ok: true, service: "tato" });
+    expect(await (await request.get("/api/chat?k=wrong&q=hola")).json()).toEqual({ ok: true, service: "tato" });
     const ok = await (await request.get("/api/chat?k=local-test&q=" + encodeURIComponent("¿Qué es Guapurú?"))).json();
     expect(ok.ok).toBe(true);
     expect(ok.answer).toContain("Guapurú");
