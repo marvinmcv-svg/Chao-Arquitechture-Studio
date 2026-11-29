@@ -6,6 +6,7 @@
  *   contacto.html, 404.html, sitemap.xml, robots.txt
  */
 import { writeFile, mkdir, access } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { PROJECTS, HERO, DAY, MATERIALS, STEPS, SERVICES, FAQ, REELS } from "./content.mjs";
 
@@ -17,12 +18,22 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const exists = async f => access(ROOT + f).then(() => true, () => false);
 
 /* ---------- media snippets ---------- */
-const SMALL = new Set();
+const SMALL = new Map(); // name -> [smallWidth, fullWidth]
 async function scanSmall() {
-  const names = new Set([...PROJECTS.flatMap(p => [p.cover, ...p.gallery.map(g => g.name)]), ...HERO.map(h => h.name), ...DAY.map(d => d.name), ...MATERIALS.map(m => m.img), ...STEPS.map(s => s.img), ...SERVICES.map(s => s.img), ...REELS.map(r => r[0])]);
-  for (const n of names) if (await exists(`media/${n}-s.jpg`)) SMALL.add(n);
+  const names = new Set([...PROJECTS.flatMap(p => [p.cover, ...p.gallery.map(g => g.name)]), ...HERO.flatMap(h => [h.name, h.mobile].filter(Boolean)), ...DAY.map(d => d.name), ...MATERIALS.map(m => m.img), ...STEPS.map(s => s.img), ...SERVICES.map(s => s.img), ...REELS.map(r => r[0])]);
+  for (const n of names) if (await exists(`media/${n}-s.jpg`)) SMALL.set(n, [jpegWidth(ROOT + `media/${n}-s.jpg`), jpegWidth(ROOT + `media/${n}.jpg`)]);
 }
-const srcset = n => SMALL.has(n) ? ` srcset="/media/${n}-s.jpg 800w, /media/${n}.jpg 1600w"` : "";
+// Real pixel widths, so the browser never picks a file thinking it is bigger than it is.
+const srcset = n => SMALL.has(n) ? ` srcset="/media/${n}-s.jpg ${SMALL.get(n)[0]}w, /media/${n}.jpg ${SMALL.get(n)[1]}w"` : "";
+function jpegWidth(file) {
+  const b = readFileSync(file);
+  for (let i = 2; i < b.length;) {
+    const m = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return b.readUInt16BE(i + 7);
+    i += 2 + len;
+  }
+  throw new Error("no JPEG size in " + file);
+}
 function picture(n, alt, { sizes = "100vw", lazy = true, cls = "", priority = false } = {}) {
   return `<img${cls ? ` class="${cls}"` : ""} src="/media/${n}.jpg"${srcset(n)} sizes="${sizes}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async"${priority ? ' fetchpriority="high"' : ""} />`;
 }
@@ -163,13 +174,22 @@ const projCard = (p, cls = "", sizes = "(max-width: 720px) 100vw, 50vw") => `
         </a>`;
 
 /* =================================================================== HOME */
+// A cover-fit slide is as wide as the viewport or, on tall screens, wider: tell the browser so it fetches the full file.
+const HERO_SIZES = "max(100vw, 100svh)";
+function heroSlide(h, i) {
+  const img = picture(h.name, h.alt, { sizes: HERO_SIZES, lazy: i > 0, cls: i === 0 ? "is-on" : "", priority: i === 0 });
+  if (!h.mobile) return img;
+  const src = SMALL.has(h.mobile) ? `/media/${h.mobile}-s.jpg ${SMALL.get(h.mobile)[0]}w, /media/${h.mobile}.jpg ${SMALL.get(h.mobile)[1]}w` : `/media/${h.mobile}.jpg`;
+  // alt stays on the <img>; on phones the portrait shot replaces the landscape one
+  return `<picture><source media="(max-aspect-ratio: 1/1)" srcset="${src}" sizes="${HERO_SIZES}" />${img}</picture>`;
+}
 function home() {
   const featured = ["playa-turquesa", "interiorismo", "guapuru", "terraza", "materializando", "vivienda-render"].map(id => PROJECTS.find(p => p.id === id));
   const body = `
     <!-- HERO -->
     <section class="hero" data-scale="1:1000">
       <div class="hero__media">
-        ${HERO.map((h, i) => picture(h.name, h.alt, { lazy: i > 0, cls: i === 0 ? "is-on" : "", priority: i === 0 })).join("\n        ")}
+        ${HERO.map(heroSlide).join("\n        ")}
       </div>
       <div class="hero__shade"></div>
       <div class="hero__content">

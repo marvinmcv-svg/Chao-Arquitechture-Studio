@@ -144,11 +144,14 @@ export const PROJECTS = [
 ].map(p => ({ ...p, kb: kb(p.id) }));
 
 export const HERO = [
-  { name: "terraza-pergola", file: "TERRAZA.JPG", alt: "Terraza con pérgola reticulada blanca abierta sobre el bosque", href: "/proyectos/terraza" },
-  { name: "pt-fachada", file: "PLAYA_TURQUESA.JPG", alt: "Playa Turquesa: volumen de hormigón sobre basamento de piedra oscura", href: "/proyectos/playa-turquesa" },
-  { name: "pt-piscina", file: "PISCINA.JPG", alt: "Playa Turquesa: piscina abierta al horizonte", href: "/proyectos/playa-turquesa" },
-  { name: "terraza-reticula", file: "RETICULA.JPG", alt: "Pérgola reticulada blanca contra el cielo", href: "/proyectos/terraza" },
-  { name: "pt-corredor", file: "CORREDOR.JPG", alt: "Playa Turquesa: corredor en doble altura con ventana al horizonte", href: "/proyectos/playa-turquesa" }
+  // From first sketch to finished space. Only the sharpest originals (1200–1440px), each checked
+  // for a clean crop on a 16:9 desktop and on a tall phone screen. `mobile` swaps in a portrait-friendly
+  // shot where the desktop one doesn't hold up on a phone.
+  { name: "obra-pizarra", file: "DISEÑO.JPG", alt: "Croquis del proyecto dibujados a mano sobre la pizarra del estudio", href: "/metodo" },
+  { name: "gua-losa", file: "ESTRUCTURA.JPG", alt: "Guapurú: losa en voladizo sobre columnas, en obra", href: "/proyectos/guapuru" },
+  { name: "gua-fachada", file: "OBRA_GRIS.JPG", alt: "Guapurú: casa larga y baja entre los árboles, en obra gris", href: "/proyectos/guapuru" },
+  { name: "obra-terreno", mobile: "obra-galeria", file: "PIEDRA.JPG", alt: "Vivienda revestida en piedra oscura entre los árboles", mobileAlt: "Losa terminada con piezas de piedra oscura listas para colocar", href: "/proyectos" },
+  { name: "terraza-pergola", file: "TERMINADO.JPG", alt: "Terraza terminada con pérgola reticulada blanca abierta sobre el bosque", href: "/proyectos/terraza" }
 ];
 
 export const DAY = [
