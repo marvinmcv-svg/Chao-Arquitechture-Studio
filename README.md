@@ -23,3 +23,21 @@ npx serve .
 
 ## Contact form
 The form copies the request to the clipboard and opens an Instagram DM. Swap in an email or WhatsApp endpoint if preferred.
+
+## Alero — AI receptionist
+Chat + voice receptionist (bottom-right of every page, and "Preguntar a Alero" in the contact section).
+- **Knowledge:** answers only from `data/knowledge.js` (facts published by the studio). Unknown facts (fees, address, phone, hours, team) are never invented; Alero hands off to Instagram DM. **Edit this file to teach Alero new projects or facts.**
+- **Model:** NVIDIA `nvidia/nemotron-3-ultra-550b-a55b` via `api/chat.js` (Vercel Edge Function). The key lives only in the Vercel env var `NVIDIA_API_KEY` (sensitive). Set `CONCIERGE_THINKING=1` to enable reasoning (slower).
+- **Voice:** browser speech recognition + speech synthesis, barge-in, screen wake lock; falls back to text where unsupported.
+- **Project request:** 6-step guided intake inside the chat → read-back → single confirmation → message copied + Instagram DM opened.
+- **Safety:** input validation, same-origin check, per-IP rate limit (`RATE_LIMIT_MAX`, default 40 / 10 min), prompt-injection rules, no key in the browser.
+- **Diagnostics:** `GET /api/chat?k=<CONCIERGE_TEST_TOKEN>&q=<question>` returns a JSON answer for live checks.
+
+## Tests
+```bash
+npm install
+npm test
+```
+Playwright runs the site and the real `/api/chat` handler against a mock NVIDIA upstream, on desktop and mobile (Pixel 7): page health, media, scroll interactions, forms, accessibility, layout at 360–1920 px, reduced motion, key safety, and Alero's conversations (streaming, project cards, handoff, intake, voice, language switching, outages, persistence). Screenshots land in `test-results/screens/`.
+
+Local dev server (mock AI): `npm run dev` → http://localhost:4400. Use the real model locally with `LIVE=1 NVIDIA_API_KEY=... npm run dev`.
