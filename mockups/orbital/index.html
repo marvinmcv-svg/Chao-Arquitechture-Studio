@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbital — Inference at the speed of thought</title>
+<meta name="description" content="Orbital runs open models on dedicated silicon in 14 regions. One API, predictable latency, per-token pricing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#000;color:#f2f2f2;margin:0}
+:root{--muted:rgba(242,242,242,.55);--dim:rgba(242,242,242,.35);--line:rgba(242,242,242,.1);--acc:#ff7a1a;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+body{font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#000}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.mono{font:400 11px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.wrap{padding:0 clamp(20px,4vw,56px);max-width:1440px;margin:0 auto}
+h1,h2,h3{font-weight:400;letter-spacing:-.04em;margin:0}
+
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(0,0,0,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:500 16px/1 var(--sans);letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:22px;height:22px}
+header nav{display:flex;gap:28px;font-size:14px}
+header nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+header nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;font:500 14px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#f2f2f2;transition:background .2s,border-color .2s}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn.w{background:#f2f2f2;color:#000;border-color:#f2f2f2}
+.btn.w:hover{background:var(--acc);border-color:var(--acc)}
+.btn .k{font:400 11px/1 var(--mono);padding:4px 6px;border-radius:5px;background:rgba(0,0,0,.1)}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-bottom:48px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;opacity:.95}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 70%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 35%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;color:var(--muted);text-decoration:none}
+.badge b{font:500 11px/1 var(--mono);letter-spacing:.06em;padding:6px 9px;border-radius:999px;background:var(--acc);color:#000}
+.hero h1{font-size:clamp(52px,7.4vw,124px);line-height:.92;margin:28px 0 24px;max-width:11ch}
+.hero h1 span{color:var(--dim)}
+.hero p{max-width:44ch;color:var(--muted);font-size:18px;margin:0 0 32px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.live{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(24px,5vw,72px);margin-top:72px;padding-top:28px;border-top:1px solid var(--line);justify-content:start}
+.live b{display:block;font:300 clamp(30px,3.2vw,46px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.live .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#45e07a;margin-right:8px;box-shadow:0 0 0 0 rgba(69,224,122,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(69,224,122,0)}100%{box-shadow:0 0 0 0 rgba(69,224,122,0)}}
+.h1a{animation:rise 1s var(--ease) .1s both}.h1b{animation:rise 1s var(--ease) .25s both}.h1c{animation:rise 1s var(--ease) .4s both}.h1d{animation:rise 1s var(--ease) .55s both}.h1e{animation:rise 1s var(--ease) .75s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+
+.logos{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:40px 0;border-bottom:1px solid var(--line);opacity:.5;font:500 18px/1 var(--sans);letter-spacing:-.02em}
+.logos span:nth-child(2n){font-family:var(--mono);font-size:15px;letter-spacing:.06em}
+
+section{padding:clamp(96px,12vw,160px) 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sh h2{font-size:clamp(40px,5vw,72px);line-height:.98}
+.sh p{color:var(--muted);max-width:44ch;margin:0;justify-self:end}
+
+/* latency chart */
+.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));overflow:hidden}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.legend{display:flex;gap:20px;font:400 12px var(--mono);color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:2px;vertical-align:middle;margin-right:8px}
+.chips{display:flex;gap:6px}
+.chip{font:400 12px var(--mono);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.chip[aria-pressed=true]{color:#000;background:#f2f2f2;border-color:#f2f2f2}
+canvas{display:block;width:100%;height:320px}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pstats div{padding:22px 24px;border-right:1px solid var(--line)}
+.pstats div:last-child{border-right:0}
+.pstats b{display:block;font:300 30px/1 var(--sans);letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+
+/* code */
+.codegrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.codegrid h2{font-size:clamp(40px,4.6vw,68px);line-height:1}
+.codegrid ul{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px;color:var(--muted)}
+.codegrid li::before{content:"→";color:var(--acc);margin-right:12px}
+.code{border:1px solid var(--line);border-radius:20px;background:#0a0a0a;overflow:hidden}
+.ctabs{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 8px}
+.ctab{font:400 12px var(--mono);padding:16px 14px;background:none;border:0;color:var(--dim);cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px}
+.ctab[aria-selected=true]{color:#f2f2f2;border-color:var(--acc)}
+.copy{margin-left:auto;font:400 12px var(--mono);background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer}
+pre{margin:0;padding:24px;font:400 13.5px/1.75 var(--mono);color:#cfcfcf;overflow-x:auto;min-height:280px}
+.c-k{color:#ff9d57}.c-s{color:#9fd8a8}.c-c{color:#666}
+
+/* models */
+.models{width:100%;border-collapse:collapse;font-size:15px}
+.models th{font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 0 16px;border-bottom:1px solid var(--line)}
+.models td{padding:20px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.models td:first-child{font-weight:400}
+.models td.n{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.models tr{transition:background .2s}
+.models tbody tr:hover{background:rgba(255,255,255,.03)}
+.tag{font:400 11px var(--mono);padding:4px 8px;border-radius:6px;background:rgba(255,122,26,.14);color:var(--acc);margin-left:10px}
+
+/* pricing */
+.billing{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.sw{width:44px;height:24px;border-radius:999px;background:rgba(255,255,255,.12);border:0;position:relative;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#f2f2f2;transition:transform .3s var(--ease)}
+.sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.plan{border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px;background:rgba(255,255,255,.02)}
+.plan.hot{background:#f2f2f2;color:#000;border-color:#f2f2f2}
+.plan.hot .mono,.plan.hot li{color:rgba(0,0,0,.6)}
+.plan .amt{font:300 56px/1 var(--sans);letter-spacing:-.05em}
+.plan .amt small{font-size:15px;letter-spacing:0;color:var(--muted)}
+.plan.hot .amt small{color:rgba(0,0,0,.5)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+.plan li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:12px;vertical-align:middle}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot .btn{background:#000;color:#fff;border-color:#000}
+
+/* eclipse cta */
+.cta{position:relative;text-align:center;overflow:hidden;padding:clamp(140px,18vw,240px) 0 clamp(80px,10vw,140px)}
+.cta{min-height:100svh}.cta video{position:absolute;inset:auto 0 0;width:100%;height:62%;object-fit:cover;object-position:50% 100%}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(48px,7vw,116px);line-height:.92}
+.cta p{color:var(--muted);margin:24px auto 36px;max-width:40ch}
+
+footer{border-top:1px solid var(--line);padding:32px 0 110px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .sh,.codegrid{grid-template-columns:1fr}.sh p{justify-self:start}
+  .plans{grid-template-columns:1fr}
+  .pstats{grid-template-columns:1fr 1fr}.pstats div:nth-child(2){border-right:0}.pstats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .live{grid-template-columns:1fr 1fr}
+  .hero video{object-position:70% 30%;opacity:.7}
+  .models .hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body data-site="orbital">
+<header data-header><div class="wrap hbar">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#f2f2f2"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" stroke="#f2f2f2" stroke-width="1.2" transform="rotate(-24 12 12)"/></svg>Orbital</a>
+  <nav aria-label="Main"><a href="#latency">Performance</a><a href="#api">API</a><a href="#models">Models</a><a href="#pricing">Pricing</a></nav>
+  <a class="btn w" href="#pricing">Get an API key</a>
+</div></header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <video data-auto poster="/media/orbital-hero.jpg" data-src="/media/orbital-hero.mp4" aria-hidden="true"></video>
+    <div class="wrap">
+      <a class="badge h1a" href="#models"><b>NEW</b>Frankfurt and São Paulo regions are live</a>
+      <h1 class="h1b">Inference at the speed <span>of thought.</span></h1>
+      <p class="h1c">Open models on dedicated silicon in 14 regions. One API, a first token in under 90 ms, and per-token pricing you can predict.</p>
+      <div class="ctas h1d"><a class="btn w" href="#pricing">Start free <span class="k">⌘K</span></a><a class="btn" href="#api">Read the docs</a></div>
+      <div class="live h1e" aria-live="off">
+        <div><span class="mono"><span class="dot" aria-hidden="true"></span>Tokens / sec, now</span><b id="tps">0</b></div>
+        <div><span class="mono">p50 first token</span><b><span id="p50">84</span> ms</b></div>
+        <div><span class="mono">Uptime, 90 days</span><b>99.997%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="logos" aria-label="Customers"><span>Northwind</span><span>LATTICE</span><span>Fieldstone</span><span>KESTREL/AI</span><span>Halcyon</span><span>PARALLAX</span></div></div>
+
+  <section id="latency" aria-labelledby="l-h">
+    <div class="wrap">
+      <div class="sh"><h2 id="l-h" class="rv">Latency you can plan around.</h2><p class="rv">Live first-token latency from our edge, compared with a typical shared GPU cloud. Pick a model to see its curve.</p></div>
+      <div class="panel rv">
+        <div class="ptop">
+          <div class="legend"><span><i style="background:#ff7a1a"></i>Orbital</span><span><i style="background:rgba(242,242,242,.4)"></i>Shared GPU cloud</span></div>
+          <div class="chips" role="group" aria-label="Model"><button class="chip" aria-pressed="true" data-m="0">Llama 70B</button><button class="chip" aria-pressed="false" data-m="1">Mixtral 8x22B</button><button class="chip" aria-pressed="false" data-m="2">Qwen 32B</button></div>
+        </div>
+        <canvas id="chart" aria-label="Latency chart comparing Orbital to a shared GPU cloud" role="img"></canvas>
+        <div class="pstats"><div><span class="mono">p50</span><b id="s50">84 ms</b></div><div><span class="mono">p99</span><b id="s99">212 ms</b></div><div><span class="mono">Throughput</span><b id="sth">1,840 t/s</b></div><div><span class="mono">vs. shared</span><b id="sx">4.1× faster</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" aria-labelledby="a-h" style="padding-top:0">
+    <div class="wrap codegrid">
+      <div><div class="mono rv">One API</div><h2 id="a-h" class="rv" style="margin-top:18px">Drop-in. Change one line.</h2>
+        <ul class="rv"><li>OpenAI-compatible endpoints and SDKs</li><li>Streaming, tool calls and JSON mode</li><li>Pin a region for data residency</li><li>Dedicated capacity when you need it</li></ul></div>
+      <div class="code rv">
+        <div class="ctabs" role="tablist" aria-label="Language"><button class="ctab" role="tab" aria-selected="true" data-l="py">python</button><button class="ctab" role="tab" aria-selected="false" data-l="ts">typescript</button><button class="ctab" role="tab" aria-selected="false" data-l="sh">curl</button><button class="copy" id="copy">Copy</button></div>
+        <pre id="code" tabindex="0"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="models" aria-labelledby="m-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2 id="m-h" class="rv">Models we serve.</h2><p class="rv">All open weights, all benchmarked weekly. Prices per million tokens.</p></div>
+      <table class="models rv">
+        <thead><tr><th>Model</th><th class="hide">Context</th><th>Input</th><th>Output</th><th class="hide">p50</th></tr></thead>
+        <tbody>
+          <tr><td>Llama 3.3 70B<span class="tag">Popular</span></td><td class="n hide">128k</td><td class="n">$0.59</td><td class="n">$0.79</td><td class="n hide">84 ms</td></tr>
+          <tr><td>Mixtral 8x22B</td><td class="n hide">64k</td><td class="n">$0.90</td><td class="n">$0.90</td><td class="n hide">96 ms</td></tr>
+          <tr><td>Qwen 2.5 32B</td><td class="n hide">32k</td><td class="n">$0.30</td><td class="n">$0.40</td><td class="n hide">61 ms</td></tr>
+          <tr><td>DeepSeek V3<span class="tag">New</span></td><td class="n hide">128k</td><td class="n">$0.85</td><td class="n">$1.10</td><td class="n hide">118 ms</td></tr>
+          <tr><td>Gemma 2 9B</td><td class="n hide">8k</td><td class="n">$0.08</td><td class="n">$0.08</td><td class="n hide">38 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="p-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2 id="p-h" class="rv">Pay for tokens, not for idle.</h2><div class="billing rv" style="justify-self:end">Monthly<button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Annual billing"></button>Annual · save 20%</div></div>
+      <div class="plans">
+        <div class="plan rv"><span class="mono">Builder</span><div class="amt">$0<small> / month</small></div><ul><li>$5 of free tokens</li><li>Shared capacity</li><li>Community support</li></ul><a class="btn" href="#top">Start free</a></div>
+        <div class="plan hot rv" style="--d:.1s"><span class="mono">Scale</span><div class="amt" data-m="99" data-a="79">$99<small> / month</small></div><ul><li>Priority routing</li><li>Region pinning</li><li>99.99% SLA</li><li>Email support, 4h</li></ul><a class="btn" href="#top">Choose Scale</a></div>
+        <div class="plan rv" style="--d:.2s"><span class="mono">Dedicated</span><div class="amt" data-m="2,400" data-a="1,920">$2,400<small> / month</small></div><ul><li>Reserved accelerators</li><li>Custom fine-tunes</li><li>Private networking</li><li>Named engineer</li></ul><a class="btn" href="#top">Talk to us</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="c-h">
+    <video data-auto poster="/media/orbital-eclipse.jpg" data-src="/media/orbital-eclipse.mp4" aria-hidden="true"></video>
+    <div class="wrap"><h2 id="c-h" class="rv">Ship the fast version.</h2><p class="rv">Your first five dollars of tokens are on us. No card, no sales call.</p><a class="btn w rv" href="#top">Get an API key</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Orbital Compute · A fictional company, made as a design mockup</span><span>Status: all systems normal</span></div></footer>
+<script src="/shared/kit.js"></script>
+<script>
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// live tokens/sec
+let tps=1842310;const tEl=document.getElementById("tps"),pEl=document.getElementById("p50");
+function tick(){tps+=Math.round((Math.random()-.45)*9000);tEl.textContent=tps.toLocaleString("en-US");pEl.textContent=80+Math.round(Math.random()*9);}
+tick();if(!reduce)setInterval(tick,900);
+// chart
+const M=[{o:84,s:344,p99:212,th:"1,840",x:"4.1×"},{o:96,s:410,p99:248,th:"1,420",x:"4.3×"},{o:61,s:228,p99:150,th:"2,610",x:"3.7×"}];
+const cv=document.getElementById("chart"),cx=cv.getContext("2d");let cur=0,prog=0,seed=1;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+function series(base,j){seed=7+j;const out=[];for(let i=0;i<60;i++){out.push(base*(1+.18*Math.sin(i/5+j)+.12*(rnd()-.5))+(i%17==0?base*.5:0));}return out;}
+function draw(){const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+ const m=M[cur],max=520,pad=28;cx.strokeStyle="rgba(242,242,242,.07)";cx.lineWidth=1;cx.fillStyle="rgba(242,242,242,.35)";cx.font="11px 'Geist Mono',monospace";
+ for(let v=0;v<=500;v+=100){const y=h-pad-(v/max)*(h-pad*2);cx.beginPath();cx.moveTo(56,y);cx.lineTo(w-16,y);cx.stroke();cx.fillText(v+"ms",12,y+4);}
+ const line=(d,col,fill)=>{const n=Math.max(2,Math.floor(d.length*prog));cx.beginPath();for(let i=0;i<n;i++){const x=56+(i/(d.length-1))*(w-72),y=h-pad-(d[i]/max)*(h-pad*2);i?cx.lineTo(x,y):cx.moveTo(x,y);}cx.strokeStyle=col;cx.lineWidth=1.6;cx.stroke();
+  if(fill){const lx=56+((n-1)/(d.length-1))*(w-72);cx.lineTo(lx,h-pad);cx.lineTo(56,h-pad);cx.closePath();const g=cx.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(255,122,26,.22)");g.addColorStop(1,"rgba(255,122,26,0)");cx.fillStyle=g;cx.fill();}};
+ line(series(m.s,cur+3),"rgba(242,242,242,.4)");line(series(m.o,cur),"#ff7a1a",true);}
+function animate(){prog=reduce?1:0;const t0=performance.now();const f=t=>{prog=reduce?1:Math.min(1,(t-t0)/1400);draw();if(prog<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){animate();o.disconnect();}}).observe(cv);
+addEventListener("resize",draw);
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));cur=+c.dataset.m;const m=M[cur];
+ document.getElementById("s50").textContent=m.o+" ms";document.getElementById("s99").textContent=m.p99+" ms";document.getElementById("sth").textContent=m.th+" t/s";document.getElementById("sx").textContent=m.x+" faster";animate();}));
+// code tabs
+const C={py:`<span class="c-k">from</span> openai <span class="c-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="c-s">"https://api.orbital.example/v1"</span>,  <span class="c-c"># the one line</span>
+    api_key=os.environ[<span class="c-s">"ORBITAL_KEY"</span>],
+)
+
+stream = client.chat.completions.create(
+    model=<span class="c-s">"llama-3.3-70b"</span>,
+    messages=[{<span class="c-s">"role"</span>: <span class="c-s">"user"</span>, <span class="c-s">"content"</span>: <span class="c-s">"Plan a launch"</span>}],
+    stream=<span class="c-k">True</span>,
+)
+<span class="c-k">for</span> chunk <span class="c-k">in</span> stream:
+    print(chunk.choices[0].delta.content, end=<span class="c-s">""</span>)`,
+ts:`<span class="c-k">import</span> OpenAI <span class="c-k">from</span> <span class="c-s">"openai"</span>;
+
+<span class="c-k">const</span> client = <span class="c-k">new</span> OpenAI({
+  baseURL: <span class="c-s">"https://api.orbital.example/v1"</span>, <span class="c-c">// the one line</span>
+  apiKey: process.env.ORBITAL_KEY,
+});
+
+<span class="c-k">const</span> res = <span class="c-k">await</span> client.chat.completions.create({
+  model: <span class="c-s">"llama-3.3-70b"</span>,
+  messages: [{ role: <span class="c-s">"user"</span>, content: <span class="c-s">"Plan a launch"</span> }],
+});
+console.log(res.choices[0].message.content);`,
+sh:`curl https://api.orbital.example/v1/chat/completions \\
+  -H <span class="c-s">"Authorization: Bearer $ORBITAL_KEY"</span> \\
+  -H <span class="c-s">"Content-Type: application/json"</span> \\
+  -d <span class="c-s">'{
+    "model": "llama-3.3-70b",
+    "messages": [{"role": "user", "content": "Plan a launch"}],
+    "stream": true
+  }'</span>`};
+const code=document.getElementById("code");let lang="py";code.innerHTML=C.py;
+document.querySelectorAll(".ctab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".ctab").forEach(x=>x.setAttribute("aria-selected",x===t));lang=t.dataset.l;code.innerHTML=C[lang];}));
+document.getElementById("copy").addEventListener("click",e=>{navigator.clipboard?.writeText(code.textContent).catch(()=>{});e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1400);});
+// billing switch
+document.getElementById("sw").addEventListener("click",e=>{const on=e.target.getAttribute("aria-checked")!=="true";e.target.setAttribute("aria-checked",on);
+ document.querySelectorAll(".amt[data-m]").forEach(a=>a.innerHTML=`$${on?a.dataset.a:a.dataset.m}<small> / month</small>`);});
+</script>
+</body>
+</html>

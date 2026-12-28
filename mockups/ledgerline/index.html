@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ledgerline — The company card that does the books</title>
+<meta name="description" content="Ledgerline gives every teammate a card, matches every receipt and closes your books in a day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{background:#fcfcfb;color:#121413;margin:0}
+:root{--ink:#121413;--muted:rgba(18,20,19,.56);--line:rgba(18,20,19,.1);--soft:#f2f3f1;--acc:#0e6b56;--mint:#cfeee3;--sans:"Instrument Sans",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--mint)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.wrap{padding-inline:clamp(20px,4vw,56px);max-width:1400px;margin:0 auto}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;margin:0}
+em{font:italic 400 1.04em var(--serif);letter-spacing:-.01em;color:var(--acc)}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--acc);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(252,252,251,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;gap:9px;align-items:center;font:600 17px/1 var(--sans);letter-spacing:-.03em;text-decoration:none}
+.logo i{width:20px;height:14px;border-radius:4px;background:linear-gradient(135deg,#bfe9da,#e9d6f2);border:1px solid rgba(0,0,0,.08)}
+header nav{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
+.hact{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font:500 14px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);transition:background .2s,transform .2s}
+.btn:hover{background:var(--soft)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:var(--acc);border-color:var(--acc)}
+
+.hero{padding:120px 0 64px}
+.hgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 184px)}
+.ann{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);text-decoration:none;background:#fff}
+.ann b{background:var(--mint);color:var(--acc);font:600 11px/1 var(--sans);padding:6px 10px;border-radius:999px}
+.hero h1{font-size:clamp(48px,6.2vw,100px);line-height:.95;margin:28px 0 22px}
+.hero p{font-size:19px;color:var(--muted);max-width:40ch;margin:0 0 32px}
+form.em{display:flex;max-width:460px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+form.em input{flex:1;border:0;background:none;font:400 15px var(--sans);padding:0 16px;min-width:0}
+form.em input:focus{outline:none}
+.proof{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:13px;color:var(--muted)}
+.av{display:flex}.av span{width:28px;height:28px;border-radius:50%;border:2px solid #fcfcfb;margin-left:-8px;display:grid;place-items:center;font:600 10px var(--sans);color:#fff}
+.av span:first-child{margin-left:0}
+.media{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1.1/1;background:#fff;border:1px solid var(--line)}
+.media video{width:100%;height:100%;object-fit:cover;display:block}
+.float{position:absolute;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.06);font-size:13px;animation:bob 5s ease-in-out infinite}
+.float b{display:block;font-size:20px;letter-spacing:-.02em}
+.f1{right:24px;bottom:28px}.f2{left:24px;top:28px;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.e1{animation:up 1s var(--ease) .1s both}.e2{animation:up 1s var(--ease) .22s both}.e3{animation:up 1s var(--ease) .34s both}.e4{animation:up 1s var(--ease) .46s both}.e5{animation:up 1.2s var(--ease) .3s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.strip div{padding:32px 24px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font:500 clamp(32px,3.4vw,48px)/1 var(--sans);letter-spacing:-.04em}
+.strip div > span{color:var(--muted);font-size:14px}
+
+section{padding:clamp(88px,11vw,150px) 0}
+.sh{max-width:760px;margin-bottom:56px}
+.sh h2{font-size:clamp(40px,4.8vw,72px);line-height:1;margin-top:18px}
+.sh p{color:var(--muted);font-size:18px;max-width:52ch}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{background:var(--soft);border-radius:28px;padding:28px;overflow:hidden;position:relative}
+.tile h3{font-size:24px;line-height:1.1}
+.tile p{color:var(--muted);margin:8px 0 0;font-size:15px;max-width:36ch}
+.t1{grid-column:span 3}.t2{grid-column:span 3}.t3{grid-column:span 2}.t4{grid-column:span 4}
+.ui{margin-top:24px;background:#fff;border-radius:18px;border:1px solid var(--line);padding:6px}
+.ctl{display:flex;justify-content:space-between;align-items:center;padding:14px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.ctl:last-child{border:0}
+.ctl small{display:block;color:var(--muted);font-size:12px}
+.tg{width:42px;height:24px;border-radius:999px;border:0;background:#d9dbd8;position:relative;cursor:pointer;transition:background .25s;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s var(--ease)}
+.tg[aria-checked=true]{background:var(--acc)}.tg[aria-checked=true]::after{transform:translateX(18px)}
+.mini-card{margin-top:24px;aspect-ratio:1.6/1;max-width:320px;border-radius:16px;padding:18px;color:#122;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#c9efe1,#ecdcf5 60%,#f9e9d9);border:1px solid rgba(0,0,0,.06);transition:filter .4s,opacity .4s}
+.mini-card.frozen{filter:grayscale(1);opacity:.55}
+.mini-card .n{font:500 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em}
+.mini-card .top{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.tx{margin-top:20px;display:grid;gap:2px}
+.tx div{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:10px 12px;background:#fff;border-radius:12px;font-size:14px;animation:txin .6s var(--ease) both}
+.tx i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:12px}
+.tx small{display:block;color:var(--muted);font-size:12px}
+.tx .ok{color:var(--acc);font-size:12px;font-weight:500}
+@keyframes txin{from{opacity:0;transform:translateY(8px)}}
+.donut{display:flex;gap:24px;align-items:center;margin-top:24px}
+.donut svg{width:140px;height:140px;flex:none}
+.donut ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}
+.donut li span{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px}
+.close{display:flex;gap:6px;margin-top:28px;align-items:flex-end;height:120px}
+.close div{flex:1;background:#fff;border-radius:8px 8px 4px 4px;position:relative;transition:height 1.2s var(--ease)}
+.close div span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.close div.now{background:var(--acc)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cpanel{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px);background:#fff}
+.cpanel label{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-bottom:14px}
+.cpanel label b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);margin:0 0 32px}
+.res{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.res video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;mix-blend-mode:screen}
+.res > *{position:relative}
+.res .big{font:500 clamp(56px,7vw,104px)/1 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.res p{color:rgba(255,255,255,.65);margin:8px 0 0}
+.res .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;margin-top:32px;font-size:14px;color:rgba(255,255,255,.6)}
+.res .split b{display:block;color:#fff;font-size:22px;font-weight:500;letter-spacing:-.02em}
+
+/* quote + faq */
+.quote{font:400 clamp(30px,3.6vw,52px)/1.15 var(--serif);letter-spacing:-.01em;max-width:24ch}
+.who{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:14px;color:var(--muted)}
+.who i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0e6b56,#7cc9b0)}
+.qgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:500;font-size:17px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:22px;line-height:1;color:var(--muted);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:12px 0 0;max-width:52ch}
+
+.final{margin:0 16px 16px;border-radius:36px;background:var(--mint);text-align:center;padding:clamp(80px,10vw,140px) 20px}
+.final h2{font-size:clamp(44px,6vw,96px);line-height:.95;max-width:14ch;margin:0 auto 28px}
+footer{padding:28px 0 110px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:960px){
+  header nav,.hact .btn:not(.dark){display:none}
+  .hgrid,.calc,.qgrid{grid-template-columns:1fr}
+  .hgrid{min-height:0}
+  .strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .bento{grid-template-columns:1fr}.t1,.t2,.t3,.t4{grid-column:auto}
+  .donut{flex-direction:column;align-items:flex-start}
+  .final{margin:0 8px 8px;border-radius:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body data-site="ledgerline">
+<header data-header><div class="wrap hbar">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Ledgerline</a>
+  <nav aria-label="Main"><a href="#product">Product</a><a href="#calc">Cashback</a><a href="#faq">FAQ</a><a href="#start">Pricing</a></nav>
+  <div class="hact"><a class="btn" href="#start">Log in</a><a class="btn dark" href="#start">Open an account</a></div>
+</div></header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction" style="padding-bottom:64px">
+    <div class="wrap hgrid">
+      <div>
+        <a class="ann e1" href="#product"><b>New</b>Receipts by text message, matched in seconds →</a>
+        <h1 class="e2">The company card that <em>does the books.</em></h1>
+        <p class="e3">Give every teammate a card with its own limit. Ledgerline matches each receipt, codes each expense and closes your month in a day.</p>
+        <form class="em e4" id="em1"><label for="e1" style="position:absolute;left:-9999px">Work email</label><input id="e1" type="email" required placeholder="you@company.com"><button class="btn dark" type="submit">Get started</button></form>
+        <div class="proof e4"><div class="av" aria-hidden="true"><span style="background:#0e6b56">MA</span><span style="background:#b0638a">JT</span><span style="background:#c58b3e">RK</span></div>Used by 8,200 teams to close the month faster</div>
+      </div>
+      <div class="media e5">
+        <video data-auto poster="/media/ledger-hero.jpg" data-src="/media/ledger-hero.mp4" aria-hidden="true"></video>
+        <div class="float f2"><span style="color:var(--muted)">Receipt matched</span><b>Figma · $45.00</b></div>
+        <div class="float f1"><span style="color:var(--muted)">Cashback this month</span><b>$1,284.60</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="strip">
+    <div class="rv"><b data-count="8200">0</b><span>teams on Ledgerline</span></div>
+    <div class="rv" style="--d:.08s"><b><span data-count="1.5">0</span>%</b><span>cashback on every swipe</span></div>
+    <div class="rv" style="--d:.16s"><b><span data-count="94">0</span>%</b><span>receipts matched automatically</span></div>
+    <div class="rv" style="--d:.24s"><b><span data-count="1">0</span> day</b><span>to close the month, on average</span></div>
+  </div></div>
+
+  <section id="product" aria-labelledby="p-h">
+    <div class="wrap">
+      <div class="sh"><span class="eyebrow rv">Product</span><h2 id="p-h" class="rv">Spend controls without the <em>spreadsheet.</em></h2><p class="rv">Everything finance needs, in the card itself. Try the controls below.</p></div>
+      <div class="bento">
+        <div class="tile t1 rv"><h3>A card for every person</h3><p>Set limits, merchants and expiry dates, or freeze a card in one tap.</p>
+          <div class="mini-card" id="card"><div class="top"><span>Ledgerline</span><span>Design team</span></div><div class="n">•••• 4021</div><div class="top"><span>Ana Ruiz</span><span id="lim">$2,000 / mo</span></div></div>
+          <div class="ui"><div class="ctl"><span>Freeze card<small>Stops all spending at once</small></span><button class="tg" role="switch" aria-checked="false" id="freeze" aria-label="Freeze card"></button></div>
+          <div class="ctl"><span>Software only<small>Blocks travel and meals</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Software only"></button></div>
+          <div class="ctl"><span>Raise limit to $5,000<small>Needs one approval</small></span><button class="tg" role="switch" aria-checked="false" id="raise" aria-label="Raise limit"></button></div></div></div>
+        <div class="tile t2 rv" style="--d:.1s"><h3>Receipts that match themselves</h3><p>Snap, forward or text a receipt. We read it, match it and code it.</p><div class="tx" id="tx"></div></div>
+        <div class="tile t3 rv"><h3>Where it goes</h3><p>Spending by category, live.</p>
+          <div class="donut"><svg viewBox="0 0 42 42" aria-label="Spending by category: software 46%, travel 24%, meals 18%, other 12%" role="img"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#e3e5e2" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#0e6b56" stroke-width="6" stroke-dasharray="46 54" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#7cc9b0" stroke-width="6" stroke-dasharray="24 76" stroke-dashoffset="79"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#c9a6dd" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="55"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#e8c49a" stroke-width="6" stroke-dasharray="12 88" stroke-dashoffset="37"/></svg>
+          <ul><li><span style="background:#0e6b56"></span>Software 46%</li><li><span style="background:#7cc9b0"></span>Travel 24%</li><li><span style="background:#c9a6dd"></span>Meals 18%</li><li><span style="background:#e8c49a"></span>Other 12%</li></ul></div></div>
+        <div class="tile t4 rv" style="--d:.1s"><h3>Close the month in a day</h3><p>Days to close, before and after switching to Ledgerline.</p>
+          <div class="close" id="close" aria-label="Days to close: January 9, February 8, March 7, April 3, May 2, June 1" role="img"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc" aria-labelledby="c-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><span class="eyebrow rv">Cashback</span><h2 id="c-h" class="rv">See what your spend <em>earns back.</em></h2></div>
+      <div class="calc">
+        <div class="cpanel rv">
+          <label for="r1">Monthly card spend <b id="v1">$40,000</b></label><input id="r1" type="range" min="5000" max="250000" step="5000" value="40000">
+          <label for="r2">Teammates with cards <b id="v2">12</b></label><input id="r2" type="range" min="1" max="200" value="12">
+          <label for="r3">Hours on expenses each month <b id="v3">18 h</b></label><input id="r3" type="range" min="2" max="80" value="18">
+          <p style="color:var(--muted);font-size:13px;margin:0">Estimates use 1.5% cashback and an 80% cut in expense admin. Your results will vary.</p>
+        </div>
+        <div class="res rv" style="--d:.1s">
+          <video data-auto poster="/media/ledger-coins.jpg" data-src="/media/ledger-coins.mp4" aria-hidden="true"></video>
+          <div><span style="font-size:14px;color:rgba(255,255,255,.6)">Back to you every year</span><div class="big" id="out">$7,200</div><p>in cashback, paid monthly into your account.</p></div>
+          <div class="split"><div><b id="hrs">173 h</b>saved each year</div><div><b id="cards">12</b>cards, at no extra cost</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="f-h" style="padding-top:0">
+    <div class="wrap qgrid">
+      <div class="rv"><span class="eyebrow">From a customer</span><p class="quote" style="margin-top:24px">“We used to lose the first week of every month to receipts. Now finance closes before the coffee gets cold.”</p><div class="who"><i aria-hidden="true"></i>Priya Nair · Head of finance, a 60-person design studio</div></div>
+      <div><h2 id="f-h" style="font-size:32px;margin-bottom:12px">Questions</h2>
+        <details><summary>What does Ledgerline cost?</summary><p>The core plan is free for up to ten cards. Teams pay $8 per extra card each month, and cashback usually covers that many times over.</p></details>
+        <details><summary>Does it work with our accounting software?</summary><p>Yes. Ledgerline syncs both ways with the common accounting tools and exports clean CSV for everything else.</p></details>
+        <details><summary>Is our money safe?</summary><p>Funds are held at partner banks and insured up to the legal limit. Cards use one-time numbers online.</p></details>
+        <details><summary>How long does it take to set up?</summary><p>Most teams open an account in ten minutes and issue their first virtual cards the same afternoon.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="start" aria-labelledby="fi-h">
+    <h2 id="fi-h" class="rv">Close next month <em>in a day.</em></h2>
+    <form class="em rv" id="em2" style="margin:0 auto"><label for="e2" style="position:absolute;left:-9999px">Work email</label><input id="e2" type="email" required placeholder="you@company.com"><button class="btn dark" type="submit">Open an account</button></form>
+    <p id="ok" aria-live="polite" style="color:var(--acc);min-height:1.5em;margin-top:16px"></p>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Ledgerline · A fictional company, made as a design mockup. Not a real financial product.</span><span>Privacy · Terms · Security</span></div></footer>
+<script src="/shared/kit.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// card controls
+$("freeze").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-checked")!=="true";e.currentTarget.setAttribute("aria-checked",on);$("card").classList.toggle("frozen",on);});
+$("raise").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-checked")!=="true";e.currentTarget.setAttribute("aria-checked",on);$("lim").textContent=on?"$5,000 / mo":"$2,000 / mo";});
+document.querySelectorAll(".tg:not(#freeze):not(#raise)").forEach(t=>t.addEventListener("click",()=>t.setAttribute("aria-checked",t.getAttribute("aria-checked")!=="true")));
+// transactions feed
+const TX=[["Fi","#e6e0f5","Figma","Software · Design team","$45.00"],["Ai","#dff1ea","Airline ticket","Travel · Sales","$612.40"],["Co","#f6e7d6","Corner Café","Meals · Offsite","$86.20"],["Aw","#e5ecf6","Cloud hosting","Software · Engineering","$1,204.00"],["Ub","#f3e1e8","Taxi to airport","Travel · Sales","$38.90"],["No","#e9f0dc","Notion","Software · Ops","$96.00"]];
+let ti=0;function pushTx(){const t=TX[ti%TX.length];ti++;const el=$("tx");const d=document.createElement("div");d.innerHTML=`<i style="background:${t[1]}">${t[0]}</i><span>${t[2]}<small>${t[3]}</small></span><span style="text-align:right">${t[4]}<br><span class="ok">✓ Matched</span></span>`;el.prepend(d);while(el.children.length>4)el.lastChild.remove();}
+for(let i=0;i<4;i++)pushTx();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(pushTx,2600);
+// close chart
+const CL=[["Jan",9],["Feb",8],["Mar",7],["Apr",3],["May",2],["Jun",1]];
+$("close").innerHTML=CL.map((c,i)=>`<div class="${i>2?'now':''}" style="height:0"><span>${c[0]} · ${c[1]}d</span></div>`).join("");
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){[...$("close").children].forEach((d,i)=>d.style.height=(CL[i][1]/9*100)+"%");o.disconnect();}}).observe($("close"));
+// calculator
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+function calc(){const s=+$("r1").value,c=+$("r2").value,h=+$("r3").value;$("v1").textContent=fmt(s);$("v2").textContent=c;$("v3").textContent=h+" h";$("out").textContent=fmt(s*.015*12);$("hrs").textContent=Math.round(h*.8*12)+" h";$("cards").textContent=c;}
+["r1","r2","r3"].forEach(id=>$(id).addEventListener("input",calc));calc();
+["em1","em2"].forEach(id=>$(id).addEventListener("submit",e=>{e.preventDefault();$("ok").textContent="Thanks. Check your inbox to finish opening your account.";e.target.reset();if(id==="em1")location.hash="start";}));
+</script>
+</body>
+</html>

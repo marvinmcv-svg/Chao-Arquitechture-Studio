@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas &amp; Ash — Walk the long way up</title>
+<meta name="description" content="Atlas & Ash leads small-group treks across high ridges: seven routes, eight walkers per group, one mountain guide for every four.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0c120e;color:#ecead9;margin:0}
+:root{--muted:rgba(236,234,217,.6);--dim:rgba(236,234,217,.38);--line:rgba(236,234,217,.13);--gold:#d9b25f;--moss:#1a241c;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:#0c120e}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.mono{font:400 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.wrap{padding-inline:clamp(20px,4vw,56px);max-width:1440px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0}
+
+header{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);transition:background .4s,padding .4s}
+header.scrolled{background:rgba(12,18,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:14px}
+.logo{font:400 26px/1 var(--serif);text-decoration:none}
+.logo i{color:var(--gold)}
+header nav{display:flex;gap:30px;font-size:14px}
+header nav a{text-decoration:none;color:var(--muted)}header nav a:hover{color:#ecead9}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font:400 14px/1 var(--sans);text-decoration:none;border:1px solid var(--line);background:rgba(236,234,217,.06);color:#ecead9;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .25s,color .25s}
+.btn:hover{background:#ecead9;color:#0c120e}
+.btn.gold{background:var(--gold);color:#0c120e;border-color:var(--gold)}
+.btn.gold:hover{background:#ecead9;border-color:#ecead9}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,14,.45),rgba(12,18,14,0) 26%,rgba(12,18,14,0) 52%,rgba(12,18,14,.92))}
+.hc{position:absolute;z-index:2;inset:auto clamp(20px,4vw,56px) clamp(32px,6vh,64px);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(56px,8.4vw,144px);line-height:.9}
+.hero h1 i{color:var(--gold)}
+.hero .side{display:grid;gap:22px;justify-items:start;max-width:340px;justify-self:end}
+.hero .side p{margin:0;color:rgba(236,234,217,.8)}
+.coords{position:absolute;z-index:2;top:50%;right:clamp(20px,4vw,56px);writing-mode:vertical-rl;transform:translateY(-50%)}
+.u1{animation:rise 1.2s var(--ease) .2s both}.u2{animation:rise 1.2s var(--ease) .45s both}.u3{animation:rise 1.2s var(--ease) .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+section{padding:clamp(96px,12vw,160px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sh h2{font-size:clamp(48px,6vw,96px);line-height:.94}
+.sh h2 i{color:var(--gold)}
+.sh p{color:var(--muted);max-width:38ch;margin:0}
+
+/* expeditions */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.fchip{font:400 13px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.fchip[aria-pressed=true]{background:#ecead9;color:#0c120e;border-color:#ecead9}
+.exps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.exp{border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px;background:linear-gradient(180deg,rgba(236,234,217,.03),rgba(236,234,217,0));transition:border-color .3s,transform .5s var(--ease),opacity .4s}
+.exp:hover{border-color:rgba(217,178,95,.5);transform:translateY(-4px)}
+.exp.hide{display:none}
+.exp .top{display:flex;justify-content:space-between;align-items:center}
+.lvl{display:flex;gap:3px}.lvl i{width:14px;height:4px;border-radius:2px;background:var(--line)}.lvl i.on{background:var(--gold)}
+.exp h3{font-size:40px;line-height:1}
+.exp p{color:var(--muted);margin:0;font-size:15px}
+.exp dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:auto 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.exp dt{font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.exp dd{margin:6px 0 0;font:400 22px/1 var(--serif)}
+.exp .mini{height:40px;width:100%}
+.exp .mini path{fill:none;stroke:var(--gold);stroke-width:1.4}
+
+/* profile */
+.profile{background:var(--moss);border-radius:32px;padding:clamp(24px,4vw,56px);margin-inline:16px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.prof-svg{width:100%;height:auto;display:block;margin-top:32px;overflow:visible}
+.prof-svg .area{fill:url(#pg)}
+.prof-svg .ln{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--ease)}
+.profile.in .prof-svg .ln{stroke-dashoffset:0}
+.wp circle{fill:#0c120e;stroke:#ecead9;stroke-width:1.5}
+.wp text{fill:#ecead9;font:400 11px var(--mono);letter-spacing:.08em}
+.wp .alt{fill:rgba(236,234,217,.5)}
+.wp{opacity:0;transition:opacity .6s var(--ease)}
+.profile.in .wp{opacity:1}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.pstats b{display:block;font:400 clamp(32px,3.6vw,52px)/1 var(--serif);margin-top:8px}
+
+/* interlude */
+.inter{position:relative;height:100svh;min-height:560px;overflow:hidden;margin-top:clamp(96px,12vw,160px)}
+.inter video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.inter::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,18,14,.85),rgba(12,18,14,0) 55%),linear-gradient(180deg,#0c120e,rgba(12,18,14,0) 18%)}
+.inter blockquote{position:absolute;z-index:1;left:clamp(20px,4vw,56px);bottom:clamp(40px,8vh,88px);margin:0;max-width:20ch;font:400 clamp(40px,5vw,80px)/1 var(--serif)}
+.inter cite{display:block;margin-top:20px;font-style:normal}
+
+/* pack */
+.pack{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
+.pack h2{font-size:clamp(44px,5vw,80px);line-height:.95}
+.pack p{color:var(--muted);max-width:40ch}
+.gauge{margin-top:32px}
+.gauge .g{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.gauge .g i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .6s var(--ease),background .4s}
+.gauge b{font:400 64px/1 var(--serif)}
+.list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list label{display:grid;grid-template-columns:24px 1fr auto;gap:16px;align-items:center;padding:16px 4px;cursor:pointer}
+.list input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1px solid var(--muted);border-radius:6px;margin:0;display:grid;place-items:center;cursor:pointer}
+.list input:checked{background:var(--gold);border-color:var(--gold)}
+.list input:checked::after{content:"";width:10px;height:6px;border:2px solid #0c120e;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.list span small{display:block;color:var(--dim);font-size:13px}
+.list .kg{font:400 13px var(--mono);color:var(--muted)}
+
+/* departures */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:0 0 16px;border-bottom:1px solid var(--line)}
+td{padding:22px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r{font:400 26px/1 var(--serif)}
+.seats{display:flex;gap:4px}.seats i{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted)}.seats i.f{background:var(--muted);border-color:var(--muted)}
+td:last-child{text-align:right}
+.held{color:var(--gold)}
+
+footer{padding:56px clamp(20px,4vw,56px) 110px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .hc{grid-template-columns:1fr}.hero .side{justify-self:start}.coords{display:none}
+  .exps{grid-template-columns:1fr}
+  .pstats{grid-template-columns:1fr 1fr}
+  .pack{grid-template-columns:1fr}
+  .profile{margin-inline:8px;border-radius:24px}
+  .hidem{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.prof-svg .ln{stroke-dashoffset:0}.wp{opacity:1}}
+</style>
+</head>
+<body data-site="atlas">
+<header data-header>
+  <a class="logo" href="#top">Atlas <i>&amp;</i> Ash</a>
+  <nav aria-label="Main"><a href="#routes">Routes</a><a href="#profile">The climb</a><a href="#pack">Packing</a><a href="#dates">Departures</a></nav>
+  <a class="btn" href="#dates">Hold a place</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction" style="padding:0">
+    <video data-auto poster="/media/atlas-hero.jpg" data-src="/media/atlas-hero.mp4" aria-hidden="true"></video>
+    <span class="coords mono" aria-hidden="true">47°02′N · 10°53′E · 2,961 m</span>
+    <div class="hc">
+      <div><div class="mono u1" style="margin-bottom:18px">Small-group treks · Season 2027</div><h1 class="u2">Walk the <i>long way</i><br>up.</h1></div>
+      <div class="side u3"><p>Seven ridge routes, eight walkers to a group and one mountain guide for every four of you. We go slowly, and we go far.</p><a class="btn gold" href="#routes">See the routes →</a></div>
+    </div>
+  </section>
+
+  <section id="routes" aria-labelledby="r-h">
+    <div class="wrap">
+      <div class="sh"><h2 id="r-h" class="rv">Choose your <i>ridge.</i></h2><p class="rv">Every route is graded honestly, from long days on good paths to snow, scree and fixed ropes.</p></div>
+      <div class="filters" role="group" aria-label="Filter by grade"><button class="fchip" aria-pressed="true" data-f="all">All routes</button><button class="fchip" aria-pressed="false" data-f="1">Moderate</button><button class="fchip" aria-pressed="false" data-f="2">Demanding</button><button class="fchip" aria-pressed="false" data-f="3">Alpine</button></div>
+      <div class="exps" id="exps"></div>
+    </div>
+  </section>
+
+  <section id="profile" aria-labelledby="pr-h" style="padding-top:0">
+    <div class="profile rv" id="prof">
+      <div class="sh" style="margin-bottom:24px"><div><div class="mono">Elevation profile</div><h2 id="pr-h" style="margin-top:14px">The climb, <i>day by day.</i></h2></div>
+        <div class="ptabs" role="group" aria-label="Route"><button class="fchip" aria-pressed="true" data-p="0">Silver Ridge</button><button class="fchip" aria-pressed="false" data-p="1">Hollow Crown</button><button class="fchip" aria-pressed="false" data-p="2">The Long Saddle</button></div></div>
+      <svg class="prof-svg" id="psvg" viewBox="0 0 1000 320" role="img" aria-label="Elevation profile of the selected route"><defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9b25f" stop-opacity=".28"/><stop offset="1" stop-color="#d9b25f" stop-opacity="0"/></linearGradient></defs><g id="pg-g"></g></svg>
+      <div class="pstats"><div><span class="mono">Distance</span><b id="sd">74 km</b></div><div><span class="mono">Total ascent</span><b id="sa">5,820 m</b></div><div><span class="mono">High point</span><b id="sh">2,961 m</b></div><div><span class="mono">Days walking</span><b id="sdy">6</b></div></div>
+    </div>
+  </section>
+
+  <div class="inter" aria-label="Quote">
+    <video data-auto poster="/media/atlas-crag.jpg" data-src="/media/atlas-crag.mp4" aria-hidden="true"></video>
+    <blockquote class="rv">“By day four nobody checked their phone. We just watched the weather.”<cite class="mono">Lucía M. · Silver Ridge, 2026</cite></blockquote>
+  </div>
+
+  <section id="pack" aria-labelledby="pk-h">
+    <div class="wrap pack">
+      <div><div class="mono rv">The packing list</div><h2 id="pk-h" class="rv" style="margin-top:16px">Carry less. Feel the mountain.</h2><p class="rv">Your guide checks every pack on the first morning. Tick what you'll bring and keep it under 9 kg.</p>
+        <div class="gauge rv"><b id="kg">0.0</b> <span class="mono">kg of 9 kg</span><div class="g" style="margin-top:16px"><i id="gbar"></i></div><p id="gmsg" style="font-size:14px;margin-top:12px;min-height:1.5em"></p></div></div>
+      <ul class="list rv" id="list"></ul>
+    </div>
+  </section>
+
+  <section id="dates" aria-labelledby="d-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2 id="d-h" class="rv">Departures</h2><p class="rv">Eight places per group. Holding a place is free for seven days.</p></div>
+      <table class="rv"><thead><tr><th>Date</th><th>Route</th><th class="hidem">Days</th><th class="hidem">Places left</th><th>Price</th><th><span style="position:absolute;left:-9999px">Action</span></th></tr></thead><tbody id="deps"></tbody></table>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Atlas &amp; Ash Mountain Co. · A fictional company, made as a design mockup</span><span>Innsbruck · Chamonix</span></footer>
+<script src="/shared/kit.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const EX=[["Silver Ridge",2,"A high traverse above three valleys, hut to hut, ending at a glacier lake.",6,"74 km","2,961 m",[0,8,6,14,10,18,12,9,16]],
+["The Long Saddle",1,"Grassy cols and larch forests. Long, gentle days and the best food of any route.",5,"62 km","2,410 m",[0,4,6,5,9,7,10,8,6]],
+["Hollow Crown",3,"Scree, snowfields and two short fixed-rope sections to a summit that few people reach.",7,"58 km","3,402 m",[0,10,14,9,20,16,24,12,8]],
+["Fernwater",1,"Lakes, waterfalls and two nights in a farm that makes its own cheese.",4,"48 km","2,120 m",[0,5,3,7,5,8,4,6,3]],
+["Grey Watch",2,"A rocky crest walk with a night in a bivouac hut under the stars.",5,"55 km","2,780 m",[0,9,7,12,15,11,13,8,5]],
+["The Ash Line",3,"Our hardest route: volcanic ridges, long descents and a 4 a.m. summit start.",8,"91 km","3,118 m",[0,12,8,18,14,22,16,20,10]]];
+function mini(a){const m=Math.max(...a);return "M"+a.map((v,i)=>`${i*(200/(a.length-1))} ${38-v/m*34}`).join(" L");}
+$("exps").innerHTML=EX.map(e=>`<article class="exp" data-g="${e[1]}"><div class="top"><span class="mono">${["","Moderate","Demanding","Alpine"][e[1]]}</span><span class="lvl" aria-label="Grade ${e[1]} of 3">${[1,2,3].map(i=>`<i class="${i<=e[1]?'on':''}"></i>`).join("")}</span></div><h3>${e[0]}</h3><svg class="mini" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="${mini(e[6])}"/></svg><p>${e[2]}</p><dl><div><dt>Days</dt><dd>${e[3]}</dd></div><div><dt>Distance</dt><dd>${e[4]}</dd></div><div><dt>High</dt><dd>${e[5]}</dd></div></dl></article>`).join("");
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".exp").forEach(c=>c.classList.toggle("hide",b.dataset.f!=="all"&&c.dataset.g!==b.dataset.f));}));
+// elevation profile
+const P=[{pts:[1200,1640,2210,1980,2480,2961,2620,2300,2540,1900,1450],wp:[[2,"Hut Larcher"],[5,"Silver Col"],[8,"Glacier lake"]],d:"74 km",a:"5,820 m",h:"2,961 m",days:6},
+{pts:[1400,1900,2600,2380,3050,2700,3402,2900,2500,2100,1600],wp:[[2,"Scree field"],[6,"Summit"],[9,"Bivouac"]],d:"58 km",a:"6,940 m",h:"3,402 m",days:7},
+{pts:[1100,1380,1720,1600,1950,2410,2200,1880,2050,1700,1300],wp:[[2,"Larch wood"],[5,"Long Saddle"],[8,"Farm Hof"]],d:"62 km",a:"4,110 m",h:"2,410 m",days:5}];
+function prof(i){const p=P[i],W=1000,H=300,min=900,max=3600,xs=k=>40+k*(W-80)/(p.pts.length-1),ys=v=>H-((v-min)/(max-min))*(H-40);
+ let d="M"+p.pts.map((v,k)=>`${xs(k)} ${ys(v)}`).join(" L");const area=d+` L${xs(p.pts.length-1)} ${H} L${xs(0)} ${H} Z`;
+ const grid=[1000,2000,3000].map(v=>`<line x1="40" x2="${W-40}" y1="${ys(v)}" y2="${ys(v)}" stroke="rgba(236,234,217,.08)"/><text x="0" y="${ys(v)+4}" fill="rgba(236,234,217,.35)" font-family="IBM Plex Mono" font-size="11">${v}m</text>`).join("");
+ const wps=p.wp.map(([k,n])=>`<g class="wp" style="transition-delay:${.6+k*.12}s"><line x1="${xs(k)}" x2="${xs(k)}" y1="${ys(p.pts[k])-10}" y2="${ys(p.pts[k])-46}" stroke="rgba(236,234,217,.4)"/><circle cx="${xs(k)}" cy="${ys(p.pts[k])}" r="5"/><text x="${xs(k)-30}" y="${ys(p.pts[k])-66}">${n.toUpperCase()}</text><text class="alt" x="${xs(k)-30}" y="${ys(p.pts[k])-52}">${p.pts[k].toLocaleString("en-US")} m</text></g>`).join("");
+ $("pg-g").innerHTML=grid+`<path class="area" d="${area}"/><path class="ln" d="${d}"/>`+wps;
+ const ln=$("pg-g").querySelector(".ln"),L=ln.getTotalLength();ln.style.setProperty("--len",L);
+ $("sd").textContent=p.d;$("sa").textContent=p.a;$("sh").textContent=p.h;$("sdy").textContent=p.days;}
+prof(0);
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b));const pr=$("prof");pr.classList.remove("in");prof(+b.dataset.p);requestAnimationFrame(()=>requestAnimationFrame(()=>pr.classList.add("in")));}));
+// packing list
+const PK=[["Boots, worn in","Never new on day one",1.3,1],["Rain shell","Hood that fits over a hat",.4,1],["Down jacket","For evenings at the hut",.35,1],["Two base layers","Merino, not cotton",.4,1],["Headtorch","Spare batteries",.1,1],["Water, 2 litres","Refill at every hut",2,1],["Trekking poles","Saves your knees",.5,0],["Sleeping bag liner","Huts provide blankets",.2,0],["Camera and lens","The weight you'll regret",1.4,0],["Paperback novel","Huts are quiet at night",.3,0],["Spare trousers","One pair is enough",.45,0]];
+$("list").innerHTML=PK.map((p,i)=>`<li><label><input type="checkbox" ${p[3]?"checked":""} data-w="${p[2]}"><span>${p[0]}<small>${p[1]}</small></span><span class="kg">${p[2].toFixed(2)} kg</span></label></li>`).join("");
+function kg(){let t=3.2;document.querySelectorAll("#list input:checked").forEach(c=>t+=+c.dataset.w);$("kg").textContent=t.toFixed(1);$("gbar").style.width=Math.min(100,t/9*100)+"%";$("gbar").style.background=t>9?"#d0674a":"var(--gold)";$("gmsg").textContent=t>9?"Over the limit. Your guide will ask you to leave something at the first hut.":"Includes 3.2 kg for the pack, food and first-aid kit.";}
+$("list").addEventListener("change",kg);kg();
+// departures
+const DP=[["14 Jun 2027","Fernwater",4,2,"€1,180"],["21 Jun 2027","Silver Ridge",6,5,"€1,940"],["5 Jul 2027","Hollow Crown",7,7,"€2,460"],["19 Jul 2027","The Long Saddle",5,3,"€1,520"],["2 Aug 2027","The Ash Line",8,6,"€2,880"],["30 Aug 2027","Grey Watch",5,1,"€1,690"]];
+$("deps").innerHTML=DP.map((d,i)=>`<tr><td class="r">${d[0]}</td><td>${d[1]}</td><td class="hidem">${d[2]}</td><td class="hidem"><span class="seats" aria-label="${8-d[3]} of 8 places left">${Array.from({length:8},(_,k)=>`<i class="${k<d[3]?'f':''}"></i>`).join("")}</span></td><td>${d[4]}</td><td><button class="btn" data-h="${i}">Hold</button></td></tr>`).join("");
+document.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",()=>{b.textContent="Held for 7 days ✓";b.classList.add("held");b.disabled=true;}));
+</script>
+</body>
+</html>
