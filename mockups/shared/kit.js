@@ -1,10 +1,7 @@
 /* Shared behaviour for the ten mockups: reveals, on-screen video, count-ups,
    word-fill text, header state, and the "roam" bar that links every site. */
 (() => {
-  const SITES = [
-    ["nocte", "Nocte"], ["veranda", "Veranda"], ["moss", "Moss & Mineral"], ["orbital", "Orbital"], ["ledgerline", "Ledgerline"],
-    ["halden", "Halden"], ["atlas", "Atlas & Ash"], ["kaen", "Kaen"], ["spire", "Spire"], ["aurelle", "Aurelle"]
-  ];
+  const SITES = [["chao-hormigon","CHĀO · Hormigón"],["chao-horizonte","CHĀO · Horizonte"],["chao-cuaderno","CHĀO · Cuaderno"],["chao-juntas","CHĀO · Juntas"],["chao-materia","CHĀO · Materia"],["chao-revista","CHĀO · Revista"],["chao-diario","CHĀO · Diario de obra"],["chao-caja","CHĀO · La caja"],["chao-luz","CHĀO · Luz"],["chao-terreno","CHĀO · Terreno"],["nocte","Nocte"],["veranda","Veranda"],["moss","Moss"],["orbital","Orbital"],["ledgerline","Ledgerline"],["halden","Halden"],["atlas","Atlas & Ash"],["kaen","Kaen"],["spire","Spire"],["aurelle","Aurelle"]];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -59,7 +56,7 @@
     const prev = SITES[(i + SITES.length - 1) % SITES.length], next = SITES[(i + 1) % SITES.length];
     const bar = document.createElement("nav");
     bar.className = "roam away"; const away = () => bar.classList.toggle("away", scrollY < 240); addEventListener("scroll", away, { passive: true }); bar.setAttribute("aria-label", "Mockup navigation");
-    bar.innerHTML = `<a href="/${prev[0]}/" aria-label="Previous mockup: ${prev[1]}">&larr;</a><a class="roam-hub" href="/">${String(i + 1).padStart(2, "0")} / 10 &middot; All mockups</a><a href="/${next[0]}/" aria-label="Next mockup: ${next[1]}">&rarr;</a>`;
+    bar.innerHTML = `<a href="/${prev[0]}/" aria-label="Previous mockup: ${prev[1]}">&larr;</a><a class="roam-hub" href="/">${String(i + 1).padStart(2, "0")} / ${SITES.length} &middot; All mockups</a><a href="/${next[0]}/" aria-label="Next mockup: ${next[1]}">&rarr;</a>`;
     document.body.appendChild(bar);
     const css = document.createElement("style");
     css.textContent = `.roam{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:999;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(15,15,15,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.2)}

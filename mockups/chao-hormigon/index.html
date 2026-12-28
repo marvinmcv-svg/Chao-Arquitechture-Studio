@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHĀO Arquitectura — Hormigón (concepto 01)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#c8c6c1;color:#111;margin:0}
+:root{--red:#d3261b;--line:#111;--mono:"IBM Plex Mono",monospace;--sans:"Archivo",sans-serif}
+*{box-sizing:border-box}body{font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mono{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.wrap{padding-inline:clamp(12px,2vw,28px)}
+header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#c8c6c1}
+header>*{padding:14px clamp(12px,2vw,28px);border-right:1px solid var(--line);text-decoration:none}
+header>*:last-child{border-right:0;text-align:right;background:#111;color:#c8c6c1}
+header>a:last-child:hover{background:var(--red)}
+.hero{padding-top:47px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;border-bottom:1px solid var(--line)}
+.hero .big{grid-column:1/4;border-right:1px solid var(--line);padding:clamp(16px,3vw,40px) clamp(12px,2vw,28px) 0;overflow:hidden}
+.hero h1{font:900 clamp(90px,16.5vw,300px)/.8 var(--sans);font-stretch:125%;letter-spacing:-.05em;margin:0}
+.hero h1 span{color:var(--red)}
+.hero .vid{grid-row:1/3;grid-column:4;position:relative;min-height:60vh;background:#111}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.hero .vid .mono{position:absolute;left:12px;bottom:12px;color:#fff;background:var(--red);padding:6px 8px}
+.hero .cells{grid-column:1/4;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.hero .cells div{padding:18px clamp(12px,2vw,28px) 28px;border-right:1px solid var(--line)}
+.hero .cells div:last-child{border-right:0}
+.hero .cells p{margin:10px 0 0;font-size:clamp(17px,1.6vw,22px);line-height:1.25;font-weight:500}
+section{border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:1fr 3fr;border-bottom:1px solid var(--line)}
+.sh>*{padding:18px clamp(12px,2vw,28px)}.sh h2{font:900 clamp(48px,7vw,120px)/.85 var(--sans);font-stretch:110%;letter-spacing:-.04em;margin:0;border-left:1px solid var(--line)}
+.idx{list-style:none;margin:0;padding:0}
+.idx a{display:grid;grid-template-columns:70px 2.2fr 1.4fr 1fr 90px;gap:16px;align-items:baseline;padding:16px clamp(12px,2vw,28px);border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s,color .15s}
+.idx a:hover,.idx a:focus-visible{background:#111;color:#c8c6c1}
+.idx b{font:800 clamp(24px,3vw,44px)/1 var(--sans);font-stretch:100%;letter-spacing:-.02em}
+.idx a:hover .st{color:var(--red)}
+.idx .ar{text-align:right}
+#peek{position:fixed;z-index:20;width:240px;aspect-ratio:3/4;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .2s,transform .25s;border:1px solid #111;background:#111 center/cover}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.quote{display:grid;grid-template-columns:1fr 3fr}
+.quote>*{padding:clamp(24px,4vw,56px) clamp(12px,2vw,28px)}
+.quote blockquote{margin:0;border-left:1px solid var(--line);font:800 clamp(36px,5.4vw,92px)/.95 var(--sans);font-stretch:85%;letter-spacing:-.03em;text-transform:uppercase}
+.quote blockquote em{font-style:normal;color:var(--red)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr)}
+.grid4>div{padding:20px clamp(12px,2vw,28px) 40px;border-right:1px solid var(--line);min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
+.grid4>div:last-child{border-right:0}.grid4>div:hover{background:#b8b6b0}
+.grid4 h3{font:800 26px/1 var(--sans);margin:0 0 10px;letter-spacing:-.01em}
+.grid4 p{margin:0;max-width:30ch}
+.proc{display:grid;grid-template-columns:repeat(5,1fr)}
+.proc div{padding:20px clamp(12px,2vw,28px);border-right:1px solid var(--line);position:relative}
+.proc div:last-child{border-right:0}
+.proc b{display:block;font:900 64px/1 var(--sans);color:transparent;-webkit-text-stroke:1px #111}
+.proc div:hover b{color:var(--red);-webkit-text-stroke:0}
+.proc h3{font:700 18px/1.2 var(--sans);margin:12px 0 6px}.proc p{margin:0;font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:grayscale(1);transition:filter .4s;border-right:1px solid var(--line)}
+.strip img:hover{filter:none}
+.cta{display:grid;grid-template-columns:3fr 1fr}
+.cta h2{font:900 clamp(56px,10vw,170px)/.82 var(--sans);font-stretch:120%;letter-spacing:-.05em;margin:0;padding:24px clamp(12px,2vw,28px) 32px}
+.cta a{display:flex;align-items:flex-end;justify-content:space-between;padding:20px clamp(12px,2vw,28px);background:var(--red);color:#fff;text-decoration:none;font:800 22px/1.1 var(--sans);border-left:1px solid var(--line)}
+.cta a:hover{background:#111}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px clamp(12px,2vw,28px) 90px}
+@media (max-width:860px){header{grid-template-columns:1fr 1fr}header>*:nth-child(2),header>*:nth-child(3){display:none}
+.hero{grid-template-columns:1fr}.hero .big,.hero .cells{grid-column:1;border-right:0}.hero .vid{grid-row:auto;grid-column:1;min-height:70vh}.hero .cells{grid-template-columns:1fr}.hero .cells div{border-right:0;border-bottom:1px solid var(--line)}
+.sh,.quote,.cta{grid-template-columns:minmax(0,1fr)}.cta h2{font-size:clamp(44px,14vw,80px)}.sh h2{font-size:clamp(44px,14vw,80px)}.sh h2,.quote blockquote,.cta a{border-left:0}
+.idx a{grid-template-columns:44px 1fr auto}.idx .t,.idx .y{display:none}
+.grid4{grid-template-columns:1fr 1fr}.grid4>div{border-bottom:1px solid var(--line)}.proc{grid-template-columns:1fr 1fr}.proc div{border-bottom:1px solid var(--line)}.strip{grid-template-columns:repeat(3,1fr)}#peek{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body data-site="chao-hormigon">
+<header data-header><a href="#top" class="mono">CHĀO Arquitectura</a><span class="mono">Santa Cruz · Bolivia</span><span class="mono">Arquitectura esencial</span><a class="mono" href="#contacto">Escribinos →</a></header>
+<main id="top">
+  <section class="hero" aria-label="Inicio">
+    <div class="big"><h1>CH<span>Ā</span>O</h1></div>
+    <div class="vid"><video data-auto muted loop playsinline poster="/chao-media/pt-fachada.jpg" data-src="/chao-media/pt-fachada.mp4" aria-hidden="true"></video><span class="mono">Playa Turquesa · 2026</span></div>
+    <div class="cells">
+      <div><span class="mono">01 / Qué</span><p>Viviendas, interiorismo, render y dirección de obra.</p></div>
+      <div><span class="mono">02 / Cómo</span><p>Pocos materiales, honestos, bien resueltos.</p></div>
+      <div><span class="mono">03 / Dónde</span><p>Santa Cruz de la Sierra, Bolivia.</p></div>
+    </div>
+  </section>
+
+  <section id="obra" aria-labelledby="o-h">
+    <div class="sh"><span class="mono">Índice de obra<br>Pasá el cursor</span><h2 id="o-h">Obra</h2></div>
+    <ul class="idx" id="idx"></ul>
+  </section>
+
+  <section class="quote" aria-label="Filosofía"><span class="mono">Filosofía</span><blockquote class="rv">Dios está en <em>las juntas.</em> Cada detalle se dibuja antes de llegar a obra.</blockquote></section>
+
+  <section aria-labelledby="s-h"><div class="sh"><span class="mono">Servicios</span><h2 id="s-h">Hacemos</h2></div><div class="grid4" id="svc"></div></section>
+  <section aria-labelledby="p-h"><div class="sh"><span class="mono">Del terreno a la llave</span><h2 id="p-h">Proceso</h2></div><div class="proc" id="proc"></div></section>
+  <div class="strip" id="strip" aria-label="Detalles de obra"></div>
+
+  <section class="cta" id="contacto" aria-label="Contacto"><h2>Empecemos en el terreno.</h2><a href="https://ig.me/m/chao_arquitectura" target="_blank" rel="noopener"><span>Mensaje directo<br>en Instagram</span><span aria-hidden="true">↗</span></a></section>
+</main>
+<footer class="mono"><span>CHĀO Arquitectura · @chao_arquitectura</span><span>Concepto de rediseño 01 · mockup</span></footer>
+<div id="peek" aria-hidden="true"></div>
+<script src="/chao-media/chao.js"></script>
+<script src="/shared/kit.js"></script>
+<script>
+const C=CHAO,$=id=>document.getElementById(id);
+$("idx").innerHTML=C.projects.map((p,i)=>`<li><a href="${p.url}" target="_blank" rel="noopener" data-img="${C.m(p.img+'.jpg')}"><span class="mono">${String(i+1).padStart(2,'0')}</span><b>${p.n}</b><span class="mono t">${p.t}</span><span class="mono y">${p.y}</span><span class="mono ar st">${p.st.split(' ')[0]} ↗</span></a></li>`).join("");
+$("svc").innerHTML=C.services.map((s,i)=>`<div class="rv" style="transition-delay:${i*.08}s"><span class="mono">0${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join("");
+$("proc").innerHTML=C.process.map(p=>`<div><b>${p[0]}</b><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("");
+$("strip").innerHTML=["detalle-junta","obra-terrazo","pt-madera","int-grifo","obra-adoquin","mat-voladizo"].map(f=>`<img src="${C.m(f+'-s.jpg')}" alt="" loading="lazy">`).join("");
+const pk=$("peek");document.querySelectorAll(".idx a").forEach(a=>{a.addEventListener("mouseenter",()=>{pk.style.backgroundImage=`url(${a.dataset.img})`;pk.classList.add("on")});a.addEventListener("mouseleave",()=>pk.classList.remove("on"));});
+addEventListener("mousemove",e=>{pk.style.left=e.clientX+140+"px";pk.style.top=e.clientY+"px"});
+</script>
+</body>
+</html>
