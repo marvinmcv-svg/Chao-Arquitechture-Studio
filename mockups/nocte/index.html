@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOCTE — Perfumes composed after dark</title>
+<meta name="description" content="NOCTE is a perfume house that composes only at night. Three extraits, made in small lots.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#050505;color:#ece7df;margin:0}
+:root{--accent:#d8a7b1;--muted:rgba(236,231,223,.56);--line:rgba(236,231,223,.12);--serif:"Cormorant",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:--accent .8s}
+::selection{background:var(--accent);color:#050505}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.label{font:500 11px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:24px clamp(20px,4vw,56px);transition:background .5s,padding .5s}
+header.scrolled{background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:16px}
+.mark{font:400 22px/1 var(--serif);letter-spacing:.42em;text-decoration:none}
+nav.main{display:flex;gap:32px}
+nav.main a{font-size:13px;text-decoration:none;color:var(--muted);transition:color .25s}
+nav.main a:hover{color:#ece7df}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border-radius:999px;border:1px solid var(--line);font:400 13px/1 var(--sans);text-decoration:none;color:#ece7df;background:transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.pill:hover{background:#ece7df;color:#050505}
+.pill.solid{background:#ece7df;color:#050505;border-color:#ece7df}
+.pill.solid:hover{background:var(--accent);border-color:var(--accent)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:grid;place-items:center}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,0) 62%,#050505 100%)}
+.ghost{position:absolute;top:13vh;left:0;right:0;text-align:center;font:300 clamp(96px,24vw,380px)/.8 var(--serif);letter-spacing:.06em;color:rgba(236,231,223,.08);z-index:1;user-select:none;animation:ghost 2.4s var(--ease) both}
+@keyframes ghost{from{opacity:0;letter-spacing:.3em}to{opacity:1}}
+.hero-copy{position:absolute;z-index:2;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(32px,7vh,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.hero h1{margin:0;font:300 clamp(44px,6.4vw,104px)/.95 var(--serif);letter-spacing:-.02em;max-width:12ch}
+.hero h1 em{color:var(--muted)}
+.hero aside{max-width:300px;display:grid;gap:20px}
+.hero aside p{margin:0;color:var(--muted);font-size:15px}
+.in-1{animation:up 1.1s var(--ease) .3s both}.in-2{animation:up 1.1s var(--ease) .5s both}.in-3{animation:up 1.1s var(--ease) .7s both}
+@keyframes up{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+section{padding:clamp(96px,14vw,180px) clamp(20px,4vw,56px)}
+/* manifesto */
+.manifesto{max-width:1180px;margin:0 auto}
+.manifesto p{font:300 clamp(32px,4.6vw,68px)/1.12 var(--serif);letter-spacing:-.01em;margin:28px 0 0}
+.w{color:rgba(236,231,223,.14);transition:color .5s}
+.w.on{color:#ece7df}
+
+/* fragrances */
+.frag{border-top:1px solid var(--line)}
+.frag-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.frag-head h2{font:300 clamp(40px,5vw,76px)/1 var(--serif);margin:12px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:400 13px/1 var(--sans);padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;transition:all .3s}
+.tab[aria-selected=true]{color:#050505;background:var(--accent);border-color:var(--accent)}
+.stage{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.bottle-wrap{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,color-mix(in oklab,var(--accent) 34%,#050505) 0%,#0b0a0a 62%);display:grid;place-items:center;transition:background 1s}
+.bottle{width:38%;aspect-ratio:1/1.55;position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.bottle .cap{position:absolute;left:30%;right:30%;top:0;height:22%;border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#1b1a19,#3a3836 45%,#151413)}
+.bottle .neck{position:absolute;left:40%;right:40%;top:21%;height:6%;background:#2a2826}
+.bottle .glass{position:absolute;inset:26% 0 0;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 30%,rgba(255,255,255,.0) 60%,rgba(255,255,255,.12)),color-mix(in oklab,var(--accent) 55%,#120f0f);border:1px solid rgba(255,255,255,.16);transition:background 1s}
+.bottle .tag{position:absolute;left:18%;right:18%;top:52%;padding:10px 0;text-align:center;background:#ece7df;color:#050505;font:400 9px/1.3 var(--sans);letter-spacing:.3em;text-transform:uppercase}
+.bottle .tag b{display:block;font:400 18px/1 var(--serif);letter-spacing:.1em;text-transform:none;margin-top:4px}
+.meta h3{font:300 clamp(48px,5.6vw,88px)/.95 var(--serif);margin:0 0 20px}
+.meta h3 em{color:var(--accent);transition:color .8s}
+.meta p.lead{color:var(--muted);font-size:17px;max-width:44ch;margin:0 0 40px}
+.pyramid{display:grid;gap:0;border-top:1px solid var(--line)}
+.pyramid div{display:grid;grid-template-columns:110px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+.pyramid span:last-child{font:400 22px/1.3 var(--serif)}
+.buy{display:flex;gap:16px;align-items:center;margin-top:40px;flex-wrap:wrap}
+.price{font:300 30px/1 var(--serif)}
+.swap{animation:swap .8s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ritual */
+.ritual{position:relative;padding:0;height:120svh}
+.ritual .sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.ritual video{width:100%;height:100%;object-fit:cover}
+.ritual .cap{position:absolute;inset:auto clamp(20px,4vw,56px) clamp(40px,9vh,96px);display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ritual .cap div{padding:24px;border-radius:20px;background:rgba(5,5,5,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)}
+.ritual .cap b{display:block;font:300 34px/1 var(--serif);margin:10px 0 8px}
+.ritual .cap p{margin:0;font-size:14px;color:rgba(236,231,223,.78)}
+
+/* atelier numbers */
+.atelier{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,120px);max-width:1240px;margin:0 auto}
+.atelier h2{font:300 clamp(40px,4.6vw,72px)/1.02 var(--serif);margin:16px 0 0}
+.atelier p{color:var(--muted);max-width:46ch}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;align-self:start}
+.nums div{background:#050505;padding:32px}
+.nums b{display:block;font:300 clamp(44px,5vw,72px)/1 var(--serif)}
+.nums span{font-size:13px;color:var(--muted)}
+
+/* discovery */
+.discovery{text-align:center;border-top:1px solid var(--line)}
+.discovery h2{font:300 clamp(48px,7vw,120px)/.95 var(--serif);margin:20px auto 24px;max-width:14ch}
+.discovery h2 em{color:var(--accent)}
+.discovery p{color:var(--muted);max-width:42ch;margin:0 auto 40px}
+form.sub{display:flex;max-width:440px;margin:0 auto;border:1px solid var(--line);border-radius:999px;padding:6px}
+form.sub input{flex:1;background:none;border:0;color:#ece7df;padding:0 18px;font:300 15px var(--sans);min-width:0}
+form.sub input:focus{outline:none}
+.ok{margin-top:18px;font-size:14px;color:var(--accent);min-height:1.4em}
+
+footer{padding:64px clamp(20px,4vw,56px) 110px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.foot nav{display:flex;gap:24px}
+.foot a{text-decoration:none}
+.bigmark{font:300 clamp(80px,22vw,360px)/.8 var(--serif);letter-spacing:.08em;text-align:center;color:rgba(236,231,223,.9);margin-top:56px}
+
+@media (max-width:860px){
+  nav.main{display:none}
+  .hero-copy{flex-direction:column;align-items:flex-start}
+  .stage,.atelier{grid-template-columns:1fr}
+  .ritual .cap{grid-template-columns:1fr;gap:10px}
+  .ritual .cap div{padding:16px 18px}.ritual .cap b{font-size:26px}
+  .ritual{height:auto}.ritual .sticky{position:relative;height:auto;min-height:100svh}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body data-site="nocte">
+<div class="grain" aria-hidden="true"></div>
+<header data-header>
+  <a class="mark" href="#top">NOCTE</a>
+  <nav class="main" aria-label="Main"><a href="#extraits">Extraits</a><a href="#ritual">Ritual</a><a href="#atelier">Atelier</a><a href="#discovery">Discovery set</a></nav>
+  <a class="pill" href="#discovery">Bag · 0</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <video data-auto poster="/media/nocte-hero.jpg" data-src="/media/nocte-hero.mp4" aria-hidden="true"></video>
+    <div class="ghost" aria-hidden="true">NOCTE</div>
+    <div class="hero-copy">
+      <h1 class="in-1">Perfume composed <em>after</em> dark.</h1>
+      <aside>
+        <p class="in-2">Three extraits, blended between midnight and four, when the nose is quiet and the garden is loudest.</p>
+        <div class="in-3"><a class="pill solid" href="#extraits">Find your hour &nbsp;→</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Manifesto">
+    <div class="label rv">Manifesto</div>
+    <p data-fill>We do not chase the morning. Our flowers are cut at dusk, our oils rest in the dark for eleven months, and every bottle is filled by hand under one low lamp. A perfume should smell like the hour it was made.</p>
+  </section>
+
+  <section class="frag" id="extraits" aria-labelledby="ex-h">
+    <div class="frag-head">
+      <div><div class="label">The extraits</div><h2 id="ex-h" class="rv">Choose an hour.</h2></div>
+      <div class="tabs" role="tablist" aria-label="Fragrances">
+        <button class="tab" role="tab" aria-selected="true" data-i="0">00:40 · Vesper</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="1">02:15 · Hollow Moss</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="2">03:50 · Ember Lily</button>
+      </div>
+    </div>
+    <div class="stage" role="tabpanel">
+      <div class="bottle-wrap rv"><div class="bottle" aria-hidden="true"><div class="cap"></div><div class="neck"></div><div class="glass"></div><div class="tag">Nocte extrait<b id="b-name">Vesper</b></div></div></div>
+      <div class="meta" id="meta">
+        <div class="label" id="m-hour">00:40 — the first hour</div>
+        <h3 id="m-name">Vesper, <em>rose in the cold</em></h3>
+        <p class="lead" id="m-lead">A damask rose picked at nightfall, softened with black tea and a trace of wet stone. Close to the skin, then suddenly everywhere.</p>
+        <div class="pyramid">
+          <div><span class="label">Top</span><span id="m-top">Bergamot, cold pear, pink pepper</span></div>
+          <div><span class="label">Heart</span><span id="m-heart">Damask rose, black tea</span></div>
+          <div><span class="label">Base</span><span id="m-base">Wet stone, musk, cashmeran</span></div>
+        </div>
+        <div class="buy"><span class="price" id="m-price">€ 185 · 50 ml</span><button class="pill solid" id="add">Add to bag</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual" id="ritual" aria-label="The ritual">
+    <div class="sticky">
+      <video data-auto poster="/media/nocte-blossom.jpg" data-src="/media/nocte-blossom.mp4" aria-hidden="true"></video>
+      <div class="cap">
+        <div class="rv"><span class="label">I · Dusk</span><b>Cut</b><p>Blossoms are taken in the last light, when their oils are richest.</p></div>
+        <div class="rv" style="--d:.12s"><span class="label">II · Midnight</span><b>Rest</b><p>Eleven months in amber glass, in a cellar that never sees the sun.</p></div>
+        <div class="rv" style="--d:.24s"><span class="label">III · Before dawn</span><b>Fill</b><p>Every bottle filled, signed and numbered by one pair of hands.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="atelier" aria-labelledby="at-h">
+    <div class="atelier">
+      <div>
+        <div class="label">The atelier</div>
+        <h2 id="at-h" class="rv">Small lots. Long nights. Nothing rushed.</h2>
+        <p class="rv">Our atelier sits beside the garden it distils. We make each extrait in lots of a few hundred and stop when the season's flowers run out. When a batch is gone, it is gone until next year.</p>
+      </div>
+      <div class="nums rv">
+        <div><b data-count="11">0</b><span>months of maceration</span></div>
+        <div><b data-count="340">0</b><span>bottles per lot</span></div>
+        <div><b data-count="28">0</b><span>percent oil concentration</span></div>
+        <div><b data-count="3">0</b><span>extraits, never more</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="discovery" id="discovery" aria-labelledby="ds-h">
+    <div class="label">Discovery set · € 42</div>
+    <h2 id="ds-h" class="rv">Three hours in <em>three</em> vials.</h2>
+    <p class="rv">Try every extrait at home for a week. The cost of the set comes off your first full bottle.</p>
+    <form class="sub rv" id="sub"><label class="sr" for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" required placeholder="Your email for the next lot"><button class="pill solid" type="submit">Notify me</button></form>
+    <div class="ok" id="ok" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot"><span>© 2026 Nocte Parfums · A fictional brand, made as a design mockup</span><nav aria-label="Footer"><a href="#extraits">Extraits</a><a href="#atelier">Atelier</a><a href="#discovery">Journal</a></nav></div>
+  <div class="bigmark" aria-hidden="true">NOCTE</div>
+</footer>
+
+<script src="/shared/kit.js"></script>
+<script>
+const F=[
+ {hour:"00:40 — the first hour",name:"Vesper",sub:"rose in the cold",accent:"#d8a7b1",lead:"A damask rose picked at nightfall, softened with black tea and a trace of wet stone. Close to the skin, then suddenly everywhere.",top:"Bergamot, cold pear, pink pepper",heart:"Damask rose, black tea",base:"Wet stone, musk, cashmeran",price:"€ 185 · 50 ml"},
+ {hour:"02:15 — the deepest hour",name:"Hollow Moss",sub:"forest floor",accent:"#9fb28a",lead:"Oakmoss, vetiver and crushed fern, like walking into a wood after rain with the lights off. Green, cool and patient.",top:"Galbanum, juniper, fig leaf",heart:"Crushed fern, oakmoss, iris",base:"Vetiver, cedar, ambrette",price:"€ 195 · 50 ml"},
+ {hour:"03:50 — before dawn",name:"Ember Lily",sub:"warm smoke",accent:"#e0a15e",lead:"A white lily held over a dying fire. Honeyed, smoky and a little dangerous, it lingers on wool for days.",top:"Saffron, mandarin, clove",heart:"White lily, tuberose, honey",base:"Birch smoke, labdanum, vanilla",price:"€ 210 · 50 ml"}];
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  const f=F[+t.dataset.i];
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
+  document.documentElement.style.setProperty("--accent",f.accent);
+  $("m-hour").textContent=f.hour;$("m-name").innerHTML=`${f.name}, <em>${f.sub}</em>`;$("m-lead").textContent=f.lead;
+  $("m-top").textContent=f.top;$("m-heart").textContent=f.heart;$("m-base").textContent=f.base;$("m-price").textContent=f.price;$("b-name").textContent=f.name;
+  $("meta").classList.remove("swap");void $("meta").offsetWidth;$("meta").classList.add("swap");
+}));
+let bag=0;$("add").addEventListener("click",()=>{bag++;document.querySelector("header .pill").textContent=`Bag · ${bag}`;});
+$("sub").addEventListener("submit",e=>{e.preventDefault();$("ok").textContent="Thank you. We'll write when the next lot is filled.";e.target.reset();});
+</script>
+</body>
+</html>

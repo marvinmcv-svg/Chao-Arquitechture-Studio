@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaen — A tea house for one quiet hour</title>
+<meta name="description" content="Kaen is a twelve-seat tea house serving single-garden Japanese teas, one guest at a time at the counter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#ece6db;color:#2b2620;margin:0}
+:root{--ink:#2b2620;--muted:rgba(43,38,32,.58);--line:rgba(43,38,32,.14);--leaf:#5e6b3a;--clay:#9c4f2e;--paper:#f4efe6;--serif:"Shippori Mincho",serif;--sans:"Inter",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--leaf);color:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--clay);outline-offset:3px}
+.small{font:500 11px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.wrap{padding-inline:clamp(20px,5vw,72px);max-width:1360px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:.01em}
+
+header{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px clamp(20px,5vw,72px);transition:background .5s,padding .5s}
+header.scrolled{background:rgba(236,230,219,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-block:14px}
+header nav{display:flex;gap:28px;font-size:13px}
+header nav a{text-decoration:none;color:var(--muted)}header nav a:hover{color:var(--ink)}
+.logo{font:500 22px/1 var(--serif);letter-spacing:.3em;text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo span{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--clay);color:var(--clay);border-radius:50%;font-size:14px;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;font:400 14px/1 var(--sans);text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--clay);border-color:var(--clay)}
+header .btn{justify-self:end}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero-c{position:relative;z-index:2;text-align:center;padding-top:clamp(130px,19vh,210px)}
+.hero h1{font-size:clamp(46px,6.2vw,104px);line-height:1.08}
+.hero p{max-width:34ch;margin:22px auto 0;color:var(--muted)}
+.vert{position:absolute;z-index:2;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:400 15px/1.8 var(--serif);letter-spacing:.5em;color:var(--muted)}
+.vert.l{left:clamp(20px,5vw,72px)}.vert.r{right:clamp(20px,5vw,72px)}
+.k1{animation:fade 2s var(--ease) .2s both}.k2{animation:fade 2s var(--ease) .6s both}.k3{animation:fade 2s var(--ease) 1s both}
+@keyframes fade{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+section{padding:clamp(104px,13vw,180px) 0}
+.phil{display:grid;grid-template-columns:auto 1fr;gap:clamp(40px,8vw,140px);align-items:start}
+.phil .vt{writing-mode:vertical-rl;font:400 clamp(40px,4vw,60px)/1.3 var(--serif);letter-spacing:.3em;color:var(--clay)}
+.phil h2{font-size:clamp(32px,3.6vw,54px);line-height:1.35;max-width:22ch}
+.phil p{color:var(--muted);max-width:52ch;margin:32px 0 0;font-size:17px}
+
+/* tea + timer */
+.tea{background:var(--paper)}
+.tgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.tea h2{font-size:clamp(40px,4.6vw,68px);line-height:1.1;margin:18px 0 40px}
+.menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.menu button{width:100%;display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:baseline;text-align:left;padding:22px 0;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink);font:inherit;transition:padding .4s var(--ease)}
+.menu button:hover{padding-left:10px}
+.menu .jp{font:400 18px/1 var(--serif);color:var(--muted)}
+.menu b{font:400 26px/1.2 var(--serif)}
+.menu small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.menu .pr{font:400 18px/1 var(--serif)}
+.menu button[aria-pressed=true] b{color:var(--clay)}
+.menu button[aria-pressed=true] .jp{color:var(--clay)}
+.timer{display:grid;justify-items:center;gap:24px;text-align:center}
+.ring{position:relative;width:min(380px,80vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:2}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--leaf);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;gap:6px}
+.ring .t{font:400 clamp(56px,7vw,88px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.tmeta{display:flex;gap:28px;justify-content:center}
+.tmeta b{display:block;font:400 26px/1 var(--serif)}
+.tctl{display:flex;gap:8px}
+
+/* ceremony */
+.cer-h{text-align:center;margin-bottom:72px}
+.cer-h h2{font-size:clamp(40px,4.6vw,68px);margin-top:16px}
+.cer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px)}
+.cer div{text-align:center}
+.cer .n{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 24px;border:1px solid var(--line);border-radius:50%;font:400 26px/1 var(--serif);color:var(--clay)}
+.cer h3{font-size:24px;margin-bottom:10px}
+.cer p{color:var(--muted);margin:0;font-size:15px}
+
+.lake{position:relative;height:100svh;min-height:520px;overflow:hidden}
+.lake video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lake p{position:absolute;z-index:1;inset:13vh 0 auto;text-align:center;font:400 clamp(28px,3.4vw,48px)/1.4 var(--serif);color:var(--ink);margin:0;padding:0 20px}
+
+/* reserve */
+.res{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,7vw,120px)}
+.res h2{font-size:clamp(40px,4.6vw,68px);line-height:1.1;margin-top:16px}
+.res p{color:var(--muted);max-width:40ch}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:28px}
+.day{border:1px solid var(--line);background:none;border-radius:14px;padding:12px 0;cursor:pointer;display:grid;gap:2px;font:inherit;color:var(--ink)}
+.day small{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.day b{font:400 22px/1 var(--serif)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.day[aria-pressed=true] small{color:rgba(244,239,230,.6)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slot{border:1px solid var(--line);background:none;border-radius:999px;padding:12px 0;cursor:pointer;font:400 15px var(--sans);color:var(--ink)}
+.slot[aria-pressed=true]{background:var(--clay);color:var(--paper);border-color:var(--clay)}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.sum{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sum b{font:400 22px/1.3 var(--serif)}
+
+footer{border-top:1px solid var(--line);padding:56px clamp(20px,5vw,72px) 110px;display:grid;grid-template-columns:1fr auto;gap:24px;color:var(--muted);font-size:13px}
+footer .big{font:400 clamp(60px,12vw,200px)/1 var(--serif);letter-spacing:.3em;color:var(--ink);grid-column:1/-1}
+
+@media (max-width:900px){
+  header{grid-template-columns:1fr auto}header nav{display:none}
+  .vert{display:none}
+  .phil{grid-template-columns:1fr}.phil .vt{writing-mode:horizontal-tb;letter-spacing:.2em}
+  .tgrid,.res{grid-template-columns:1fr}
+  .cer{grid-template-columns:1fr 1fr;row-gap:48px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  footer{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body data-site="kaen">
+<header data-header>
+  <nav aria-label="Main"><a href="#tea">Teas</a><a href="#ceremony">The hour</a><a href="#reserve">Reserve</a></nav>
+  <a class="logo" href="#top"><span aria-hidden="true">火</span>KAEN</a>
+  <a class="btn" href="#reserve">Reserve a seat</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction" style="padding:0">
+    <video data-auto poster="/media/kaen-hero.jpg" data-src="/media/kaen-hero.mp4" aria-hidden="true"></video>
+    <div class="vert l k3" aria-hidden="true">一期一会</div>
+    <div class="vert r k3" aria-hidden="true">京都 · 二〇一四</div>
+    <div class="hero-c wrap">
+      <div class="small k1">A tea house · Twelve seats</div>
+      <h1 class="k2" style="margin-top:20px">One cup.<br>One quiet hour.</h1>
+      <p class="k3">Single-garden Japanese teas, poured for you at a cedar counter, with nothing else to do.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ph-h">
+    <div class="wrap phil">
+      <div class="vt rv" aria-hidden="true">一期一会</div>
+      <div><div class="small rv">Ichigo ichie · One time, one meeting</div><h2 id="ph-h" class="rv" style="margin-top:20px">Every pot is brewed once, for one guest, and never again quite the same way.</h2>
+      <p class="rv">We buy from eleven small gardens in Uji, Yame and Shizuoka, most of them farmed by the same families for four generations. The water is drawn each morning, the cups are fired by a potter two streets away, and the counter seats twelve. Phones go in a small cedar box by the door.</p></div>
+    </div>
+  </section>
+
+  <section class="tea" id="tea" aria-labelledby="t-h">
+    <div class="wrap tgrid">
+      <div><div class="small">The teas · Choose one to steep</div><h2 id="t-h" class="rv">This season's leaves.</h2>
+        <ul class="menu" id="menu"></ul></div>
+      <div class="timer rv">
+        <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="94"/><circle class="fg" id="fg" cx="100" cy="100" r="94"/></svg>
+          <div class="c"><span class="small" id="tname">Gyokuro · Yame</span><span class="t" id="tt" aria-live="polite">1:30</span><span class="small" id="tstate">Ready to steep</span></div></div>
+        <div class="tmeta"><div><span class="small">Water</span><b id="tw">60°C</b></div><div><span class="small">Leaves</span><b id="tl">5 g</b></div><div><span class="small">Infusions</span><b id="ti">3</b></div></div>
+        <div class="tctl"><button class="btn dark" id="go">Begin steeping</button><button class="btn" id="reset">Reset</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ceremony" aria-labelledby="c-h">
+    <div class="wrap">
+      <div class="cer-h"><div class="small rv">The hour at the counter</div><h2 id="c-h" class="rv">Four movements.</h2></div>
+      <div class="cer">
+        <div class="rv"><span class="n">壱</span><h3>Arrive</h3><p>Shoes off, phone away. A warm cloth and a small sweet made that morning.</p></div>
+        <div class="rv" style="--d:.12s"><span class="n">弐</span><h3>Smell</h3><p>The dry leaves are passed to you in a warmed bowl before any water touches them.</p></div>
+        <div class="rv" style="--d:.24s"><span class="n">参</span><h3>Taste</h3><p>Three infusions, each shorter and hotter, each a different tea from the same leaf.</p></div>
+        <div class="rv" style="--d:.36s"><span class="n">肆</span><h3>Rest</h3><p>A final cup of roasted hojicha, and as long as you like at the window.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lake" aria-label="Interlude"><video data-auto poster="/media/kaen-lake.jpg" data-src="/media/kaen-lake.mp4" aria-hidden="true"></video><p class="rv">Nothing to finish. Nowhere to be.</p></div>
+
+  <section id="reserve" aria-labelledby="r-h">
+    <div class="wrap res">
+      <div><div class="small rv">Reserve</div><h2 id="r-h" class="rv">Choose a seat at the counter.</h2><p class="rv">One hour, three teas and a sweet, ¥6,800 per guest. We are closed on Tuesdays, when the potter fires the kiln.</p></div>
+      <div class="rv">
+        <div class="days" id="days" role="group" aria-label="Day"></div>
+        <div class="slots" id="slots" role="group" aria-label="Time"></div>
+        <div class="sum"><span><span class="small">Your seat</span><br><b id="sum">Choose a day and a time</b></span><button class="btn dark" id="book" disabled>Reserve</button></div>
+        <p id="bok" style="color:var(--clay);min-height:1.6em;margin-top:12px" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="big" aria-hidden="true">KAEN</div><span>© 2026 Kaen Tea House · A fictional place, made as a design mockup</span><span>Open 10:00 – 18:00 · Closed Tuesdays</span></footer>
+<script src="/shared/kit.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const T=[["玉露","Gyokuro","Yame · shaded for 21 days",90,60,5,3,"¥2,400"],["煎茶","Sencha","Shizuoka · first flush",60,75,4,4,"¥1,600"],["抹茶","Usucha","Uji · whisked, thin",30,80,2,1,"¥1,900"],["焙じ茶","Hojicha","Kyoto · roasted over charcoal",45,95,5,3,"¥1,200"]];
+let cur=0,left=T[0][3],timer=null;const C=2*Math.PI*94;$("fg").style.strokeDasharray=C;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function paint(){const tot=T[cur][3];$("tt").textContent=fmt(left);$("fg").style.strokeDashoffset=C*(1-left/tot);}
+function pick(i){cur=i;clearInterval(timer);timer=null;left=T[i][3];const t=T[i];$("tname").textContent=`${t[1]} · ${t[2].split(" · ")[0]}`;$("tw").textContent=t[4]+"°C";$("tl").textContent=t[5]+" g";$("ti").textContent=t[6];$("tstate").textContent="Ready to steep";$("go").textContent="Begin steeping";
+ document.querySelectorAll(".menu button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));paint();}
+$("menu").innerHTML=T.map((t,i)=>`<li><button aria-pressed="${i===0}" data-i="${i}"><span class="jp">${t[0]}</span><span><b>${t[1]}</b><small>${t[2]} · ${t[4]}°C · ${t[3]}s</small></span><span class="pr">${t[7]}</span></button></li>`).join("");
+document.querySelectorAll(".menu button").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.i)));
+$("go").addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null;$("go").textContent="Continue";$("tstate").textContent="Paused";return;}
+ if(left<=0)left=T[cur][3];$("go").textContent="Pause";$("tstate").textContent="Steeping…";timer=setInterval(()=>{left--;paint();if(left<=0){clearInterval(timer);timer=null;$("tstate").textContent="Pour now";$("go").textContent="Steep again";}},1000);});
+$("reset").addEventListener("click",()=>pick(cur));pick(0);
+// reservation
+const days=[];const base=new Date(2027,0,11);for(let i=0;i<7;i++){const d=new Date(base);d.setDate(base.getDate()+i);days.push(d);}
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb"];let sd=null,ss=null;
+$("days").innerHTML=days.map((d,i)=>`<button class="day" data-i="${i}" ${d.getDay()===2?"disabled aria-label='Tuesday, closed'":""} aria-pressed="false"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("");
+const SL=["10:00","11:15","12:30","13:45","15:00","16:15","17:00","17:45"];
+function slots(i){const taken=SL.map((_,k)=>((i*7+k*3)%5)===0);$("slots").innerHTML=SL.map((s,k)=>`<button class="slot" ${taken[k]?"disabled":""} aria-pressed="false" data-s="${s}">${s}</button>`).join("");
+ document.querySelectorAll(".slot").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".slot").forEach(x=>x.setAttribute("aria-pressed",x===b));ss=b.dataset.s;sum();}));}
+function sum(){if(sd===null){return;}const d=days[sd];$("sum").textContent=`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}${ss?" · "+ss:" · choose a time"}`;$("book").disabled=!ss;}
+document.querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".day").forEach(x=>x.setAttribute("aria-pressed",x===b));sd=+b.dataset.i;ss=null;slots(sd);sum();}));
+slots(0);
+$("book").addEventListener("click",()=>{$("bok").textContent=`Your seat is held: ${$("sum").textContent}. We'll send a reminder the evening before.`;});
+</script>
+</body>
+</html>

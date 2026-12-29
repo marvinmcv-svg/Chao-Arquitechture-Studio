@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twenty Studies — Website mockups</title>
+<meta name="description" content="Ten website mockups for fictional brands: perfume, hotels, skincare, AI, fintech, freight, trekking, tea, residences and jewellery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0b0b0a;color:#efede8;margin:0}
+:root{--muted:rgba(239,237,232,.55);--line:rgba(239,237,232,.12);--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#efede8;color:#0b0b0a}
+a{color:inherit}
+:focus-visible{outline:1px solid #efede8;outline-offset:4px}
+.mono{font:400 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wrap{padding-inline:clamp(20px,4vw,56px);max-width:1600px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,4vw,56px)}
+.intro{padding:clamp(48px,8vw,120px) 0 clamp(48px,6vw,88px);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;border-bottom:1px solid var(--line)}
+h1{font:400 clamp(64px,10vw,180px)/.86 var(--serif);letter-spacing:-.03em;margin:0}
+h1 i{color:var(--muted)}
+.intro p{color:var(--muted);max-width:40ch;margin:0 0 16px;font-size:17px}
+.a{animation:up 1.2s var(--ease) both}.b{animation:up 1.2s var(--ease) .15s both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px);padding:clamp(32px,4vw,56px) 0}
+.card{display:block;text-decoration:none;position:relative;opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.card.in{opacity:1;transform:none}
+.card:nth-child(4n+2),.card:nth-child(4n+3){}
+.thumb{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#1a1a18}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),opacity .6s}
+.thumb video{opacity:0}
+.card:hover .thumb video,.card:focus-visible .thumb video{opacity:1}
+.card:hover .thumb img,.card:hover .thumb video{transform:scale(1.04)}
+.thumb .name{position:absolute;inset:auto 20px 18px;display:flex;justify-content:space-between;align-items:flex-end;z-index:1;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 45%);pointer-events:none}
+.thumb .name b{font:400 clamp(36px,3.6vw,60px)/.95 var(--serif);letter-spacing:-.02em}
+.thumb .go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:16px;transition:transform .4s var(--ease),background .3s}
+.card:hover .go{transform:rotate(-45deg);background:#fff;color:#000;text-shadow:none}
+.meta{display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:16px 4px 0;align-items:baseline}
+.meta p{margin:0;color:var(--muted);font-size:15px}
+.meta .tags{text-align:right}
+
+.gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:clamp(48px,6vw,88px)}.gh h2{font:400 clamp(36px,4vw,64px)/1 var(--serif);margin:0;letter-spacing:-.02em}.gh h2 i{color:var(--muted)}
+.orig{border-top:1px solid var(--line);padding:56px 0 64px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.orig h2{font:400 clamp(32px,3.4vw,52px)/1 var(--serif);margin:0}
+.orig a.btn{display:inline-flex;gap:10px;align-items:center;padding:14px 24px;border:1px solid var(--line);border-radius:999px;text-decoration:none;transition:background .3s,color .3s}
+.orig a.btn:hover{background:#efede8;color:#0b0b0a}
+footer{padding:0 0 48px;color:var(--muted);font-size:13px}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.meta{grid-template-columns:36px 1fr}.meta .tags{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><span class="mono">Twenty Studies</span><span class="mono">Website mockups · 2026</span></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="t">
+    <h1 id="t" class="a">Twenty studies<br>in <i>one place.</i></h1>
+    <div class="b"><p>Ten redesign concepts for CHĀO Arquitectura, built from the studio’s own photos, videos and words, followed by ten brand studies. Each has its own type, palette and one interaction to try. The bar at the bottom of every page takes you to the next.</p><span class="mono">Hover a card to preview · [ and ] keys jump between sites</span></div>
+  </section>
+  <section aria-labelledby="g1"><div class="gh"><h2 id="g1">CHĀO Arquitectura <i>· 10 rediseños</i></h2><span class="mono">01 – 10 · in Spanish, real studio content</span></div><div class="grid" id="grid-chao"></div></section>
+  <section aria-labelledby="g2"><div class="gh"><h2 id="g2">Brand studies <i>· 10 fictional brands</i></h2><span class="mono">11 – 20 · the first round</span></div><div class="grid" id="grid"></div></section>
+  <section class="orig" aria-label="Original">
+    <div><span class="mono">Where it started</span><h2 style="margin-top:10px">CHĀO Arquitectura</h2></div>
+    <a class="btn" href="https://chao-arquitectura.marvinmcv.workers.dev/">Open the original site ↗</a>
+  </section>
+  <footer>All brands, products, people and prices shown are fictional. CHĀO concepts use the studio’s published photos and videos; brand studies use the free MotionSites background library.</footer>
+</main>
+<script>
+const CH=[["chao-hormigon","Hormigón","Brutalist index","A raw concrete grid. Hover the project index to see each house under your cursor.","Bold · Grid","pt-fachada","pt-fachada"],
+["chao-horizonte","Horizonte","Cinematic","The corridor window opens to full screen as you scroll, then projects slide past sideways.","Calm · Film","pt-corredor","pt-corredor"],
+["chao-cuaderno","Cuaderno","Sketchbook","Red-pencil notes draw themselves over the Las Cruces sketch; projects are taped photos.","Hand-drawn · Warm","croquis-lascruces",null],
+["chao-juntas","Juntas","Blueprint","“Dios está en las juntas”: tap pins on the façade to read each material; drawing-sheet register.","Technical · Blue","detalle-junta",null],
+["chao-materia","Materia","Material library","Six material swatches from the studio’s photos expand and filter the projects.","Tactile · Neutral","obra-terrazo",null],
+["chao-revista","Revista","Magazine","A cover, a table of contents and a long-read feature on Playa Turquesa with a page-through gallery.","Editorial · Print","pt-ventana",null],
+["chao-diario","Diario de obra","Site diary","Dated entries 2024–2026, a year marker that follows you, and a stage chart for every project.","Process · Dark","obra-encofrado","obra-encofrado"],
+["chao-caja","La caja","Swiss","The studio’s box idea as a 3D cube you can drag, one project on each face.","Swiss · Red","render-caja",null],
+["chao-luz","Luz","Integrated light","A torchlight cursor lights up the stair, and a colour-temperature slider re-lights the page.","Night · Warm","int-escalera","int-escalera"],
+["chao-terreno","Terreno","Client brief","A five-step brief that sketches your house as you answer and writes the message to the studio.","Tool · Friendly","obra-terreno",null]];
+const S=[["nocte","Nocte","Perfume house","Extraits composed after dark. Pick a fragrance and the whole page re-tints.","Luxury · Dark","nocte-hero"],
+["veranda","Veranda","Boutique hotels","Mediterranean house-hotels with an editorial staggered gallery and seasonal rates.","Hospitality · Warm","veranda-hero"],
+["moss","Moss & Mineral","Skincare","Three-step skincare with published percentages and a morning or evening routine.","Beauty · Light","moss-hero"],
+["orbital","Orbital","AI inference","Live token counter, a latency chart that draws itself, code tabs and pricing.","Developer · Dark","orbital-hero"],
+["ledgerline","Ledgerline","Fintech","A company card with working spend controls, a live receipt feed and a cashback calculator.","SaaS · Light","ledger-hero"],
+["halden","Halden","Heavy freight","Condensed industrial type, a container tracker, a route map and a three-step quote.","Industrial · Bold","halden-hero"],
+["atlas","Atlas & Ash","Expeditions","Trek finder, elevation profiles that draw on scroll, a packing scale and departures.","Outdoor · Dark","atlas-hero"],
+["kaen","Kaen","Tea house","A twelve-seat tea counter with a working steeping timer and seat reservations.","Calm · Japanese","kaen-hero"],
+["spire","Spire","Residences","A 92-floor tower you can explore floor by floor, with live availability.","Real estate · Airy","spire-hero"],
+["aurelle","Aurelle","Fine jewellery","Design a ring: metal, stone, cut and carat update the drawing and price live.","Luxury · Editorial","aurelle-hero"]];
+const card=(s,i,img,vid)=>`<a class="card" href="/${s[0]}/"><div class="thumb"><img src="${img}" alt="" loading="${i<4?"eager":"lazy"}">${vid?`<video muted loop playsinline preload="none" data-src="${vid}" aria-hidden="true"></video>`:""}<div class="name"><b>${s[1]}</b><span class="go" aria-hidden="true">→</span></div></div><div class="meta"><span class="mono">${String(i+1).padStart(2,"0")}</span><p><span style="color:#efede8">${s[2]}.</span> ${s[3]}</p><span class="mono tags">${s[4]}</span></div></a>`;
+document.getElementById("grid-chao").innerHTML=CH.map((s,i)=>card(s,i,`/chao-media/${s[5]}.jpg`,s[6]?`/chao-media/${s[6]}.mp4`:null)).join("");
+document.getElementById("grid").innerHTML=S.map((s,i)=>card(s,i+10,`/media/${s[5]}.jpg`,`/media/${s[5]}.mp4`)).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".card").forEach((c,i)=>{c.style.transitionDelay=(i%2)*.1+"s";io.observe(c);const v=c.querySelector("video");if(!v)return;
+ const on=()=>{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});},off=()=>v.pause();
+ c.addEventListener("mouseenter",on);c.addEventListener("focus",on);c.addEventListener("mouseleave",off);c.addEventListener("blur",off);});
+</script>
+</body>
+</html>

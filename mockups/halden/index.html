@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halden — Heavy freight, moved on time</title>
+<meta name="description" content="Halden moves containers and heavy cargo across 38 ports with live tracking down to the crane.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#f4f4f2;color:#0d0d0d;margin:0}
+:root{--ink:#0d0d0d;--muted:rgba(13,13,13,.56);--line:rgba(13,13,13,.14);--sig:#ff4a1c;--f:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+body{font:400 16px/1.55 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sig);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.mono{font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.cond{font-stretch:62%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:.84}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.wrap{padding-inline:clamp(16px,3vw,40px)}
+
+header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,40px);transition:background .3s}
+header.scrolled{background:rgba(244,244,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:900 22px/1 var(--f);font-stretch:62%;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{width:14px;height:14px;background:var(--sig)}
+header nav{display:flex;gap:4px}
+header nav a{text-decoration:none;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border:1px solid transparent;transition:border-color .2s}
+header nav a:hover{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#f4f4f2;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--sig);border-color:var(--sig)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#f4f4f2}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;mix-blend-mode:multiply}
+.mega{position:absolute;inset:auto 0 auto 0;top:max(84px,9vh);text-align:center;font-size:clamp(110px,24vw,420px);color:var(--ink);z-index:0;white-space:nowrap}
+.mega span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero video{z-index:1}
+.hero .ground{display:none}
+.hero-foot{position:absolute;z-index:2;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;color:#f4f4f2;gap:16px}
+.hero-foot p{margin:0;max-width:40ch;font-size:15px}
+.ticker{position:absolute;z-index:2;top:84px;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;justify-content:space-between;color:var(--muted)}
+.ma{animation:in 1.2s var(--ease) .1s both}
+@keyframes in{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+
+section{padding:clamp(80px,10vw,140px) 0}
+.head{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:48px}
+.head h2{font-size:clamp(60px,9vw,150px);margin:0}
+.head p{justify-self:end;max-width:38ch;color:var(--muted);margin:0}
+
+/* tracker */
+.track{background:var(--ink);color:#f4f4f2;padding:clamp(28px,4vw,56px)}
+.track form{display:flex;gap:0;max-width:640px;border:1px solid rgba(244,244,242,.3)}
+.track input{flex:1;background:none;border:0;color:#f4f4f2;font:500 16px var(--mono);letter-spacing:.08em;padding:18px 20px;text-transform:uppercase;min-width:0}
+.track input:focus{outline:none}
+.track .btn{background:var(--sig);border-color:var(--sig)}
+.track .btn:hover{background:#f4f4f2;color:var(--ink)}
+.tinfo{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 48px}
+.tinfo b{display:block;font:850 clamp(26px,2.6vw,40px)/1 var(--f);font-stretch:62%;text-transform:uppercase;margin-top:8px}
+.tinfo .mono{color:rgba(244,244,242,.5)}
+.legs{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+.legs .bar{position:absolute;top:9px;left:10%;right:10%;height:2px;background:rgba(244,244,242,.15)}
+.legs .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--sig);transition:width 1.6s var(--ease)}
+.leg{position:relative;text-align:center;padding:0 6px}
+.leg .dot{width:20px;height:20px;margin:0 auto 16px;border:2px solid rgba(244,244,242,.3);background:var(--ink);transition:background .4s,border-color .4s}
+.leg.done .dot{background:var(--sig);border-color:var(--sig)}
+.leg.now .dot{background:#f4f4f2;border-color:#f4f4f2;box-shadow:0 0 0 6px rgba(255,74,28,.35)}
+.leg b{display:block;font:700 15px/1.2 var(--f)}
+.leg span{font:400 12px/1.4 var(--mono);color:rgba(244,244,242,.5)}
+.terr{color:var(--sig);font:500 13px var(--mono);margin-top:14px;min-height:1.4em}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.stats div{padding:28px 20px 0;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:clamp(64px,8vw,132px);margin:16px 0 8px}
+.stats p{margin:0;color:var(--muted);max-width:24ch}
+
+/* services */
+.svc{border-top:1px solid var(--ink)}
+.svc details{border-bottom:1px solid var(--ink)}
+.svc summary{list-style:none;display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:26px 0;cursor:pointer}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary h3{margin:0;font-size:clamp(40px,5vw,84px);transition:color .2s,transform .4s var(--ease)}
+.svc summary:hover h3{color:var(--sig);transform:translateX(8px)}
+.svc summary::after{content:"+";font:300 40px/1 var(--f)}
+.svc details[open] summary::after{content:"−"}
+.svc .body{display:grid;grid-template-columns:80px 1fr 1fr;gap:24px;padding:0 0 32px}
+.svc .body p{margin:0;color:var(--muted);max-width:48ch}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.svc ul li::before{content:"■ ";color:var(--sig)}
+
+/* network map */
+.map{border:2px solid var(--ink);background:#fff;position:relative}
+.map svg{display:block;width:100%;height:auto}
+.route{fill:none;stroke:var(--sig);stroke-width:2;stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.port{fill:var(--ink)}
+.port-l{font:500 10px var(--mono);letter-spacing:.08em;fill:var(--ink)}
+.maplegend{position:absolute;left:16px;bottom:14px;display:flex;gap:20px}
+
+/* quote */
+.quote{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,96px)}
+.quote h2{font-size:clamp(64px,8vw,140px);margin:0}
+.steps{display:flex;gap:6px;margin-bottom:28px}
+.steps span{flex:1;height:4px;background:var(--line)}
+.steps span.on{background:var(--sig)}
+.qstep{display:none;gap:16px}
+.qstep.on{display:grid}
+.qstep label{display:grid;gap:8px}
+.qstep input,.qstep select{font:500 16px var(--f);padding:16px;border:1px solid var(--ink);background:#fff;border-radius:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:20px 16px;text-align:left;border:1px solid var(--ink);background:#fff;cursor:pointer;font:700 18px/1.2 var(--f)}
+.opts button small{display:block;font:400 12px var(--mono);color:var(--muted);margin-top:6px;text-transform:uppercase}
+.opts button[aria-pressed=true]{background:var(--ink);color:#f4f4f2}
+.opts button[aria-pressed=true] small{color:rgba(244,244,242,.6)}
+.qnav{display:flex;gap:8px;margin-top:8px}
+
+footer{background:var(--ink);color:#f4f4f2;padding:56px clamp(16px,3vw,40px) 110px}
+footer .big{font-size:clamp(90px,20vw,340px);color:#f4f4f2}
+footer .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(244,244,242,.55);margin-top:24px}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .head{grid-template-columns:1fr}.head p{justify-self:start}
+  .tinfo{grid-template-columns:1fr 1fr}
+  .legs{grid-template-columns:1fr;gap:20px}.legs .bar{display:none}.leg{display:grid;grid-template-columns:20px 1fr;text-align:left;gap:14px;align-items:start}.leg .dot{margin:0}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}
+  .svc summary{grid-template-columns:44px 1fr auto;gap:12px}.svc .body{grid-template-columns:1fr}.svc .body > span{display:none}
+  .quote{grid-template-columns:1fr}
+  .hero video{object-position:58% 100%}.mega{top:16vh;font-size:30vw}
+  .hero-foot p{display:none}
+  .ticker span:nth-child(n+3){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body data-site="halden">
+<header data-header>
+  <a class="logo" href="#top"><b aria-hidden="true"></b>HALDEN</a>
+  <nav aria-label="Main"><a href="#track">Track</a><a href="#services">Services</a><a href="#network">Network</a><a href="#quote">Quote</a></nav>
+  <a class="btn" href="#quote">Get a quote →</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction" style="padding:0">
+    <div class="ticker mono"><span>Live · 1,214 boxes in motion</span><span>Rotterdam 06:42</span><span>Singapore 13:42</span><span>Santos 02:42</span></div>
+    <h1 class="mega cond ma">Move <span>heavy</span></h1>
+    <video data-auto poster="/media/halden-hero.jpg" data-src="/media/halden-hero.mp4" aria-hidden="true"></video>
+    <div class="ground" aria-hidden="true"></div>
+    <div class="hero-foot"><p>Containers, project cargo and machinery across 38 ports, tracked live down to the crane that lifts them.</p><a class="btn" href="#track" style="background:var(--sig);border-color:var(--sig)">Track a shipment ↓</a></div>
+  </section>
+
+  <section id="track" aria-labelledby="t-h">
+    <div class="wrap">
+      <div class="head"><h2 id="t-h" class="cond rv">Where's my box?</h2><p class="rv">Enter a container number. Try HLDU 482910 3, or any code you like.</p></div>
+      <div class="track rv">
+        <form id="tf"><label for="code" style="position:absolute;left:-9999px">Container number</label><input id="code" value="HLDU 482910 3" autocomplete="off"><button class="btn" type="submit">Track →</button></form>
+        <div class="terr" id="terr" aria-live="polite"></div>
+        <div class="tinfo">
+          <div><span class="mono">Container</span><b id="tc">HLDU 482910 3</b></div>
+          <div><span class="mono">Cargo</span><b id="tg">Turbine parts · 24t</b></div>
+          <div><span class="mono">Vessel</span><b id="tv">MV Nordkapp</b></div>
+          <div><span class="mono">ETA</span><b id="te">14 Jan, 06:00</b></div>
+        </div>
+        <div class="legs" id="legs"><div class="bar"><i id="tbar"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Numbers" style="padding-top:0">
+    <div class="wrap"><div class="stats">
+      <div class="rv"><span class="mono">On-time arrivals</span><b class="cond"><span data-count="97.4">0</span>%</b><p>Within six hours of the promised slot, across 2026.</p></div>
+      <div class="rv" style="--d:.08s"><span class="mono">Ports served</span><b class="cond" data-count="38">0</b><p>Our own cranes at nine of them.</p></div>
+      <div class="rv" style="--d:.16s"><span class="mono">Boxes per year</span><b class="cond"><span data-count="410">0</span>K</b><p>Standard containers moved last year.</p></div>
+      <div class="rv" style="--d:.24s"><span class="mono">Heaviest lift</span><b class="cond"><span data-count="612">0</span>t</b><p>A transformer, Antwerp to Durban.</p></div>
+    </div></div>
+  </section>
+
+  <section id="services" aria-labelledby="s-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2 id="s-h" class="cond rv">What we move</h2><p class="rv">Open a line to see what's included.</p></div>
+      <div class="svc">
+        <details class="rv"><summary><span class="mono">01</span><h3 class="cond">Full containers</h3></summary><div class="body"><span></span><p>Twenty and forty foot, dry or reefer, booked on fixed weekly loops so your slot never moves.</p><ul><li>Weekly sailings</li><li>Reefer monitoring</li><li>Free 7-day storage</li></ul></div></details>
+        <details class="rv"><summary><span class="mono">02</span><h3 class="cond">Project cargo</h3></summary><div class="body"><span></span><p>Turbines, rotors and machinery too big for a box. We survey, engineer the lift and ride along.</p><ul><li>Route surveys</li><li>Lift engineering</li><li>Escort on board</li></ul></div></details>
+        <details class="rv"><summary><span class="mono">03</span><h3 class="cond">Inland haulage</h3></summary><div class="body"><span></span><p>Trucks and rail from the quay to your door, booked in the same order as the ocean leg.</p><ul><li>Door-to-door</li><li>Rail to 120 hubs</li><li>One invoice</li></ul></div></details>
+        <details class="rv"><summary><span class="mono">04</span><h3 class="cond">Customs & paperwork</h3></summary><div class="body"><span></span><p>Our brokers clear your cargo before it lands, so the box is released the hour it is lifted.</p><ul><li>Pre-arrival clearance</li><li>Duty estimates</li><li>Bonded storage</li></ul></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="network" aria-labelledby="n-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2 id="n-h" class="cond rv">The network</h2><p class="rv">Six weekly loops connect 38 ports. Lines show sailings at sea right now.</p></div>
+      <div class="map rv">
+        <svg viewBox="0 0 1000 460" role="img" aria-label="Map of Halden shipping routes between Rotterdam, New York, Santos, Durban, Dubai, Singapore and Shanghai">
+          <g fill="none" stroke="rgba(13,13,13,.06)">
+            <path d="M0 115H1000M0 230H1000M0 345H1000M125 0V460M250 0V460M375 0V460M500 0V460M625 0V460M750 0V460M875 0V460"/>
+          </g>
+          <g fill="rgba(13,13,13,.08)">
+            <path d="M120 70l120-20 60 40-20 70-70 40-40 70-60-20-10-100z"/><path d="M250 260l70 10 30 60-30 90-40 10-30-80z"/><path d="M440 60l120-10 30 60-60 30-80-10z"/><path d="M460 170l90 0 40 80-40 120-50 20-40-110z"/><path d="M600 60l250 0 60 80-60 70-120 20-80-40-60-60z"/><path d="M780 300l90 10 20 60-70 30-50-40z"/>
+          </g>
+          <path class="route" d="M492 98C400 90 330 110 262 128"/>
+          <path class="route" d="M492 98C470 200 420 260 330 318"/>
+          <path class="route" d="M492 98C520 220 540 300 552 356"/>
+          <path class="route" d="M552 356C600 300 640 220 662 178"/>
+          <path class="route" d="M662 178C720 200 760 230 790 250"/>
+          <path class="route" d="M790 250C820 200 840 150 842 120"/>
+          <g>
+            <circle class="port" cx="492" cy="98" r="7"/><text class="port-l" x="504" y="92">ROTTERDAM</text>
+            <circle class="port" cx="262" cy="128" r="6"/><text class="port-l" x="196" y="118">NEW YORK</text>
+            <circle class="port" cx="330" cy="318" r="6"/><text class="port-l" x="270" y="342">SANTOS</text>
+            <circle class="port" cx="552" cy="356" r="6"/><text class="port-l" x="564" y="372">DURBAN</text>
+            <circle class="port" cx="662" cy="178" r="6"/><text class="port-l" x="674" y="174">DUBAI</text>
+            <circle class="port" cx="790" cy="250" r="6"/><text class="port-l" x="802" y="262">SINGAPORE</text>
+            <circle class="port" cx="842" cy="120" r="6"/><text class="port-l" x="854" y="116">SHANGHAI</text>
+          </g>
+        </svg>
+        <div class="maplegend mono"><span><span style="color:var(--sig)">- - -</span> Sailing now</span><span>● Halden port</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" aria-labelledby="q-h" style="padding-top:0">
+    <div class="wrap quote">
+      <div><h2 id="q-h" class="cond rv">A price in an hour.</h2><p class="rv" style="color:var(--muted);max-width:38ch">Three questions. A real person replies with a fixed price within one working hour.</p></div>
+      <form id="qf" aria-label="Quote request">
+        <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+        <div class="qstep on" data-s="0"><span class="mono">01 · What are you moving?</span><div class="opts"><button type="button" aria-pressed="true">Containers<small>20' or 40'</small></button><button type="button" aria-pressed="false">Project cargo<small>Oversize, heavy</small></button><button type="button" aria-pressed="false">Reefer<small>Temperature controlled</small></button><button type="button" aria-pressed="false">Not sure<small>We'll help</small></button></div></div>
+        <div class="qstep" data-s="1"><span class="mono">02 · From where to where?</span><label>Origin<input placeholder="e.g. Rotterdam" required></label><label>Destination<input placeholder="e.g. Singapore" required></label></div>
+        <div class="qstep" data-s="2"><span class="mono">03 · Where should we reply?</span><label>Company<input required></label><label>Email<input type="email" required></label></div>
+        <div class="qnav"><button class="btn line" type="button" id="back" hidden>← Back</button><button class="btn" type="button" id="next">Next →</button><button class="btn" type="submit" id="send" hidden>Send request →</button></div>
+        <p id="qok" class="mono" style="color:var(--sig);min-height:1.4em;margin-top:16px" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="big cond" aria-hidden="true">Halden</div><div class="fine mono"><span>© 2026 Halden Freight · A fictional company, made as a design mockup</span><span>Rotterdam · Singapore · Santos</span></div></footer>
+<script src="/shared/kit.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LEGS=[["Picked up","Duisburg · 2 Jan"],["Loaded","Rotterdam · 4 Jan"],["At sea","Suez Canal · 9 Jan"],["Arriving","Singapore · 14 Jan"],["Delivered","Johor · 15 Jan"]];
+const CARGO=["Turbine parts · 24t","Coffee machines · 11t","Cotton bales · 18t","Bicycle frames · 7t","Solar panels · 15t"],VES=["MV Nordkapp","MV Halden Star","MV Ostrava","MV Kestrel"];
+function render(stage){$("legs").innerHTML=`<div class="bar"><i id="tbar"></i></div>`+LEGS.map((l,i)=>`<div class="leg ${i<stage?'done':''} ${i===stage?'now':''}"><div class="dot"></div><div><b>${l[0]}</b><span>${l[1]}</span></div></div>`).join("");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$("tbar").style.width=(stage/(LEGS.length-1)*100)+"%";}));}
+function track(code){const c=code.trim().toUpperCase();if(c.replace(/\s/g,"").length<6){$("terr").textContent="That code looks too short. Container numbers have 11 characters.";return;}
+ $("terr").textContent="";let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))>>>0;const stage=h%4+1;
+ $("tc").textContent=c;$("tg").textContent=CARGO[h%CARGO.length];$("tv").textContent=VES[h%VES.length];$("te").textContent=["15 Jan, 09:00","14 Jan, 06:00","12 Jan, 18:00","10 Jan, 04:00"][stage-1];render(Math.min(stage,3));}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){track($("code").value);o.disconnect();}},{threshold:.3}).observe($("legs"));
+render(0);
+$("tf").addEventListener("submit",e=>{e.preventDefault();track($("code").value);});
+// quote steps
+let step=0;const steps=[...document.querySelectorAll(".qstep")],bars=[...document.querySelectorAll(".steps span")];
+document.querySelectorAll(".opts button").forEach(b=>b.addEventListener("click",()=>document.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed",x===b))));
+function show(){steps.forEach((s,i)=>s.classList.toggle("on",i===step));bars.forEach((b,i)=>b.classList.toggle("on",i<=step));$("back").hidden=step===0;$("next").hidden=step===2;$("send").hidden=step!==2;}
+$("next").addEventListener("click",()=>{const inv=[...steps[step].querySelectorAll("input")].find(i=>!i.checkValidity());if(inv){inv.reportValidity();return;}step++;show();});
+$("back").addEventListener("click",()=>{step--;show();});
+$("qf").addEventListener("submit",e=>{e.preventDefault();$("qok").textContent="Request received · A planner will reply within one working hour.";e.target.reset();step=0;show();});
+</script>
+</body>
+</html>
