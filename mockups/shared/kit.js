@@ -7,7 +7,9 @@
 
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".rv").forEach(el => io.observe(el));
+  const seen = new WeakSet();
+  const watchRv = el => { if (seen.has(el)) return; seen.add(el); io.observe(el); };
+  $$(".rv").forEach(watchRv);
 
   // Videos play only while visible
   const vio = new IntersectionObserver(es => es.forEach(e => {
@@ -15,7 +17,8 @@
     if (e.isIntersecting && !reduce) { if (v.dataset.src && !v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
     else v.pause();
   }), { threshold: 0.05 });
-  $$("video[data-auto]").forEach(v => { v.muted = true; v.playsInline = true; v.loop = true; vio.observe(v); });
+  const watchVid = v => { if (seen.has(v)) return; seen.add(v); v.muted = true; v.playsInline = true; v.loop = true; vio.observe(v); };
+  $$("video[data-auto]").forEach(watchVid);
 
   // Count-up numbers
   const cio = new IntersectionObserver(es => es.forEach(e => {
@@ -24,7 +27,20 @@
     const step = t => { const p = dur ? Math.min(1, (t - t0) / dur) : 1, k = 1 - Math.pow(1 - p, 3); el.textContent = (to * k).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }), { threshold: 0.4 });
-  $$("[data-count]").forEach(el => cio.observe(el));
+  const watchCount = el => { if (seen.has(el)) return; seen.add(el); cio.observe(el); };
+  $$("[data-count]").forEach(watchCount);
+  // Pick up content that pages render after this script runs (project grids, feeds, galleries)
+  const scan = root => {
+    if (root.nodeType !== 1) return;
+    if (root.matches(".rv")) watchRv(root);
+    if (root.matches("video[data-auto]")) watchVid(root);
+    if (root.matches("[data-count]")) watchCount(root);
+    $$(".rv", root).forEach(watchRv); $$("video[data-auto]", root).forEach(watchVid); $$("[data-count]", root).forEach(watchCount);
+  };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(scan))).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener("DOMContentLoaded", () => scan(document.body));
+  // Safety net: anything already scrolled past is shown, so nothing can stay hidden
+  addEventListener("load", () => setTimeout(() => $$(".rv:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }), 300));
 
   // Word-fill: words light up as the block scrolls through the viewport
   const fills = $$("[data-fill]").map(el => {
